@@ -87,15 +87,15 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
 <section id="explore">
 <div class="intro"><div><p class="eyebrow">A reference atlas</p><h1>Clinical computational capabilities</h1><p>Discover what can be computed. Understand the knowledge behind it.</p></div><div class="collection-count"><strong id="total">22</strong>seed records</div></div>
 <div class="searchzone"><form id="search-form" class="search-form" role="search"><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><label for="query" class="sr-only">Search capabilities by name, topic, input, or code</label><input id="query" type="search" placeholder="Search capabilities, topics, or codes" autocomplete="off"><button id="clear" class="clear" type="button" aria-label="Clear search" hidden>×</button></div><button type="submit" class="primary">Search</button></form><div class="results-meta"><span id="result-count" role="status" aria-live="polite"></span><span class="draft">All records are source-derived drafts</span></div></div>
-<div class="table-area"><div class="table-scroll"><table aria-label="Clinical computational capabilities"><thead><tr><th scope="col">Provisional code</th><th scope="col">Capability name</th><th scope="col" class="category-col">Category</th><th scope="col" class="output-col">Output</th><th scope="col" class="source-col">Source collection</th></tr></thead><tbody id="records"></tbody></table></div><div class="empty" id="start"><h2>Find a clinical computational capability</h2><p>Enter a topic, capability name, or code above to search the atlas.</p><p>For example: risk, PHQ9, or CYP2C19.</p></div><div class="empty" id="empty" hidden><h2>No matching capabilities</h2><p>Try a broader term such as “risk”, “PHQ9”, or “CYP2C19”.</p><button class="secondary" id="reset">Clear search</button></div></div>
-<div class="footnote"><p>Public KO metadata from the KGrid team. Codes are provisional, not registered terminology.</p><button type="button" id="about-link">About this prototype</button></div>
+<div class="table-area"><div class="table-scroll"><table aria-label="Clinical computational capabilities"><thead><tr><th scope="col">C3Atlas code</th><th scope="col">Capability name</th><th scope="col" class="category-col">Category</th><th scope="col" class="output-col">Output</th><th scope="col" class="source-col">Source collection</th></tr></thead><tbody id="records"></tbody></table></div><div class="empty" id="start"><h2>Find a clinical computational capability</h2><p>Enter a topic, capability name, or code above to search the atlas.</p><p>For example: risk, PHQ9, or CYP2C19.</p></div><div class="empty" id="empty" hidden><h2>No matching capabilities</h2><p>Try a broader term such as “risk”, “PHQ9”, or “CYP2C19”.</p><button class="secondary" id="reset">Clear search</button></div></div>
+<div class="footnote"><p>Public KO metadata from the KGrid team. C3Atlas codes identify records; review status is shown separately.</p><button type="button" id="about-link">About this prototype</button></div>
 </section>
-<section id="about" class="about" hidden><p class="eyebrow">About C3Atlas</p><h1>A shared language for clinical computing</h1><p class="lead">The Reference Atlas of Clinical Computational Capabilities defines what can be computed, independently of any vendor or organization.</p><p>A single computation may inform patient care, resource allocation, and quality measurement. C3Atlas makes those capabilities discoverable through shared descriptions and, ultimately, stable terminology.</p><h2>A small, source-grounded beginning</h2><p>This prototype contains <span id="about-total">22</span> draft records derived from <span id="about-sources">7</span> public KGrid repositories. Search by name, topic, code, or input, then open a record to explore its inputs, outputs, scope, and sources.</p><ul><li><strong>Capability and implementation are distinct.</strong> Each Atlas description links to the knowledge object used as its source.</li><li><strong>Knowledge basis is separate from operational evidence.</strong> A cited rule or publication does not establish that a computation operates in a particular setting.</li><li><strong>Review status is explicit.</strong> These records have not undergone Atlas curatorial confirmation. Category assignments and names are provisional.</li></ul><h2>What this prototype demonstrates</h2><p>Search and record discovery only. It does not execute clinical computations, collect patient information, or assess an organization. Source citations are retained as supplied; their currency and clinical applicability have not been reviewed.</p><p>The C3-DEMO identifiers are temporary display labels, not approved numeric codes or a final coding scheme.</p><button id="return-search" class="secondary">Return to search</button><footer>Source snapshot: December 5, 2026. Each record links to the exact repository revision used.<br>Self-contained prototype · No accounts, external libraries, or live data connection required.</footer></section>
+<section id="about" class="about" hidden><p class="eyebrow">About C3Atlas</p><h1>A shared language for clinical computing</h1><p class="lead">The Reference Atlas of Clinical Computational Capabilities defines what can be computed, independently of any vendor or organization.</p><p>A single computation may inform patient care, resource allocation, and quality measurement. C3Atlas makes those capabilities discoverable through shared descriptions and, ultimately, stable terminology.</p><h2>A small, source-grounded beginning</h2><p>This prototype contains <span id="about-total">22</span> draft records derived from <span id="about-sources">7</span> public KGrid repositories. Search by name, topic, code, or input, then open a record to explore its inputs, outputs, scope, and sources.</p><ul><li><strong>Capability and implementation are distinct.</strong> Each Atlas description links to the knowledge object used as its source.</li><li><strong>Knowledge basis is separate from operational evidence.</strong> A cited rule or publication does not establish that a computation operates in a particular setting.</li><li><strong>Review status is explicit.</strong> These records have not undergone Atlas curatorial confirmation. Category assignments and names are provisional.</li></ul><h2>What this prototype demonstrates</h2><p>Search and record discovery only. It does not execute clinical computations, collect patient information, or assess an organization. Source citations are retained as supplied; their currency and clinical applicability have not been reviewed.</p><p>C3Atlas codes use a C3- prefix, a sequential number, and a Mod 10 check digit (for example, C3-10001-6). They are C3Atlas identifiers, not LOINC codes. A valid check digit does not establish clinical validity. Earlier C3-DEMO identifiers remain searchable aliases.</p><button id="return-search" class="secondary">Return to search</button><footer>Source snapshot: December 5, 2026. Each record links to the exact repository revision used.<br>Self-contained prototype · No accounts, external libraries, or live data connection required.</footer></section>
 </main></div>
 <div id="overlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="record-title" tabindex="-1"><div class="panel-head"><span>Capability record</span><button id="close" class="close" aria-label="Close record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="detail" class="panel-body"></div></section></div>
 <script id="atlas-data" type="application/json">[
   {
-    "id": "C3-DEMO-001",
+    "id": "C3-10001-6",
     "title": "Three-year liver cancer risk prediction",
     "category": "Prediction and stratification",
     "operation": "Risk calculation",
@@ -157,10 +157,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-001"
     ]
   },
   {
-    "id": "C3-DEMO-002",
+    "id": "C3-10002-4",
     "title": "Three-year liver cancer risk interpretation",
     "category": "Clinical decision support",
     "operation": "Score interpretation",
@@ -191,10 +194,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
     "notes": [
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-002"
     ]
   },
   {
-    "id": "C3-DEMO-003",
+    "id": "C3-10003-2",
     "title": "Prostate cancer risk calculation",
     "category": "Prediction and stratification",
     "operation": "Risk calculation",
@@ -262,10 +268,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-003"
     ]
   },
   {
-    "id": "C3-DEMO-004",
+    "id": "C3-10004-0",
     "title": "Six-year lung cancer risk interpretation",
     "category": "Clinical decision support",
     "operation": "Score interpretation",
@@ -296,10 +305,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
     "notes": [
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-004"
     ]
   },
   {
-    "id": "C3-DEMO-005",
+    "id": "C3-10005-7",
     "title": "Six-year lung cancer risk prediction",
     "category": "Prediction and stratification",
     "operation": "Risk calculation",
@@ -386,10 +398,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-005"
     ]
   },
   {
-    "id": "C3-DEMO-006",
+    "id": "C3-10006-5",
     "title": "Prostate cancer risk interpretation",
     "category": "Clinical decision support",
     "operation": "Score interpretation",
@@ -434,10 +449,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-006"
     ]
   },
   {
-    "id": "C3-DEMO-007",
+    "id": "C3-10007-3",
     "title": "PHQ-9 total score interpretation",
     "category": "Clinical decision support",
     "operation": "Score interpretation",
@@ -468,10 +486,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "No knowledge-basis citation is supplied in the source metadata."
+    ],
+    "aliases": [
+      "C3-DEMO-007"
     ]
   },
   {
-    "id": "C3-DEMO-008",
+    "id": "C3-10008-1",
     "title": "HLA-B–based abacavir recommendations",
     "category": "Medication and treatment",
     "operation": "Recommendation retrieval",
@@ -508,10 +529,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
     "notes": [
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-008"
     ]
   },
   {
-    "id": "C3-DEMO-009",
+    "id": "C3-10009-9",
     "title": "CYP2C19-based clopidogrel recommendations",
     "category": "Medication and treatment",
     "operation": "Recommendation retrieval",
@@ -549,10 +573,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "The source response schema uses “codeine” as its example drug despite identifying this KO as clopidogrel. This discrepancy requires review."
+    ],
+    "aliases": [
+      "C3-DEMO-009"
     ]
   },
   {
-    "id": "C3-DEMO-010",
+    "id": "C3-10010-7",
     "title": "CYP2C19 genotype-to-phenotype translation",
     "category": "Laboratory and diagnostic",
     "operation": "Phenotype classification",
@@ -585,10 +612,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
       "This import does not establish current clinical applicability or operational performance.",
       "No knowledge-basis citation is supplied in the source metadata."
+    ],
+    "aliases": [
+      "C3-DEMO-010"
     ]
   },
   {
-    "id": "C3-DEMO-011",
+    "id": "C3-10011-5",
     "title": "Opioid presence detection",
     "category": "Medication and treatment",
     "operation": "Medication detection",
@@ -620,10 +650,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-011"
     ]
   },
   {
-    "id": "C3-DEMO-012",
+    "id": "C3-10012-3",
     "title": "Opioid–benzodiazepine co-prescribing detection",
     "category": "Medication and treatment",
     "operation": "Combination detection",
@@ -656,10 +689,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-012"
     ]
   },
   {
-    "id": "C3-DEMO-013",
+    "id": "C3-10013-1",
     "title": "Medication Regimen Complexity Index calculation",
     "category": "Medication and treatment",
     "operation": "Index calculation",
@@ -693,10 +729,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "The service references an external patient-with-prescription-list schema. Its detailed fields and requirements have not been resolved for this draft."
+    ],
+    "aliases": [
+      "C3-DEMO-013"
     ]
   },
   {
-    "id": "C3-DEMO-014",
+    "id": "C3-10014-9",
     "title": "Post-PCI bleeding risk estimation",
     "category": "Prediction and stratification",
     "operation": "Risk calculation",
@@ -756,10 +795,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ],
+    "aliases": [
+      "C3-DEMO-014"
     ]
   },
   {
-    "id": "C3-DEMO-015",
+    "id": "C3-10015-6",
     "title": "Post-PCI myocardial infarction / stent-thrombosis risk estimation",
     "category": "Prediction and stratification",
     "operation": "Risk calculation",
@@ -860,10 +902,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ],
+    "aliases": [
+      "C3-DEMO-015"
     ]
   },
   {
-    "id": "C3-DEMO-016",
+    "id": "C3-10016-4",
     "title": "Abdominal aortic aneurysm screening recommendation",
     "category": "Clinical decision support",
     "operation": "Screening inclusion",
@@ -908,10 +953,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Current clinical applicability and operational performance have not been assessed.",
       "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
       "The metadata discusses family history, but the service input schema does not include it. Coverage of those recommendation branches remains unresolved."
+    ],
+    "aliases": [
+      "C3-DEMO-016"
     ]
   },
   {
-    "id": "C3-DEMO-017",
+    "id": "C3-10017-2",
     "title": "Prediabetes and type 2 diabetes screening recommendation",
     "category": "Clinical decision support",
     "operation": "Screening inclusion",
@@ -949,10 +997,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-017"
     ]
   },
   {
-    "id": "C3-DEMO-018",
+    "id": "C3-10018-0",
     "title": "Statin primary-prevention recommendation",
     "category": "Medication and treatment",
     "operation": "Prevention inclusion",
@@ -995,10 +1046,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Current clinical applicability and operational performance have not been assessed.",
       "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
       "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-018"
     ]
   },
   {
-    "id": "C3-DEMO-019",
+    "id": "C3-10019-8",
     "title": "Meggitt–Wagner diabetic-foot lesion classification",
     "category": "Laboratory and diagnostic",
     "operation": "Lesion classification",
@@ -1034,10 +1088,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "The source exposes adaptive questionnaire collection and a separate response-analysis scorer. This record summarizes the classification capability; required-field details need formal specification review."
+    ],
+    "aliases": [
+      "C3-DEMO-019"
     ]
   },
   {
-    "id": "C3-DEMO-020",
+    "id": "C3-10020-6",
     "title": "Diabetic-foot ulcer healing prognosis at 16 weeks",
     "category": "Prediction and stratification",
     "operation": "Prognostic classification",
@@ -1082,10 +1139,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "Source documentation accepts area in cm2 or mm2 and duration in wk or d. The metadata identifies this as demonstration-only and distinguishes CKS threshold-boundary decisions from the source publication."
+    ],
+    "aliases": [
+      "C3-DEMO-020"
     ]
   },
   {
-    "id": "C3-DEMO-021",
+    "id": "C3-10021-4",
     "title": "Diabetic-foot ulcer HBOT guideline-branch determination",
     "category": "Clinical decision support",
     "operation": "Guideline-branch determination",
@@ -1135,10 +1195,13 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "True/false flags are represented as strings in the documented interface. The metadata identifies this CKS as demonstration-only and distinguishes its added out-of-scope result from the guideline figure."
+    ],
+    "aliases": [
+      "C3-DEMO-021"
     ]
   },
   {
-    "id": "C3-DEMO-022",
+    "id": "C3-10022-2",
     "title": "Outpatient HBOT regimen execution-burden estimation",
     "category": "Workflow and operational",
     "operation": "Burden estimation",
@@ -1190,20 +1253,45 @@ th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
       "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
       "Current clinical applicability and operational performance have not been assessed.",
       "These are the four questionnaire inputs. The analysis invocation also uses a provider-roster version, a completed questionnaire response, and the fixed-regimen artifact."
+    ],
+    "aliases": [
+      "C3-DEMO-022"
     ]
   }
 ]</script>
 <script>
 (function(){'use strict';
+// C3Atlas numbering v1.0. Assigned identifiers are stored, never derived from row order.
+function c3CheckDigit(body){
+  if(!/^[1-9][0-9]{4,}$/.test(body)||(body.length===5&&body<'10001'))throw new Error('Invalid C3Atlas numeric body');
+  var sum=0,doubled=true;
+  for(var i=body.length-1;i>=0;i--){var n=Number(body.charAt(i))*(doubled?2:1);sum+=n>9?n-9:n;doubled=!doubled;}
+  return String((10-sum%10)%10);
+}
+function isValidC3Code(code){
+  if(typeof code!=='string')return false;
+  var match=/^C3-([1-9][0-9]{4,})-([0-9])$/.exec(code);
+  if(!match||(match[1].length===5&&match[1]<'10001'))return false;
+  return c3CheckDigit(match[1])===match[2];
+}
+function validateAtlasCodes(records){
+  var seen=Object.create(null);
+  records.forEach(function(record){
+    if(!isValidC3Code(record.id)||seen[record.id])throw new Error('Invalid or duplicate C3Atlas code: '+record.id);
+    seen[record.id]=true;
+  });
+}
+
 var data=JSON.parse(document.getElementById('atlas-data').textContent), query=document.getElementById('query'), rows=document.getElementById('records'), overlay=document.getElementById('overlay'), previousFocus=null;
+validateAtlasCodes(data);
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function norm(s){return String(s).toLowerCase().replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim()}
 function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'<span class="sr-only"> (opens in a new tab)</span></a>'}
-function render(submitted){var active=!!submitted&&!!query.value.trim();var terms=norm(query.value).split(' ').filter(Boolean);var matches=active?data.filter(function(r){var text=norm([r.id,r.title,r.category,r.operation,r.output,r.scope,r.description,r.koId,r.sourceTitle,r.repository,r.keywords.join(' '),r.inputs.map(function(i){return i.name}).join(' ')].join(' '));return terms.every(function(t){return text.indexOf(t)!==-1||text.replace(/ /g,'').indexOf(t.replace(/ /g,''))!==-1})}):[];rows.innerHTML=matches.map(function(r){return '<tr><td><button class="code" data-id="'+r.id+'" aria-label="Open '+esc(r.title)+'">'+r.id+'</button></td><td><button class="name" data-id="'+r.id+'">'+esc(r.title)+'</button><span class="operation">'+esc(r.operation)+'</span></td><td class="category-col"><span class="category">'+esc(r.category)+'</span></td><td class="output-col">'+esc(r.output)+'</td><td class="source-col"><span class="source">'+esc(r.repository)+'</span></td></tr>'}).join('');el('result-count').innerHTML=active?'<strong>'+matches.length+'</strong> of '+data.length+' capabilities matching “'+esc(query.value.trim())+'”':'Enter a search to explore the atlas';el('start').hidden=active;document.querySelector('.table-scroll').hidden=!active||matches.length===0;el('empty').hidden=!active||matches.length!==0;el('clear').hidden=!query.value;el('total').textContent=data.length;el('about-total').textContent=data.length;el('about-sources').textContent=Array.from(new Set(data.map(function(r){return r.repository}))).length;}
+function render(submitted){var active=!!submitted&&!!query.value.trim();var terms=norm(query.value).split(' ').filter(Boolean);var matches=active?data.filter(function(r){var text=norm([r.id,(r.aliases||[]).join(' '),r.title,r.category,r.operation,r.output,r.scope,r.description,r.koId,r.sourceTitle,r.repository,r.keywords.join(' '),r.inputs.map(function(i){return i.name}).join(' ')].join(' '));return terms.every(function(t){return text.indexOf(t)!==-1||text.replace(/ /g,'').indexOf(t.replace(/ /g,''))!==-1})}):[];rows.innerHTML=matches.map(function(r){return '<tr><td><button class="code" data-id="'+r.id+'" aria-label="Open '+esc(r.title)+'">'+r.id+'</button></td><td><button class="name" data-id="'+r.id+'">'+esc(r.title)+'</button><span class="operation">'+esc(r.operation)+'</span></td><td class="category-col"><span class="category">'+esc(r.category)+'</span></td><td class="output-col">'+esc(r.output)+'</td><td class="source-col"><span class="source">'+esc(r.repository)+'</span></td></tr>'}).join('');el('result-count').innerHTML=active?'<strong>'+matches.length+'</strong> of '+data.length+' capabilities matching “'+esc(query.value.trim())+'”':'Enter a search to explore the atlas';el('start').hidden=active;document.querySelector('.table-scroll').hidden=!active||matches.length===0;el('empty').hidden=!active||matches.length!==0;el('clear').hidden=!query.value;el('total').textContent=data.length;el('about-total').textContent=data.length;el('about-sources').textContent=Array.from(new Set(data.map(function(r){return r.repository}))).length;}
 function showPage(about){el('explore').hidden=about;el('about').hidden=!about;el('explore-nav').className=about?'':'active';el('about-nav').className=about?'active':'';el('explore-nav').removeAttribute('aria-current');el('about-nav').removeAttribute('aria-current');el(about?'about-nav':'explore-nav').setAttribute('aria-current','page');el('main').focus();}
 function openRecord(id){var r=data.filter(function(x){return x.id===id})[0];if(!r)return;previousFocus=document.activeElement;
-el('detail').innerHTML='<div class="detail-code">'+esc(r.id)+' · PROVISIONAL</div><h2 id="record-title">'+esc(r.title)+'</h2><span class="badge">Source-derived draft</span><dl class="detail-grid"><div><dt>Category</dt><dd>'+esc(r.category)+'</dd></div><div><dt>Operation</dt><dd>'+esc(r.operation)+'</dd></div></dl><h3>What it computes</h3><p>'+esc(r.description)+'</p><h3>Scope and conditions</h3><p>'+esc(r.scope)+'</p><h3>Inputs</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Output</h3><p>'+esc(r.output)+'</p><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'<h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div><h3>Review notes</h3><div class="review-note"><ul>'+r.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div><h3>Operational evidence</h3><p>Not assessed. Repository presence does not establish deployment, execution, or clinical effectiveness.</p>';
+el('detail').innerHTML='<div class="detail-code">'+esc(r.id)+' · C3ATLAS CODE</div><h2 id="record-title">'+esc(r.title)+'</h2><span class="badge">Source-derived draft</span><dl class="detail-grid"><div><dt>Category</dt><dd>'+esc(r.category)+'</dd></div><div><dt>Operation</dt><dd>'+esc(r.operation)+'</dd></div></dl><h3>What it computes</h3><p>'+esc(r.description)+'</p><h3>Scope and conditions</h3><p>'+esc(r.scope)+'</p><h3>Inputs</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Output</h3><p>'+esc(r.output)+'</p><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'<h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div><h3>Review notes</h3><div class="review-note"><ul>'+r.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div><h3>Operational evidence</h3><p>Not assessed. Repository presence does not establish deployment, execution, or clinical effectiveness.</p>';
 overlay.hidden=false;document.body.style.overflow='hidden';el('close').focus();}
 function closeRecord(){overlay.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
 el('search-form').addEventListener('submit',function(e){e.preventDefault();render(true)});query.addEventListener('input',function(){render(false)});function reset(){query.value='';render();query.focus()};el('clear').addEventListener('click',reset);el('reset').addEventListener('click',reset);

@@ -22,7 +22,7 @@ The prototype contains **22 source-derived draft records from seven public [kgri
 
 Each record retains its source KO identifier and version, with links pinned to the repository revision inspected. Atlas names, categories, and summaries are provisional interpretations of source metadata and accompanying specifications. Missing information and source inconsistencies are recorded explicitly.
 
-**`C3-DEMO-*` identifiers are temporary labels, not registered terminology.** The records have not undergone Atlas curatorial confirmation. The prototype does not execute clinical algorithms, collect patient data, or establish clinical validity, safety, or local operational availability.
+**C3Atlas codes use the `C3-10001-6` format with a numeric-body Luhn check digit.** See [the numbering specification](NUMBERING.md) for allocation, validation, and the initial assignments. Earlier `C3-DEMO-*` labels remain searchable aliases. The records have not undergone Atlas curatorial confirmation. The prototype does not execute clinical algorithms, collect patient data, or establish clinical validity, safety, or local operational availability.
 
 ## Implementation and editing
 
@@ -32,7 +32,7 @@ Within `index.html`:
 - `<script id="atlas-data" type="application/json">` holds the record array.
 - The final script handles search, result rendering, navigation, and the keyboard-accessible detail panel.
 
-To add a record, follow an existing entry's structure, assign a unique provisional identifier, and preserve provenance. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
+To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
 
 Before committing, check a matching query, an empty/no-match query, record opening and closing (including Escape), and a narrow-screen layout. Keep all application assets embedded so the app remains portable. External source links require an internet connection; search and record viewing do not.
 
