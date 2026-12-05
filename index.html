@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore source-derived clinical computational capabilities in the C3Atlas research prototype.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%278%27 fill=%27%23352041%27/%3E%3Cpath d=%27M20 6 34 14 20 22 6 14Z%27 fill=%27%23d8c1f1%27/%3E%3Cpath d=%27m6 21 14 8 14-8M6 28l14 8 14-8%27 stroke=%27%23b68cde%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E">
+<title>C3Atlas — Clinical Computational Capabilities</title>
+<style>
+:root{--ink:#272136;--muted:#675f73;--purple:#6337a1;--deep:#281442;--line:#e4dfea;--pale:#f5f2fa;--violet:#8b61c2;--white:#fff}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.5}button,input{font:inherit}button,a,input{-webkit-tap-highlight-color:transparent}button{cursor:pointer}a{color:var(--purple)}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #b783ef;outline-offset:4px}button:disabled{cursor:default}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}[hidden]{display:none!important}.skip{position:fixed;top:-100px;background:white;padding:12px;z-index:20}.skip:focus{top:8px;left:8px}.topbar{height:88px;background:var(--purple);color:white;display:flex;align-items:center;padding:0 32px;gap:25px}.brand{font-size:36px;font-weight:750;letter-spacing:-1.4px;line-height:1}.brand span{font-weight:400}.brand-label{border-left:1px solid #ffffff50;padding-left:25px;font-size:18px}.topmeta{margin-left:auto;font-size:14px;display:flex;align-items:center;gap:16px}.prototype{border:1px solid #ffffff66;padding:4px 12px;border-radius:5px;font-size:13px;letter-spacing:.05em;text-transform:uppercase}.shell{display:flex;min-height:calc(100vh - 88px)}.rail{width:88px;background:var(--deep);flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding:25px 0;gap:16px}.rail button,.rail a{border:0;color:#d7c6ef;background:transparent;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:70px;min-height:65px;font-size:12px;border-radius:7px}.rail button.active{background:#ffffff19;color:white;box-shadow:inset 3px 0 #c4a0f1}.rail button:hover,.rail a:hover{background:#ffffff12;color:white}.rail a{margin-top:auto}.workspace{min-width:0;flex:1}.intro{padding:30px 36px 22px;display:flex;align-items:center;justify-content:space-between;gap:24px}.eyebrow{color:var(--purple);text-transform:uppercase;letter-spacing:.13em;font-weight:650;font-size:12px;margin:0 0 8px}h1{font-size:27px;font-weight:650;letter-spacing:-.6px;line-height:1.25;margin:0 0 8px}.intro p:last-child{margin:0;color:var(--muted);font-size:15px}.collection-count{text-align:right;white-space:nowrap;color:var(--muted);font-size:13px}.collection-count strong{display:block;color:var(--purple);font-size:32px;font-weight:500;line-height:1.2}.searchzone{background:var(--pale);border-block:1px solid var(--line);padding:23px 36px 18px}.search-form{display:flex;gap:12px;align-items:center}.search-wrap{display:flex;align-items:center;background:#fff;border:1px solid #a59aaf;border-radius:5px;flex:1;min-width:0;padding-left:15px;box-shadow:0 1px 2px #25133708}.search-wrap svg{color:#877492;width:21px}.search-wrap:focus-within{border-color:var(--purple);box-shadow:0 0 0 2px #6337a123}input[type=search]{width:100%;border:0;background:none;padding:12px 13px;outline:none!important;min-width:0;color:var(--ink)}input[type=search]::-webkit-search-cancel-button{display:none}.clear{background:transparent;border:0;color:var(--muted);font-size:24px;padding:0 14px;line-height:1;min-height:45px}.primary{background:var(--purple);color:#fff;border:1px solid var(--purple);border-radius:5px;padding:11px 32px;font-weight:600}.primary:hover{background:#4e2786}.results-meta{display:flex;justify-content:space-between;gap:12px;margin-top:15px;align-items:center;font-size:14px;color:var(--muted)}.results-meta strong{color:var(--ink);font-weight:600}.draft{display:inline-flex;align-items:center;gap:7px;color:#624a7b;font-size:13px}.draft:before{content:'';width:7px;height:7px;border-radius:50%;background:#9678b3;flex-shrink:0}.table-area{padding:15px 36px 0}.table-scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}th{color:var(--muted);font-weight:500;font-size:13px;padding:15px 14px;border-bottom:2px solid #d8cfe3;white-space:nowrap}td{padding:17px 14px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{padding-left:0}th:last-child,td:last-child{padding-right:0}tbody tr:hover{background:#faf8fd}.code{border:0;background:none;padding:0;color:var(--purple);font-size:13px;font-weight:650;white-space:nowrap;text-align:left;letter-spacing:.02em}.code:hover{text-decoration:underline}.name{display:block;border:0;background:none;padding:0;color:var(--ink);font-size:15px;line-height:1.4;font-weight:600;text-align:left;max-width:370px}.name:hover{color:var(--purple);text-decoration:underline}.operation{font-size:13px;color:var(--muted);display:block;margin-top:4px}.category{max-width:175px;display:block}.source{font-size:13px;color:var(--muted);white-space:nowrap}.empty{text-align:center;padding:50px 20px;border-bottom:1px solid var(--line)}.empty h2{font-size:20px;margin:0 0 8px}.empty p{color:var(--muted)}.secondary{background:white;color:var(--purple);border:1px solid #c9badb;padding:8px 15px;border-radius:5px}.footnote{padding:20px 36px 25px;display:flex;justify-content:space-between;gap:20px;font-size:13px;color:var(--muted)}.footnote p{margin:0}.footnote button{padding:0;background:none;border:0;color:var(--purple);font-size:13px;text-decoration:underline;white-space:nowrap}.overlay{position:fixed;inset:0;background:#1a0d2b70;z-index:10;display:flex;justify-content:flex-end}.panel{background:white;width:680px;max-width:100%;height:100%;overflow-y:auto;box-shadow:-10px 0 50px #180c2826}.panel-head{position:sticky;top:0;background:white;z-index:1;padding:19px 30px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.panel-head span{color:var(--muted);font-size:14px}.close{border:1px solid var(--line);border-radius:5px;background:white;color:var(--ink);width:40px;height:40px;display:grid;place-items:center}.panel-body{padding:28px 30px 40px}.panel h2{font-size:26px;line-height:1.25;margin:12px 0 14px;letter-spacing:-.4px}.panel h3{font-size:16px;margin:27px 0 10px}.panel p{margin:8px 0;color:#53495e;font-size:15px}.badge{display:inline-block;background:#eee6f7;color:#573181;padding:4px 9px;border-radius:4px;font-size:13px}.detail-code{font-size:13px;color:var(--purple);font-weight:650;letter-spacing:.04em}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 0;border-block:1px solid var(--line);margin:23px 0}.detail-grid dt{font-size:12px;letter-spacing:.04em;color:var(--muted);margin-bottom:5px;text-transform:uppercase}.detail-grid dd{margin:0;font-size:14px}.panel ul{padding-left:20px;color:#53495e;font-size:14px}.panel li{margin:7px 0}.field-list{border:1px solid var(--line);border-radius:5px;margin-top:12px}.field{display:flex;align-items:baseline;justify-content:space-between;gap:15px;padding:9px 12px;font-size:14px}.field+.field{border-top:1px solid var(--line)}.field small{font-size:12px;color:var(--muted);text-align:right}.field code{font-size:13px;overflow-wrap:anywhere}.source-box{background:var(--pale);padding:16px;border-radius:5px;font-size:14px;overflow-wrap:anywhere}.source-box a{display:inline-block;margin:10px 14px 0 0;font-weight:500}.source-box p{font-size:13px}.review-note{border-left:3px solid #b196cb;padding-left:14px}.about{max-width:820px;padding:40px 36px}.about h1{font-size:30px}.about h2{font-size:20px;margin-top:30px}.about p{color:#53495e}.about li{margin:12px 0}.about .lead{font-size:19px;color:var(--ink)}.about .secondary{margin-top:15px}footer{font-size:13px;color:var(--muted);padding-top:24px;border-top:1px solid var(--line);margin-top:30px}.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:1500px){.intro,.searchzone{padding-left:48px;padding-right:48px}.table-area{padding-left:48px;padding-right:48px}td{padding-top:19px;padding-bottom:19px}.name{max-width:440px}}@media(max-width:900px){.topmeta .team{display:none}.intro,.searchzone,.about{padding-left:24px;padding-right:24px}.table-area{padding-left:24px;padding-right:24px}.source-col{display:none}.footnote{padding-left:24px;padding-right:24px}.brand-label{font-size:16px}.rail{width:72px}.rail button,.rail a{width:58px}}@media(max-width:600px){.topbar{height:74px;padding:0 18px;gap:15px}.brand{font-size:29px}.brand-label{display:none}.topmeta{gap:0}.prototype{font-size:11px}.shell{min-height:calc(100vh - 74px)}.rail{width:58px;padding-top:17px}.rail button,.rail a{width:48px;font-size:10px}.rail svg{width:22px}.intro{padding:23px 17px 19px}.intro h1{font-size:23px}.intro p:last-child{font-size:14px}.collection-count{display:none}.searchzone{padding:17px}.search-form{gap:8px}.primary{padding:11px 14px}.search-wrap{padding-left:9px}.search-wrap svg{display:none}input[type=search]{padding-left:9px;font-size:16px}.results-meta{align-items:flex-start;flex-direction:column;gap:5px}.table-area{padding:6px 17px 0}.category-col,.output-col{display:none}.code{font-size:11px}.name{font-size:14px}td{padding:15px 8px}.footnote{padding:18px 17px;flex-direction:column;gap:10px}.footnote button{text-align:left}.panel-body{padding:22px}.panel-head{padding:14px 22px}.panel h2{font-size:24px}.detail-grid{grid-template-columns:1fr}.about{padding:25px 18px}.about h1{font-size:25px}}
+@media(prefers-reduced-motion:no-preference){button,a{transition:background .12s,color .12s}.panel{animation:enter .18s ease-out}@keyframes enter{from{transform:translateX(25px);opacity:.5}to{transform:none;opacity:1}}}
+
+/* Restrained reference-publication typography and wordmark. */
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.topbar{background:#4b2879}
+.brand{display:flex;align-items:baseline;gap:1px;font-size:35px;letter-spacing:-1.6px;line-height:1;white-space:nowrap}
+.brand .brand-c3{font-weight:800;letter-spacing:-1.8px}
+.brand .brand-atlas{font-weight:450;letter-spacing:-1.3px}
+.brand-label{font-size:16px;font-weight:450;letter-spacing:.01em;color:#f2eafc}
+.topmeta .team{font-size:13px;letter-spacing:.025em;color:#e6d9f6}
+.prototype{font-size:11px;font-weight:600;letter-spacing:.12em;border-color:#ffffff45;color:#f2eafc;padding:5px 10px}
+.eyebrow{font-size:11px;font-weight:650;letter-spacing:.16em;color:#74538f;margin-bottom:10px}
+h1{font-size:28px;font-weight:550;letter-spacing:-.75px;line-height:1.25}
+.intro p:last-child{font-size:15px;line-height:1.6;color:#6c6376}
+.collection-count{font-size:12px;letter-spacing:.02em}
+.collection-count strong{font-size:31px;font-weight:400;font-variant-numeric:tabular-nums}
+.primary{font-weight:550;letter-spacing:.015em}
+.results-meta{font-size:13px;font-variant-numeric:tabular-nums}
+.results-meta strong{font-weight:600}
+th{font-size:12px;font-weight:550;letter-spacing:.025em;color:#73697e}
+.name{font-size:15px;font-weight:550;letter-spacing:-.15px;line-height:1.45}
+.code,.detail-code{font-family:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-weight:500;font-size:12px;letter-spacing:0;font-variant-numeric:tabular-nums}
+.operation{font-size:12px;color:#776c83;line-height:1.6}
+.category,td.output-col{font-size:14px;line-height:1.5;color:#51475c}
+.source{font-size:12px;color:#776c83}
+.empty h2{font-size:23px;font-weight:500;letter-spacing:-.5px;line-height:1.35}
+.empty p{font-size:15px;line-height:1.6}
+.empty p:last-of-type{font-size:13px;color:#796d86}
+.panel h2{font-size:27px;font-weight:550;letter-spacing:-.65px;line-height:1.3}
+.panel h3{font-size:15px;font-weight:650;letter-spacing:-.1px}
+.panel p{line-height:1.65}
+.panel-head span{font-size:13px;font-weight:500;letter-spacing:.025em}
+.detail-grid dt{font-size:11px;letter-spacing:.08em;font-weight:550}
+.badge{font-size:12px;font-weight:500}
+.about h1{font-weight:550;letter-spacing:-.65px}
+.about h2{font-weight:600;letter-spacing:-.3px}
+.about .lead{font-size:19px;line-height:1.6;font-weight:400}
+@media(max-width:600px){.brand{font-size:29px}.brand .brand-c3{letter-spacing:-1.4px}.brand .brand-atlas{letter-spacing:-1px}.intro h1{font-size:23px}.empty h2{font-size:20px}.name{font-size:14px}.code{font-size:11px}.panel h2{font-size:24px}}
+
+
+/* C3Atlas identity: layered atlas mark, aubergine structure, violet actions. */
+:root{--ink:#2d2438;--muted:#6e637a;--purple:#7040aa;--deep:#261332;--line:#e7e0ed;--pale:#f6f3fa;--violet:#a67bce}
+.topbar{background:#352041;border-bottom:1px solid #51335f;box-shadow:0 2px 8px #2613320d}
+.brand{gap:0}.brand-mark{width:39px;height:39px;margin-right:13px;stroke-linejoin:round;stroke-linecap:round;stroke:none;flex-shrink:0}
+.brand .brand-c3{color:#fff}.brand .brand-atlas{color:#e4d4f0}
+.brand-label{border-color:#ffffff26;color:#e4d4f0}
+.prototype{background:#ffffff07;border-color:#ffffff30;color:#d9c5e7}
+.rail{background:#2c1939;border-right:1px solid #412a50}
+.rail svg{stroke-width:1.6}
+.rail button,.rail a{color:#c4acd7;border-radius:8px}
+.rail button.active{background:#b88bdf1c;box-shadow:inset 3px 0 #be95e2;color:#f7f0ff}
+.rail button:hover,.rail a:hover{background:#b88bdf12;color:white}
+.eyebrow{color:#80529e}.collection-count strong{color:#70438c}
+.searchzone{background:#f6f3f9;border-color:#e8e0ef}
+.search-wrap{border-color:#c8b9d3;border-radius:7px;box-shadow:0 2px 5px #35204105}
+.search-wrap:focus-within{border-color:#8b5cb4;box-shadow:0 0 0 3px #8b5cb414}
+.primary{border-radius:7px;background:#7040aa;border-color:#7040aa;box-shadow:0 2px 3px #35204112}
+.primary:hover{background:#5e318f;border-color:#5e318f}
+.secondary,.close{border-radius:7px}.secondary:hover,.close:hover{background:#f6f1fa;border-color:#bea6d2}
+.badge{background:#efe6f6;color:#654080;border:1px solid #e3d4ee;border-radius:5px}
+.detail-grid{border-color:#e7dfee}.source-box{background:#f7f3fa;border:1px solid #e9e0ef;border-radius:7px}
+.panel-head{border-bottom-color:#e7dfee}.panel-head:before{content:"";width:7px;height:22px;background:#8b5bb4;border-radius:2px;margin-right:11px}.panel-head span{margin-right:auto}
+@media(max-width:600px){.brand-mark{width:31px;height:31px;margin-right:9px}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="brand" aria-label="C3Atlas"><svg class="brand-mark" aria-hidden="true" viewBox="0 0 40 40"><path d="M20 3 36 12 20 21 4 12Z" fill="#d8c1f1"/><path d="m4 19 16 9 16-9" stroke="#b68cde" stroke-width="3"/><path d="m4 27 16 9 16-9" stroke="#ffffff" stroke-width="3"/><path d="M20 13v22" stroke="#fff" stroke-width="1.5" opacity=".5"/></svg><span class="brand-c3">C3</span><span class="brand-atlas">Atlas</span></div><div class="brand-label">Search C3Atlas</div><div class="topmeta"><span class="team">Clinical Computational Capabilities</span><span class="prototype">Prototype</span></div></header>
+<div class="shell">
+<nav class="rail" aria-label="Main navigation">
+<button id="explore-nav" class="active" aria-current="page" title="Search the atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><span>Search</span></button>
+<button id="about-nav" title="About C3Atlas"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4.5h5a4 4 0 0 1 3 1.3 4 4 0 0 1 3-1.3h5v15h-5a4 4 0 0 0-3 1.3 4 4 0 0 0-3-1.3H4zM12 6v14M7 9h2M15 9h2"/></svg><span>About</span></button>
+<a href="https://github.com/kgrid-objects" target="_blank" rel="noopener noreferrer" title="View source repositories on GitHub (opens in a new tab)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span>Sources</span></a>
+</nav>
+<main class="workspace" id="main" tabindex="-1">
+<section id="explore">
+<div class="intro"><div><p class="eyebrow">A reference atlas</p><h1>Clinical computational capabilities</h1><p>Discover what can be computed. Understand the knowledge behind it.</p></div><div class="collection-count"><strong id="total">22</strong>seed records</div></div>
+<div class="searchzone"><form id="search-form" class="search-form" role="search"><div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 4.5 4.5"/></svg><label for="query" class="sr-only">Search capabilities by name, topic, input, or code</label><input id="query" type="search" placeholder="Search capabilities, topics, or codes" autocomplete="off"><button id="clear" class="clear" type="button" aria-label="Clear search" hidden>×</button></div><button type="submit" class="primary">Search</button></form><div class="results-meta"><span id="result-count" role="status" aria-live="polite"></span><span class="draft">All records are source-derived drafts</span></div></div>
+<div class="table-area"><div class="table-scroll"><table aria-label="Clinical computational capabilities"><thead><tr><th scope="col">Provisional code</th><th scope="col">Capability name</th><th scope="col" class="category-col">Category</th><th scope="col" class="output-col">Output</th><th scope="col" class="source-col">Source collection</th></tr></thead><tbody id="records"></tbody></table></div><div class="empty" id="start"><h2>Find a clinical computational capability</h2><p>Enter a topic, capability name, or code above to search the atlas.</p><p>For example: risk, PHQ9, or CYP2C19.</p></div><div class="empty" id="empty" hidden><h2>No matching capabilities</h2><p>Try a broader term such as “risk”, “PHQ9”, or “CYP2C19”.</p><button class="secondary" id="reset">Clear search</button></div></div>
+<div class="footnote"><p>Public KO metadata from the KGrid team. Codes are provisional, not registered terminology.</p><button type="button" id="about-link">About this prototype</button></div>
+</section>
+<section id="about" class="about" hidden><p class="eyebrow">About C3Atlas</p><h1>A shared language for clinical computing</h1><p class="lead">The Reference Atlas of Clinical Computational Capabilities defines what can be computed, independently of any vendor or organization.</p><p>A single computation may inform patient care, resource allocation, and quality measurement. C3Atlas makes those capabilities discoverable through shared descriptions and, ultimately, stable terminology.</p><h2>A small, source-grounded beginning</h2><p>This prototype contains <span id="about-total">22</span> draft records derived from <span id="about-sources">7</span> public KGrid repositories. Search by name, topic, code, or input, then open a record to explore its inputs, outputs, scope, and sources.</p><ul><li><strong>Capability and implementation are distinct.</strong> Each Atlas description links to the knowledge object used as its source.</li><li><strong>Knowledge basis is separate from operational evidence.</strong> A cited rule or publication does not establish that a computation operates in a particular setting.</li><li><strong>Review status is explicit.</strong> These records have not undergone Atlas curatorial confirmation. Category assignments and names are provisional.</li></ul><h2>What this prototype demonstrates</h2><p>Search and record discovery only. It does not execute clinical computations, collect patient information, or assess an organization. Source citations are retained as supplied; their currency and clinical applicability have not been reviewed.</p><p>The C3-DEMO identifiers are temporary display labels, not approved numeric codes or a final coding scheme.</p><button id="return-search" class="secondary">Return to search</button><footer>Source snapshot: December 5, 2026. Each record links to the exact repository revision used.<br>Self-contained prototype · No accounts, external libraries, or live data connection required.</footer></section>
+</main></div>
+<div id="overlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="record-title" tabindex="-1"><div class="panel-head"><span>Capability record</span><button id="close" class="close" aria-label="Close record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="detail" class="panel-body"></div></section></div>
+<script id="atlas-data" type="application/json">[
+  {
+    "id": "C3-DEMO-001",
+    "title": "Three-year liver cancer risk prediction",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Numeric risk result",
+    "scope": "Asian population with hepatitis B, without cirrhosis, as specified in the source title.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "ALT",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HBeAg",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HepB",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HBVDNAlevel",
+        "type": "string",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "3-year Predictor of Hepatocellular Carcinoma in Hepatitis B without Cirrhosis for an Asian Population",
+    "description": "This knowledge object can be used to predict liver cancer for those with Hepatitis B who are without Cirrhosis of the liver.",
+    "koId": "ark:/99999/fk41g0zc28/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Hepatocellular Carcinoma"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/21497551"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk41g0zc28/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk41g0zc28/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ]
+  },
+  {
+    "id": "C3-DEMO-002",
+    "title": "Three-year liver cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Interpretation / recommendation",
+    "scope": "Accepts a three-year hepatocellular cancer risk score.",
+    "inputs": [
+      {
+        "name": "risk",
+        "type": "number",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "3-Year Liver Cancer Risk Score Interpreter",
+    "description": "This object accepts a 3-Year Hepatocellular Cancer risk score as input and generates a recommendation depending on an individual's risk of developing liver cancer.",
+    "koId": "ark:/99999/fk4474n87d/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Hepatocellular Cancer"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/21497551"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4474n87d/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4474n87d/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ]
+  },
+  {
+    "id": "C3-DEMO-003",
+    "title": "Prostate cancer risk calculation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Array of risk results",
+    "scope": "Men aged 50 years and older, as specified in the source title.",
+    "inputs": [
+      {
+        "name": "Age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "PSA",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "DRE",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "PriorBiop",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "FamHist",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "AA",
+        "type": "integer",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Prostate Cancer Risk Calculator for Men 50 years and older II",
+    "description": "This is a prostate cancer risk scoring mechanism",
+    "koId": "ark:/99999/fk4571p57h/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Prostate Cancer"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/24862395"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4571p57h/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4571p57h/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ]
+  },
+  {
+    "id": "C3-DEMO-004",
+    "title": "Six-year lung cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Screening recommendation",
+    "scope": "Accepts a six-year lung cancer risk score.",
+    "inputs": [
+      {
+        "name": "risk",
+        "type": "number",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "6 year Lung Cancer Risk Interpretation for Screening Decision-making",
+    "description": "This object interprets an individual's 6-year risk of having lung cancer and makes individualized recommendations regarding lung cancer screening.",
+    "koId": "ark:/99999/fk4805c32z/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "lung cancer"
+    ],
+    "citations": [
+      "http://www.nejm.org/doi/pdf/10.1056/NEJMoa1211776"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4805c32z/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4805c32z/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ]
+  },
+  {
+    "id": "C3-DEMO-005",
+    "title": "Six-year lung cancer risk prediction",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Numeric risk result",
+    "scope": "Adults aged 50 and over, as described in the source metadata.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "ethnicity",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "cigsPerDay",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "edLevel",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxLungCancer",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxLungCancerFam",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxNonLungCancerDz",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "yrsQuit",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "yrsSmoker",
+        "type": "integer",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Tammemagi, 6 year Lung Cancer Risk Prediction Model for Screening",
+    "description": "For adults ages 50 and over, this is a validated lung cancer risk prediction model that can be used to guide decisions about lung cancer screening. This model was created within a collection of lung cancer models including Spitz Model, Etzel Model, Park Model, Marcus Model, Hoggart Model, Cassidy Model, and Bach Model.",
+    "koId": "ark:/99999/fk4jh3tk9s/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Lung Cancer",
+      "Risk"
+    ],
+    "citations": [
+      "http://www.nejm.org/doi/pdf/10.1056/NEJMoa1211776"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4jh3tk9s/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4jh3tk9s/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ]
+  },
+  {
+    "id": "C3-DEMO-006",
+    "title": "Prostate cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Screening recommendation",
+    "scope": "Accepts prostate cancer risk results.",
+    "inputs": [
+      {
+        "name": "noRisk",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "lowRisk",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "highRisk",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Prostate Cancer Risk Interpreter for Screening Recommendations",
+    "description": "This object accepts as input a prostate cancer risk score and uses it to generate prostate cancer screening recommendations.",
+    "koId": "ark:/99999/fk4n87hh26/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Prostate Cancer",
+      "risk"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/24862395"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4n87hh26/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4n87hh26/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ]
+  },
+  {
+    "id": "C3-DEMO-007",
+    "title": "PHQ-9 total score interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Text interpretation",
+    "scope": "Accepts a total PHQ-9 survey score; does not calculate the total from questionnaire responses.",
+    "inputs": [
+      {
+        "name": "score",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "PHQ9 Score Interpreter",
+    "description": "Interprets a Total PHQ9 Survey Score",
+    "koId": "ark:/js/score/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "PHQ9",
+      "depression"
+    ],
+    "citations": [],
+    "repository": "PHQ9example",
+    "metadataUrl": "https://github.com/kgrid-objects/PHQ9example/blob/4aa5608269799edbf24c815cad02f954d9280af6/shelf/js-score-v1.0/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/PHQ9example/blob/4aa5608269799edbf24c815cad02f954d9280af6/shelf/js-score-v1.0/service.yaml",
+    "commit": "4aa5608269799edbf24c815cad02f954d9280af6",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "No knowledge-basis citation is supplied in the source metadata."
+    ]
+  },
+  {
+    "id": "C3-DEMO-008",
+    "title": "HLA-B–based abacavir recommendations",
+    "category": "Medication and treatment",
+    "operation": "Recommendation retrieval",
+    "output": "Structured recommendation",
+    "scope": "Uses HLA-B diplotype and phenotype information.",
+    "inputs": [
+      {
+        "name": "HLA-B",
+        "type": "object",
+        "required": true,
+        "children": [
+          "diplotype",
+          "phenotype"
+        ]
+      }
+    ],
+    "sourceTitle": "CPIC HLA-B abacavir recommendations",
+    "description": "CPIC recommendations for abacavir based on HLA-B phenotype",
+    "koId": "ark:/99999/fk45m7fn9t/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "HLA-B",
+      "abacavir",
+      "Recommendation"
+    ],
+    "citations": [
+      "https://cpicpgx.org/guidelines/guideline-for-abacavir-and-hla-b/"
+    ],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_abacavir_HLA-B/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_abacavir_HLA-B/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ]
+  },
+  {
+    "id": "C3-DEMO-009",
+    "title": "CYP2C19-based clopidogrel recommendations",
+    "category": "Medication and treatment",
+    "operation": "Recommendation retrieval",
+    "output": "Structured recommendation",
+    "scope": "Uses CYP2C19 diplotype and phenotype information.",
+    "inputs": [
+      {
+        "name": "CYP2C19",
+        "type": "object",
+        "required": true,
+        "children": [
+          "diplotype",
+          "phenotype"
+        ]
+      }
+    ],
+    "sourceTitle": "CPIC CYP2C19 Clopidogrel recommendations",
+    "description": "CPIC recommendations for Clopidogrel based on CYP2C19 phenotype",
+    "koId": "ark:/99999/fk4bz6hp15/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "CYP2C19",
+      "Clopidogrel",
+      "Recommendation"
+    ],
+    "citations": [
+      "https://cpicpgx.org/guidelines/guideline-for-clopidogrel-and-cyp2c19/"
+    ],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_clopidogrel_CYP2C19/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_clopidogrel_CYP2C19/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The source response schema uses “codeine” as its example drug despite identifying this KO as clopidogrel. This discrepancy requires review."
+    ]
+  },
+  {
+    "id": "C3-DEMO-010",
+    "title": "CYP2C19 genotype-to-phenotype translation",
+    "category": "Laboratory and diagnostic",
+    "operation": "Phenotype classification",
+    "output": "Diplotype and phenotype",
+    "scope": "Accepts a CYP2C19 genotype string.",
+    "inputs": [
+      {
+        "name": "CYP2C19",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "CPIC Genotype - Phenotype for CYP2C19",
+    "description": "KGrid CPIC guidelines Genotype to Phenotype for CYP2C19",
+    "koId": "ark:/99999/fk4mc97w0h/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "CYP2C19",
+      "Genotype",
+      "Phenotype"
+    ],
+    "citations": [],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPIC_Phenotype_CYP2C19/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPIC_Phenotype_CYP2C19/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "No knowledge-basis citation is supplied in the source metadata."
+    ]
+  },
+  {
+    "id": "C3-DEMO-011",
+    "title": "Opioid presence detection",
+    "category": "Medication and treatment",
+    "operation": "Medication detection",
+    "output": "Opioid-presence result with medication detail",
+    "scope": "Scans a medication regimen for opioid presence; it does not establish actual medication use or quantify patient risk.",
+    "inputs": [
+      {
+        "name": "rxcuis",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Opioid Use Detector",
+    "description": "A knowledge object that scans a medication regimen for the presence of an opioid.  This object has many potential uses, including one use as a filtering/screening mechanism when applied in the context of messaging and health information exchange at Transitions of Care. ",
+    "koId": "ark:/99999/10101/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "opioid"
+    ],
+    "citations": [],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10101/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10101/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ]
+  },
+  {
+    "id": "C3-DEMO-012",
+    "title": "Opioid–benzodiazepine co-prescribing detection",
+    "category": "Medication and treatment",
+    "operation": "Combination detection",
+    "output": "Combination-detection result",
+    "scope": "Detects opioid and benzodiazepine co-presence in a prescription list; it does not establish concurrent ingestion or calculate a probability of harm.",
+    "inputs": [
+      {
+        "name": "rxcuis",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Opioid and Benzodiazepine Detector",
+    "description": "This object scans a list of a patient's prescriptions and determines if they are at risk being exposed simultaneously to a known dangerous combination of an opioid and a benzodiazepine.",
+    "koId": "ark:/99999/10102/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "opioid",
+      "benzodiazepine"
+    ],
+    "citations": [],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10102/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10102/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ]
+  },
+  {
+    "id": "C3-DEMO-013",
+    "title": "Medication Regimen Complexity Index calculation",
+    "category": "Medication and treatment",
+    "operation": "Index calculation",
+    "output": "Medication Regimen Complexity Index",
+    "scope": "Uses a patient’s prescription list. Detailed input fields are referenced through an external schema in the source specification.",
+    "inputs": [
+      {
+        "name": "Patient with prescription list",
+        "type": "object",
+        "required": null,
+        "children": []
+      }
+    ],
+    "inputNote": "Input described by the source; detailed external schema not resolved.",
+    "sourceTitle": "Computation of Medication Regimen Complexity Index",
+    "description": "Computing Patient's Medication Regimen Complexity Index based on the patient's prescription list",
+    "koId": "ark:/99999/mrci/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Medication Regimen Complexity Index, prescription, rxnorm"
+    ],
+    "citations": [
+      "https://journals.sagepub.com/doi/full/10.1345/aph.1D479"
+    ],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service references an external patient-with-prescription-list schema. Its detailed fields and requirements have not been resolved for this draft."
+    ]
+  },
+  {
+    "id": "C3-DEMO-014",
+    "title": "Post-PCI bleeding risk estimation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Estimated bleeding risk",
+    "scope": "DAPT-study-derived estimate of GUSTO moderate or severe bleeding during months 12–30 after percutaneous coronary intervention (PCI).",
+    "inputs": [
+      {
+        "name": "DAPT",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "periphDisease",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "hypertension",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "renal",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Ischemic Bleeding Risk post Percutaneous Coronary Intervention Calculator",
+    "description": "This object is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This object's input is a dictionary containing risk values for five different factors. It will then calculate the estimated risk of GUSTO moderate or severe bleeding in the 12 to 30 month period post PCI using the formula from the study",
+    "koId": "ark:/67034/k47c7m/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "GUSTO",
+      "bleeding",
+      "PCI"
+    ],
+    "citations": [
+      "https://www.ncbi.nlm.nih.gov/pubmed/27022822"
+    ],
+    "repository": "postpci",
+    "metadataUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/67034-k47c7m/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/67034-k47c7m/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "eb39136e513ac12693db5630d6f6ca48d9a2252f",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ]
+  },
+  {
+    "id": "C3-DEMO-015",
+    "title": "Post-PCI myocardial infarction / stent-thrombosis risk estimation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Estimated MI / stent-thrombosis risk",
+    "scope": "DAPT-study-derived estimate of myocardial infarction or stent thrombosis during months 12–30 after PCI.",
+    "inputs": [
+      {
+        "name": "DAPT",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "infar",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "priorPCI",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "CHF",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "veinGraft",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "stentDiameter",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "pac",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "cigSmoker",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "diabetes",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "periphDisease",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "hypertension",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "renal",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Stent Thrombosis Risk Calculator",
+    "description": "This object is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This objects input is a dictionary containing risk values for 12 different risk factors. It will then calculate the estimated risk of MI/stent thrombosis in the 12-30 month period post PCI using the following formula: RISK = 1 - S(18)^exp(sum of [coefficient * risk factor values] - sum) .",
+    "koId": "ark:/99999/fk45m6gq9t/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Stent Thrombosis Risk",
+      "PCI"
+    ],
+    "citations": [
+      "https://www.ncbi.nlm.nih.gov/pubmed/27022822"
+    ],
+    "repository": "postpci",
+    "metadataUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/99999-fk45m6gq9t/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/99999-fk45m6gq9t/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "eb39136e513ac12693db5630d6f6ca48d9a2252f",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ]
+  },
+  {
+    "id": "C3-DEMO-016",
+    "title": "Abdominal aortic aneurysm screening recommendation",
+    "category": "Clinical decision support",
+    "operation": "Screening inclusion",
+    "output": "Screening inclusion result",
+    "scope": "The source describes USPSTF recommendations; the linked service exposes a screening-inclusion check, not the full recommendation text.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "has_never_smoked",
+        "type": "boolean",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Abdominal Aortic Aneurysm: Screening",
+    "description": "Determines abdominal aortic aneurysm screening inclusion from supplied patient characteristics, in the context of the USPSTF recommendations described by the source KO.",
+    "koId": "ark:AbdominalAorticAneurysmScreening",
+    "version": "v1.8",
+    "keywords": [],
+    "citations": [
+      "https://www.uspreventiveservicestaskforce.org/uspstf/index.php/recommendation/abdominal-aortic-aneurysm-screening"
+    ],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/abdominal-aortic-aneurysm-screening/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/abdominal-aortic-aneurysm-screening/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
+      "The metadata discusses family history, but the service input schema does not include it. Coverage of those recommendation branches remains unresolved."
+    ]
+  },
+  {
+    "id": "C3-DEMO-017",
+    "title": "Prediabetes and type 2 diabetes screening recommendation",
+    "category": "Clinical decision support",
+    "operation": "Screening inclusion",
+    "output": "Screening inclusion result",
+    "scope": "The source describes USPSTF screening recommendations; the linked service determines inclusion from supplied age and BMI.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Prediabetes and Type 2 Diabetes: Screening",
+    "description": "Determines prediabetes and type 2 diabetes screening inclusion using age and body mass index, in the context of the USPSTF recommendations described by the source KO.",
+    "koId": "ark:DiabetesScreening",
+    "version": "v1.9",
+    "keywords": [],
+    "citations": [
+      "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes"
+    ],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/diabetes-screening/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/diabetes-screening/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation."
+    ]
+  },
+  {
+    "id": "C3-DEMO-018",
+    "title": "Statin primary-prevention recommendation",
+    "category": "Medication and treatment",
+    "operation": "Prevention inclusion",
+    "output": "Statin-use inclusion result",
+    "scope": "Uses supplied cardiovascular risk information; does not itself calculate the ten-year cardiovascular risk. The linked service returns inclusion, not a prescription.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "has_cardiovascular_risk_factors",
+        "type": "boolean",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "ten_year_CVD_risk",
+        "type": "number",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Statin Use for the Primary Prevention of Cardiovascular Disease in Adults: Preventive Medication",
+    "description": "Determines statin-use inclusion for primary cardiovascular prevention using age, cardiovascular risk-factor status, and an existing ten-year cardiovascular risk estimate.",
+    "koId": "ark:StatinUse",
+    "version": "v1.9",
+    "keywords": [],
+    "citations": [],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/cardiovascular-prevention-statin-use/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/cardiovascular-prevention-statin-use/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ]
+  },
+  {
+    "id": "C3-DEMO-019",
+    "title": "Meggitt–Wagner diabetic-foot lesion classification",
+    "category": "Laboratory and diagnostic",
+    "operation": "Lesion classification",
+    "output": "Wagner score, grade label, and analysis status",
+    "scope": "One diabetic foot lesion or assessment site at one assessment event. Classification only; not prognosis, treatment selection, amputation risk, or HBOT eligibility.",
+    "inputs": [
+      {
+        "name": "Completed questionnaire response",
+        "type": "object",
+        "required": null,
+        "children": [
+          "question_ids",
+          "responses"
+        ]
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Meggitt-Wagner Classification of Diabetic Foot Lesions Knowledge Object",
+    "description": "This knowledge object classifies one diabetic foot lesion or assessment site, at one assessment event, as Wagner score 0-5. It specifies classification-not treatment, prognosis, amputation risk, or hyperbaric-oxygen eligibility.",
+    "koId": "workshop-ko-1 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-severity-score-ko-v1.0.0/collection/DFU-Severity-Score-KO · https://doi.org/10.5281/zenodo.23367043",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://doi.org/10.1002/dmrr.3273",
+      "https://doi.org/10.1177/107110078100200202"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source exposes adaptive questionnaire collection and a separate response-analysis scorer. This record summarizes the classification capability; required-field details need formal specification review."
+    ]
+  },
+  {
+    "id": "C3-DEMO-020",
+    "title": "Diabetic-foot ulcer healing prognosis at 16 weeks",
+    "category": "Prediction and stratification",
+    "operation": "Prognostic classification",
+    "output": "Prognostic group and healing probability",
+    "scope": "One diabetic foot ulcer using initial wound area and duration. Categorical pretreatment prognosis, not a continuous individualized risk equation or a treatment-effect estimate.",
+    "inputs": [
+      {
+        "name": "wound_area",
+        "type": "object",
+        "required": true,
+        "children": [
+          "value",
+          "ucum_code"
+        ]
+      },
+      {
+        "name": "wound_duration",
+        "type": "object",
+        "required": true,
+        "children": [
+          "value",
+          "ucum_code"
+        ]
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Two-Factor Prognostic Model for Diabetic Foot Ulcer Healing by 16 Weeks",
+    "description": "This knowledge object estimates the model-based probability that one diabetic foot ulcer will heal by 16 weeks, using only wound area and wound duration measured at the first clinical visit. It is a categorical pretreatment prognosis; not a continuous individualized risk equation, treatment-effect estimate, HBOT eligibility decision, or treatment recommendation.",
+    "koId": "workshop-ko-4 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-prognostic-indicator-ko-v1.0.0/collection/DFU-Prognostic-Indicator-KO · https://doi.org/10.5281/zenodo.23367115",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://onlinelibrary.wiley.com/doi/10.1111/wrr.13019",
+      "https://pubmed.ncbi.nlm.nih.gov/35470507/"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Prognostic-Indicator-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Prognostic-Indicator-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "Source documentation accepts area in cm2 or mm2 and duration in wk or d. The metadata identifies this as demonstration-only and distinguishes CKS threshold-boundary decisions from the source publication."
+    ]
+  },
+  {
+    "id": "C3-DEMO-021",
+    "title": "Diabetic-foot ulcer HBOT guideline-branch determination",
+    "category": "Clinical decision support",
+    "operation": "Guideline-branch determination",
+    "output": "Guideline-branch result or out-of-scope / error status",
+    "scope": "Implements Figure 6 of the 2015 UHMS guideline using four supplied facts. Does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
+    "inputs": [
+      {
+        "name": "dfu_confirmed",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "wagner_grade",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "acute_surgical_intervention",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "not_healed_after_30_days",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Clinical Practice Guideline Algorithm for Hyperbaric Oxygen Therapy in Diabetic Foot Ulcers Knowledge Object",
+    "description": "This knowledge object converts four supplied facts about one candidate diabetic foot ulcer into one guideline-branch result for adjunctive hyperbaric oxygen therapy (HBO2). It implements Figure 6 of the 2015 UHMS guideline; it does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
+    "koId": "workshop-ko-2 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-treatment-decision-ko-v1.0.0/collection/HBOT-Treatment-Decision-KO · https://doi.org/10.5281/zenodo.23367087",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://pubmed.ncbi.nlm.nih.gov/26152105/"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Treatment-Decision-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Treatment-Decision-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "True/false flags are represented as strings in the documented interface. The metadata identifies this CKS as demonstration-only and distinguishes its added out-of-scope result from the guideline figure."
+    ]
+  },
+  {
+    "id": "C3-DEMO-022",
+    "title": "Outpatient HBOT regimen execution-burden estimation",
+    "category": "Workflow and operational",
+    "operation": "Burden estimation",
+    "output": "Regimen range and burden analysis",
+    "scope": "Estimates execution burden for a contemplated outpatient HBOT course, using one facility, reported travel, and weekday-attendance difficulty; not a treatment-indication decision.",
+    "inputs": [
+      {
+        "name": "hyperbaric_oxygen_therapy_location",
+        "type": "IRI string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "one_way_miles",
+        "type": "number",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "one_way_travel_minutes",
+        "type": "number",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "weekday_attendance_difficulty",
+        "type": "none / some / major",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "DFU HBOT Bounded Regimen and Execution Burden",
+    "description": "This knowledge object estimates the execution burden of a contemplated outpatient HBOT course. It combines a fixed population-level regimen range with one selected facility, patient-reported travel distance and duration, and reported weekday-attendance difficulty.",
+    "koId": "workshop-ko-3 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-regimen-burden-ko-v1.0.0/collection/HBOT-Regimen-Burden-KO · https://doi.org/10.5281/zenodo.23367111",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://uhms.org/images/CPG/UHM_42-3_CPG_for_DFU.pdf",
+      "https://pubmed.ncbi.nlm.nih.gov/26152105/",
+      "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Regimen-Burden-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Regimen-Burden-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "These are the four questionnaire inputs. The analysis invocation also uses a provider-roster version, a completed questionnaire response, and the fixed-regimen artifact."
+    ]
+  }
+]</script>
+<script>
+(function(){'use strict';
+var data=JSON.parse(document.getElementById('atlas-data').textContent), query=document.getElementById('query'), rows=document.getElementById('records'), overlay=document.getElementById('overlay'), previousFocus=null;
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function norm(s){return String(s).toLowerCase().replace(/[–—-]/g,' ').replace(/\s+/g,' ').trim()}
+function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'<span class="sr-only"> (opens in a new tab)</span></a>'}
+function render(submitted){var active=!!submitted&&!!query.value.trim();var terms=norm(query.value).split(' ').filter(Boolean);var matches=active?data.filter(function(r){var text=norm([r.id,r.title,r.category,r.operation,r.output,r.scope,r.description,r.koId,r.sourceTitle,r.repository,r.keywords.join(' '),r.inputs.map(function(i){return i.name}).join(' ')].join(' '));return terms.every(function(t){return text.indexOf(t)!==-1||text.replace(/ /g,'').indexOf(t.replace(/ /g,''))!==-1})}):[];rows.innerHTML=matches.map(function(r){return '<tr><td><button class="code" data-id="'+r.id+'" aria-label="Open '+esc(r.title)+'">'+r.id+'</button></td><td><button class="name" data-id="'+r.id+'">'+esc(r.title)+'</button><span class="operation">'+esc(r.operation)+'</span></td><td class="category-col"><span class="category">'+esc(r.category)+'</span></td><td class="output-col">'+esc(r.output)+'</td><td class="source-col"><span class="source">'+esc(r.repository)+'</span></td></tr>'}).join('');el('result-count').innerHTML=active?'<strong>'+matches.length+'</strong> of '+data.length+' capabilities matching “'+esc(query.value.trim())+'”':'Enter a search to explore the atlas';el('start').hidden=active;document.querySelector('.table-scroll').hidden=!active||matches.length===0;el('empty').hidden=!active||matches.length!==0;el('clear').hidden=!query.value;el('total').textContent=data.length;el('about-total').textContent=data.length;el('about-sources').textContent=Array.from(new Set(data.map(function(r){return r.repository}))).length;}
+function showPage(about){el('explore').hidden=about;el('about').hidden=!about;el('explore-nav').className=about?'':'active';el('about-nav').className=about?'active':'';el('explore-nav').removeAttribute('aria-current');el('about-nav').removeAttribute('aria-current');el(about?'about-nav':'explore-nav').setAttribute('aria-current','page');el('main').focus();}
+function openRecord(id){var r=data.filter(function(x){return x.id===id})[0];if(!r)return;previousFocus=document.activeElement;
+el('detail').innerHTML='<div class="detail-code">'+esc(r.id)+' · PROVISIONAL</div><h2 id="record-title">'+esc(r.title)+'</h2><span class="badge">Source-derived draft</span><dl class="detail-grid"><div><dt>Category</dt><dd>'+esc(r.category)+'</dd></div><div><dt>Operation</dt><dd>'+esc(r.operation)+'</dd></div></dl><h3>What it computes</h3><p>'+esc(r.description)+'</p><h3>Scope and conditions</h3><p>'+esc(r.scope)+'</p><h3>Inputs</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Output</h3><p>'+esc(r.output)+'</p><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'<h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div><h3>Review notes</h3><div class="review-note"><ul>'+r.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div><h3>Operational evidence</h3><p>Not assessed. Repository presence does not establish deployment, execution, or clinical effectiveness.</p>';
+overlay.hidden=false;document.body.style.overflow='hidden';el('close').focus();}
+function closeRecord(){overlay.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
+el('search-form').addEventListener('submit',function(e){e.preventDefault();render(true)});query.addEventListener('input',function(){render(false)});function reset(){query.value='';render();query.focus()};el('clear').addEventListener('click',reset);el('reset').addEventListener('click',reset);
+rows.addEventListener('click',function(e){var button=e.target.closest('button[data-id]');if(button)openRecord(button.getAttribute('data-id'))});el('close').addEventListener('click',closeRecord);overlay.addEventListener('click',function(e){if(e.target===overlay)closeRecord()});document.addEventListener('keydown',function(e){if(overlay.hidden)return;if(e.key==='Escape'){e.preventDefault();closeRecord()}if(e.key==='Tab'){var focusable=overlay.querySelectorAll('button,a[href],[tabindex="0"]');var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});el('explore-nav').addEventListener('click',function(){showPage(false)});el('about-nav').addEventListener('click',function(){showPage(true)});el('about-link').addEventListener('click',function(){showPage(true)});el('return-search').addEventListener('click',function(){showPage(false);query.focus()});render();
+}());
+</script>
+<noscript><p style="padding:30px">Enable JavaScript to search this self-contained atlas prototype.</p></noscript>
+</body></html>
