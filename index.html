@@ -130,6 +130,24 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .capability-leaf .detail-code{white-space:nowrap;font-size:11px}
 @media(max-width:900px){.browse-content{padding-left:24px;padding-right:24px}}
 @media(max-width:600px){.browse-content{padding:0 17px 24px}.hierarchy-note{align-items:flex-start;flex-direction:column;gap:8px}.hierarchy summary{padding:12px;font-size:14px}.branch-children{margin-left:12px;margin-right:6px;padding-left:6px}.capability-leaf{align-items:flex-start;flex-direction:column;gap:4px}}
+
+.use-code{font-size:13px;margin:0 0 3px}
+.fhir-back{border:0;background:none;color:var(--purple);padding:0;font-size:13px;margin-bottom:18px}
+.panel .fhir-lead{font-size:15px;margin-bottom:15px}
+.fhir-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:20px 0 16px}
+.fhir-tabs button{border:0;border-bottom:3px solid transparent;padding:11px 8px;background:white;color:var(--muted);font-size:13px;flex:1}
+.fhir-tabs button[aria-selected=true]{color:var(--purple);border-bottom-color:var(--purple);font-weight:650}
+.fhir-tabs button:disabled{opacity:.5}
+.fhir-caption{background:var(--pale);border:1px solid var(--line);border-radius:6px;padding:14px;margin-bottom:15px}
+.panel .fhir-caption p{margin:0;font-size:13px}
+.fhir-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.fhir-actions button{font-size:12px;padding:7px 11px}
+.fhir-json{width:100%;height:310px;resize:vertical;border:1px solid #d8cfe3;border-radius:6px;background:#faf9fc;color:#342a40;padding:15px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.55;tab-size:2}
+.fhir-status{font-size:12px;color:var(--muted);min-height:20px}
+.fhir-convention{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.panel .fhir-convention p{font-size:12px;overflow-wrap:anywhere}
+.fhir-convention summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--purple)}
+@media(max-width:600px){.fhir-tabs button{font-size:12px;padding:10px 3px}.fhir-json{height:270px}}
 </style>
 </head>
 <body>
@@ -183,7 +201,854 @@ body{min-height:100vh;display:flex;flex-direction:column}
 </footer>
 </div></div>
 
-<div id="overlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="record-title" tabindex="-1"><div class="panel-head"><span>Capability record</span><button id="close" class="close" aria-label="Close record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="detail" class="panel-body"></div></section></div>
+<div id="overlay" class="overlay" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="record-title" tabindex="-1"><div class="panel-head"><span>Capability record</span><button id="close" class="close" aria-label="Close record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div id="detail" class="panel-body"></div><div id="fhir-view" class="panel-body" hidden></div></section></div>
+<script id="fhir-data" type="application/json">{
+  "base": "https://kgrid.github.io/C3Atlas/fhir",
+  "version": "0.1.0",
+  "definitions": [
+    {
+      "resourceType": "StructureDefinition",
+      "id": "computational-capability",
+      "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability",
+      "version": "0.1.0",
+      "name": "ComputationalCapability",
+      "title": "Computational capability association",
+      "status": "draft",
+      "experimental": true,
+      "description": "Proposed C3Atlas convention. On Library, asserts that the described artifact implements the identified capability. On Observation, asserts that the result was produced using that capability. This assertion alone does not establish correct execution, clinical validity, or automated local operation.",
+      "fhirVersion": "4.0.1",
+      "kind": "complex-type",
+      "abstract": false,
+      "context": [
+        {
+          "type": "element",
+          "expression": "Library"
+        },
+        {
+          "type": "element",
+          "expression": "Observation"
+        }
+      ],
+      "type": "Extension",
+      "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+      "derivation": "constraint",
+      "differential": {
+        "element": [
+          {
+            "id": "Extension",
+            "path": "Extension",
+            "short": "Computational capability association",
+            "definition": "Proposed C3Atlas convention. On Library, asserts that the described artifact implements the identified capability. On Observation, asserts that the result was produced using that capability. This assertion alone does not establish correct execution, clinical validity, or automated local operation."
+          },
+          {
+            "id": "Extension.extension",
+            "path": "Extension.extension",
+            "max": "0"
+          },
+          {
+            "id": "Extension.url",
+            "path": "Extension.url",
+            "fixedUri": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability"
+          },
+          {
+            "id": "Extension.value[x]",
+            "path": "Extension.value[x]",
+            "min": 1,
+            "max": "1",
+            "type": [
+              {
+                "code": "Coding"
+              }
+            ]
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Proposed C3Atlas convention. On Library, asserts that the described artifact implements the identified capability. On Observation, asserts that the result was produced using that capability. This assertion alone does not establish correct execution, clinical validity, or automated local operation.</p></div>"
+      }
+    },
+    {
+      "resourceType": "StructureDefinition",
+      "id": "knowledge-artifact",
+      "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/knowledge-artifact",
+      "version": "0.1.0",
+      "name": "KnowledgeArtifact",
+      "title": "Knowledge artifact used",
+      "status": "draft",
+      "experimental": true,
+      "description": "Proposed C3Atlas convention: canonical URL and business version of the FHIR Library describing the knowledge artifact asserted to have been used in deriving this result. This identifies a described artifact, not the running software or execution event.",
+      "fhirVersion": "4.0.1",
+      "kind": "complex-type",
+      "abstract": false,
+      "context": [
+        {
+          "type": "element",
+          "expression": "Observation"
+        }
+      ],
+      "type": "Extension",
+      "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+      "derivation": "constraint",
+      "differential": {
+        "element": [
+          {
+            "id": "Extension",
+            "path": "Extension",
+            "short": "Knowledge artifact used",
+            "definition": "Proposed C3Atlas convention: canonical URL and business version of the FHIR Library describing the knowledge artifact asserted to have been used in deriving this result. This identifies a described artifact, not the running software or execution event."
+          },
+          {
+            "id": "Extension.extension",
+            "path": "Extension.extension",
+            "max": "0"
+          },
+          {
+            "id": "Extension.url",
+            "path": "Extension.url",
+            "fixedUri": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/knowledge-artifact"
+          },
+          {
+            "id": "Extension.value[x]",
+            "path": "Extension.value[x]",
+            "min": 1,
+            "max": "1",
+            "type": [
+              {
+                "code": "canonical"
+              }
+            ]
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Proposed C3Atlas convention: canonical URL and business version of the FHIR Library describing the knowledge artifact asserted to have been used in deriving this result. This identifies a described artifact, not the running software or execution event.</p></div>"
+      }
+    }
+  ],
+  "examples": {
+    "C3-10013-1": {
+      "library": {
+        "resourceType": "Library",
+        "id": "kgrid-mrci",
+        "url": "https://example.org/c3atlas/Library/kgrid-mrci",
+        "identifier": [
+          {
+            "value": "ark:/99999/mrci/v1.0"
+          }
+        ],
+        "version": "0.1.0",
+        "name": "KgridMrciExample",
+        "title": "Computation of Medication Regimen Complexity Index — illustrative FHIR description",
+        "status": "draft",
+        "experimental": true,
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/library-type",
+              "code": "logic-library"
+            }
+          ]
+        },
+        "description": "Illustrative FHIR description, not an authoritative publication of the source artifact. Source version: v1.0. Library.version identifies this example representation, not the native artifact version. Source snapshot revision: 87009809f7d0c4d924b17e16468e130df7887653. No clinical execution is demonstrated.",
+        "extension": [
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability",
+            "valueCoding": {
+              "system": "https://kgrid.github.io/C3Atlas/fhir/CodeSystem/capabilities",
+              "version": "0.1.0",
+              "code": "C3-10013-1",
+              "display": "Medication Regimen Complexity Index calculation"
+            }
+          }
+        ],
+        "relatedArtifact": [
+          {
+            "type": "documentation",
+            "label": "Native identifier and version: ark:/99999/mrci/v1.0; v1.0",
+            "url": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/metadata.json"
+          },
+          {
+            "type": "documentation",
+            "label": "Pinned source documentation",
+            "url": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/service.yaml"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Computation of Medication Regimen Complexity Index — illustrative FHIR description</p><p>Illustrative FHIR description, not an authoritative publication of the source artifact. Source version: v1.0. Library.version identifies this example representation, not the native artifact version. Source snapshot revision: 87009809f7d0c4d924b17e16468e130df7887653. No clinical execution is demonstrated.</p></div>"
+        }
+      },
+      "observation": {
+        "resourceType": "Observation",
+        "id": "kgrid-mrci-synthetic-result",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC EXAMPLE ONLY. Medication Regimen Complexity Index. The sample value was not calculated. No patient care, clinical correctness, or actual execution is represented.</p></div>"
+        },
+        "contained": [
+          {
+            "resourceType": "Patient",
+            "id": "synthetic-patient",
+            "identifier": [
+              {
+                "system": "https://example.org/c3atlas/synthetic-patients",
+                "value": "demo-only"
+              }
+            ],
+            "name": [
+              {
+                "text": "Synthetic example patient"
+              }
+            ]
+          },
+          {
+            "resourceType": "DocumentReference",
+            "id": "input-snapshot",
+            "status": "current",
+            "description": "Illustrative input snapshot: a synthetic prescription list. The native patient-with-prescription-list schema has not been resolved in this Atlas record. No executable input mapping or calculated relationship to the example value is asserted.",
+            "content": [
+              {
+                "attachment": {
+                  "contentType": "text/plain",
+                  "title": "Illustrative input snapshot: a synthetic prescription list. The native patient-with-prescription-list schema has not been resolved in this Atlas record. No executable input mapping or calculated relationship to the example value is asserted.",
+                  "data": "SWxsdXN0cmF0aXZlIGlucHV0IHNuYXBzaG90OiBhIHN5bnRoZXRpYyBwcmVzY3JpcHRpb24gbGlzdC4gVGhlIG5hdGl2ZSBwYXRpZW50LXdpdGgtcHJlc2NyaXB0aW9uLWxpc3Qgc2NoZW1hIGhhcyBub3QgYmVlbiByZXNvbHZlZCBpbiB0aGlzIEF0bGFzIHJlY29yZC4gTm8gZXhlY3V0YWJsZSBpbnB1dCBtYXBwaW5nIG9yIGNhbGN1bGF0ZWQgcmVsYXRpb25zaGlwIHRvIHRoZSBleGFtcGxlIHZhbHVlIGlzIGFzc2VydGVkLg=="
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType",
+            "valueCode": "inferred"
+          },
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability",
+            "valueCoding": {
+              "system": "https://kgrid.github.io/C3Atlas/fhir/CodeSystem/capabilities",
+              "version": "0.1.0",
+              "code": "C3-10013-1",
+              "display": "Medication Regimen Complexity Index calculation"
+            }
+          },
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/knowledge-artifact",
+            "valueCanonical": "https://example.org/c3atlas/Library/kgrid-mrci|0.1.0"
+          }
+        ],
+        "status": "final",
+        "code": {
+          "text": "Medication Regimen Complexity Index"
+        },
+        "subject": {
+          "reference": "#synthetic-patient"
+        },
+        "effectiveDateTime": "2026-12-06T12:00:00Z",
+        "valueQuantity": {
+          "value": 8
+        },
+        "derivedFrom": [
+          {
+            "reference": "#input-snapshot"
+          }
+        ],
+        "note": [
+          {
+            "text": "Synthetic demonstration of a proposed representation only; value not computed. Final describes the fictional observation lifecycle, not clinical validation. No Inference profile conformance is claimed."
+          }
+        ]
+      }
+    },
+    "C3-10019-8": {
+      "library": {
+        "resourceType": "Library",
+        "id": "kgrid-wagner",
+        "url": "https://example.org/c3atlas/Library/kgrid-wagner",
+        "identifier": [
+          {
+            "value": "https://doi.org/10.5281/zenodo.23367043"
+          }
+        ],
+        "version": "0.1.0",
+        "name": "KgridWagnerExample",
+        "title": "Meggitt-Wagner Classification of Diabetic Foot Lesions Knowledge Object — illustrative FHIR description",
+        "status": "draft",
+        "experimental": true,
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/library-type",
+              "code": "logic-library"
+            }
+          ]
+        },
+        "description": "Illustrative FHIR description, not an authoritative publication of the source artifact. Source version: 1.0. Library.version identifies this example representation, not the native artifact version. Source snapshot revision: 068c131747fb2289600ff93a161daa252c6cada9. No clinical execution is demonstrated.",
+        "extension": [
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability",
+            "valueCoding": {
+              "system": "https://kgrid.github.io/C3Atlas/fhir/CodeSystem/capabilities",
+              "version": "0.1.0",
+              "code": "C3-10019-8",
+              "display": "Meggitt–Wagner diabetic-foot lesion classification"
+            }
+          }
+        ],
+        "relatedArtifact": [
+          {
+            "type": "documentation",
+            "label": "Native identifier and version: workshop-ko-1 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-severity-score-ko-v1.0.0/collection/DFU-Severity-Score-KO · https://doi.org/10.5281/zenodo.23367043; 1.0",
+            "url": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/metadata.json"
+          },
+          {
+            "type": "documentation",
+            "label": "Pinned source documentation",
+            "url": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/README.md"
+          }
+        ],
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Meggitt-Wagner Classification of Diabetic Foot Lesions Knowledge Object — illustrative FHIR description</p><p>Illustrative FHIR description, not an authoritative publication of the source artifact. Source version: 1.0. Library.version identifies this example representation, not the native artifact version. Source snapshot revision: 068c131747fb2289600ff93a161daa252c6cada9. No clinical execution is demonstrated.</p></div>"
+        }
+      },
+      "observation": {
+        "resourceType": "Observation",
+        "id": "kgrid-wagner-synthetic-result",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>SYNTHETIC EXAMPLE ONLY. Meggitt-Wagner diabetic-foot lesion grade. The sample value was not calculated. No patient care, clinical correctness, or actual execution is represented.</p></div>"
+        },
+        "contained": [
+          {
+            "resourceType": "Patient",
+            "id": "synthetic-patient",
+            "identifier": [
+              {
+                "system": "https://example.org/c3atlas/synthetic-patients",
+                "value": "demo-only"
+              }
+            ],
+            "name": [
+              {
+                "text": "Synthetic example patient"
+              }
+            ]
+          },
+          {
+            "resourceType": "DocumentReference",
+            "id": "input-snapshot",
+            "status": "current",
+            "description": "Illustrative input snapshot: an assessment of one synthetic diabetic foot lesion. The native questionnaire-to-FHIR mapping is not specified by this example. The sample grade is illustrative and was not computed from this document.",
+            "content": [
+              {
+                "attachment": {
+                  "contentType": "text/plain",
+                  "title": "Illustrative input snapshot: an assessment of one synthetic diabetic foot lesion. The native questionnaire-to-FHIR mapping is not specified by this example. The sample grade is illustrative and was not computed from this document.",
+                  "data": "SWxsdXN0cmF0aXZlIGlucHV0IHNuYXBzaG90OiBhbiBhc3Nlc3NtZW50IG9mIG9uZSBzeW50aGV0aWMgZGlhYmV0aWMgZm9vdCBsZXNpb24uIFRoZSBuYXRpdmUgcXVlc3Rpb25uYWlyZS10by1GSElSIG1hcHBpbmcgaXMgbm90IHNwZWNpZmllZCBieSB0aGlzIGV4YW1wbGUuIFRoZSBzYW1wbGUgZ3JhZGUgaXMgaWxsdXN0cmF0aXZlIGFuZCB3YXMgbm90IGNvbXB1dGVkIGZyb20gdGhpcyBkb2N1bWVudC4="
+                }
+              }
+            ]
+          }
+        ],
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType",
+            "valueCode": "inferred"
+          },
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/computational-capability",
+            "valueCoding": {
+              "system": "https://kgrid.github.io/C3Atlas/fhir/CodeSystem/capabilities",
+              "version": "0.1.0",
+              "code": "C3-10019-8",
+              "display": "Meggitt–Wagner diabetic-foot lesion classification"
+            }
+          },
+          {
+            "url": "https://kgrid.github.io/C3Atlas/fhir/StructureDefinition/knowledge-artifact",
+            "valueCanonical": "https://example.org/c3atlas/Library/kgrid-wagner|0.1.0"
+          }
+        ],
+        "status": "final",
+        "code": {
+          "text": "Meggitt-Wagner diabetic-foot lesion grade"
+        },
+        "subject": {
+          "reference": "#synthetic-patient"
+        },
+        "effectiveDateTime": "2026-12-06T12:00:00Z",
+        "valueInteger": 2,
+        "derivedFrom": [
+          {
+            "reference": "#input-snapshot"
+          }
+        ],
+        "note": [
+          {
+            "text": "Synthetic demonstration of a proposed representation only; value not computed. Final describes the fictional observation lifecycle, not clinical validation. No Inference profile conformance is claimed."
+          }
+        ]
+      }
+    }
+  },
+  "dependencies": [
+    {
+      "resourceType": "StructureDefinition",
+      "id": "cpg-caseFeatureType",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+          "valueCode": "cds"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType",
+      "identifier": [
+        {
+          "system": "urn:ietf:rfc:3986",
+          "value": "urn:oid:2.16.840.1.113883.4.642.40.48.42.28"
+        }
+      ],
+      "version": "2.0.0",
+      "name": "CPGCaseFeatureType",
+      "title": "CPG Case Feature Type Extension",
+      "status": "active",
+      "experimental": false,
+      "date": "2024-11-26T16:34:39+00:00",
+      "publisher": "HL7 International / Clinical Decision Support",
+      "contact": [
+        {
+          "name": "HL7 International / Clinical Decision Support",
+          "telecom": [
+            {
+              "system": "url",
+              "value": "http://www.hl7.org/Special/committees/dss"
+            }
+          ]
+        }
+      ],
+      "description": "Describes whether the case feature is asserted or inferred.",
+      "jurisdiction": [
+        {
+          "coding": [
+            {
+              "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+              "code": "001",
+              "display": "World"
+            }
+          ]
+        }
+      ],
+      "fhirVersion": "4.0.1",
+      "mapping": [
+        {
+          "identity": "rim",
+          "uri": "http://hl7.org/v3",
+          "name": "RIM Mapping"
+        }
+      ],
+      "kind": "complex-type",
+      "abstract": false,
+      "context": [
+        {
+          "type": "element",
+          "expression": "Resource"
+        }
+      ],
+      "type": "Extension",
+      "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Extension",
+      "derivation": "constraint",
+      "snapshot": {
+        "element": [
+          {
+            "id": "Extension",
+            "path": "Extension",
+            "short": "CPG Case Feature Type Extension",
+            "definition": "Describes whether the case feature is asserted or inferred.",
+            "min": 0,
+            "max": "*",
+            "base": {
+              "path": "Extension",
+              "min": 0,
+              "max": "*"
+            },
+            "condition": [
+              "ele-1"
+            ],
+            "constraint": [
+              {
+                "key": "ele-1",
+                "severity": "error",
+                "human": "All FHIR elements must have a @value or children",
+                "expression": "hasValue() or (children().count() > id.count())",
+                "xpath": "@value|f:*|h:div",
+                "source": "http://hl7.org/fhir/StructureDefinition/Element"
+              },
+              {
+                "key": "ext-1",
+                "severity": "error",
+                "human": "Must have either extensions or value[x], not both",
+                "expression": "extension.exists() != value.exists()",
+                "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), 'value')])",
+                "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+              }
+            ],
+            "isModifier": false
+          },
+          {
+            "id": "Extension.id",
+            "path": "Extension.id",
+            "representation": [
+              "xmlAttr"
+            ],
+            "short": "Unique id for inter-element referencing",
+            "definition": "Unique id for the element within a resource (for internal references). This may be any string value that does not contain spaces.",
+            "min": 0,
+            "max": "1",
+            "base": {
+              "path": "Element.id",
+              "min": 0,
+              "max": "1"
+            },
+            "type": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                    "valueUrl": "string"
+                  }
+                ],
+                "code": "http://hl7.org/fhirpath/System.String"
+              }
+            ],
+            "isModifier": false,
+            "isSummary": false,
+            "mapping": [
+              {
+                "identity": "rim",
+                "map": "n/a"
+              }
+            ]
+          },
+          {
+            "id": "Extension.extension",
+            "path": "Extension.extension",
+            "slicing": {
+              "discriminator": [
+                {
+                  "type": "value",
+                  "path": "url"
+                }
+              ],
+              "description": "Extensions are always sliced by (at least) url",
+              "rules": "open"
+            },
+            "short": "Extension",
+            "definition": "An Extension",
+            "min": 0,
+            "max": "0",
+            "base": {
+              "path": "Element.extension",
+              "min": 0,
+              "max": "*"
+            },
+            "type": [
+              {
+                "code": "Extension"
+              }
+            ],
+            "constraint": [
+              {
+                "key": "ele-1",
+                "severity": "error",
+                "human": "All FHIR elements must have a @value or children",
+                "expression": "hasValue() or (children().count() > id.count())",
+                "xpath": "@value|f:*|h:div",
+                "source": "http://hl7.org/fhir/StructureDefinition/Element"
+              },
+              {
+                "key": "ext-1",
+                "severity": "error",
+                "human": "Must have either extensions or value[x], not both",
+                "expression": "extension.exists() != value.exists()",
+                "xpath": "exists(f:extension)!=exists(f:*[starts-with(local-name(.), \"value\")])",
+                "source": "http://hl7.org/fhir/StructureDefinition/Extension"
+              }
+            ],
+            "isModifier": false,
+            "isSummary": false
+          },
+          {
+            "id": "Extension.url",
+            "path": "Extension.url",
+            "representation": [
+              "xmlAttr"
+            ],
+            "short": "identifies the meaning of the extension",
+            "definition": "Source of the definition for the extension code - a logical name or a URL.",
+            "comment": "The definition may point directly to a computable or human-readable definition of the extensibility codes, or it may be a logical URI as declared in some other specification. The definition SHALL be a URI for the Structure Definition defining the extension.",
+            "min": 1,
+            "max": "1",
+            "base": {
+              "path": "Extension.url",
+              "min": 1,
+              "max": "1"
+            },
+            "type": [
+              {
+                "extension": [
+                  {
+                    "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-fhir-type",
+                    "valueUrl": "uri"
+                  }
+                ],
+                "code": "http://hl7.org/fhirpath/System.String"
+              }
+            ],
+            "fixedUri": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType",
+            "isModifier": false,
+            "isSummary": false,
+            "mapping": [
+              {
+                "identity": "rim",
+                "map": "N/A"
+              }
+            ]
+          },
+          {
+            "id": "Extension.value[x]",
+            "path": "Extension.value[x]",
+            "short": "Value of extension",
+            "definition": "Value of extension - must be one of a constrained set of the data types (see [Extensibility](http://hl7.org/fhir/R4/extensibility.html) for a list).",
+            "min": 0,
+            "max": "1",
+            "base": {
+              "path": "Extension.value[x]",
+              "min": 0,
+              "max": "1"
+            },
+            "type": [
+              {
+                "code": "code"
+              }
+            ],
+            "constraint": [
+              {
+                "key": "ele-1",
+                "severity": "error",
+                "human": "All FHIR elements must have a @value or children",
+                "expression": "hasValue() or (children().count() > id.count())",
+                "xpath": "@value|f:*|h:div",
+                "source": "http://hl7.org/fhir/StructureDefinition/Element"
+              }
+            ],
+            "isModifier": false,
+            "isSummary": false,
+            "binding": {
+              "strength": "required",
+              "description": "Whether the case feature is asserted or inferred",
+              "valueSet": "http://hl7.org/fhir/uv/cpg/ValueSet/cpg-casefeature-type-vs"
+            },
+            "mapping": [
+              {
+                "identity": "rim",
+                "map": "N/A"
+              }
+            ]
+          }
+        ]
+      },
+      "differential": {
+        "element": [
+          {
+            "id": "Extension",
+            "path": "Extension",
+            "short": "CPG Case Feature Type Extension",
+            "definition": "Describes whether the case feature is asserted or inferred."
+          },
+          {
+            "id": "Extension.extension",
+            "path": "Extension.extension",
+            "max": "0"
+          },
+          {
+            "id": "Extension.url",
+            "path": "Extension.url",
+            "fixedUri": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType"
+          },
+          {
+            "id": "Extension.value[x]",
+            "path": "Extension.value[x]",
+            "type": [
+              {
+                "code": "code"
+              }
+            ],
+            "binding": {
+              "strength": "required",
+              "description": "Whether the case feature is asserted or inferred",
+              "valueSet": "http://hl7.org/fhir/uv/cpg/ValueSet/cpg-casefeature-type-vs"
+            }
+          }
+        ]
+      },
+      "text": {
+        "status": "extensions",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: StructureDefinition cpg-caseFeatureType</b></p><a name=\"cpg-caseFeatureType\"> </a><a name=\"hccpg-caseFeatureType\"> </a><a name=\"cpg-caseFeatureType-en-US\"> </a><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"border: 0px #F0F0F0 solid; font-size: 11px; font-family: verdana; vertical-align: top;\"><tr style=\"border: 1px #F0F0F0 solid; font-size: 11px; font-family: verdana; vertical-align: top\"><th style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"The logical name of the element\">Name</a></th><th style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Information about the use of the element\">Flags</a></th><th style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Minimum and Maximum # of times the element can appear in the instance\">Card.</a></th><th style=\"width: 100px\" class=\"hierarchy\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Reference to the type of the element\">Type</a></th><th style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Additional information about the element\">Description &amp; Constraints</a><span style=\"float: right\"><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/></a></span></th></tr><tr style=\"border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white\"><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px; white-space: nowrap; background-image: url(tbl_bck1.png)\" class=\"hierarchy\"><img src=\"tbl_spacer.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\".\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <a href=\"StructureDefinition-cpg-caseFeatureType-definitions.html#Extension\" title=\"Describes whether the case feature is asserted or inferred.\">Extension</a><a name=\"Extension\"> </a></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"opacity: 0.5\">0</span><span style=\"opacity: 0.5\">..</span><span style=\"opacity: 0.5\">*</span></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"http://hl7.org/fhir/R4/extensibility.html#Extension\">Extension</a></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\">CPG Case Feature Type Extension</td></tr>\r\n<tr style=\"border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7\"><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px; white-space: nowrap; background-image: url(tbl_bck10.png)\" class=\"hierarchy\"><img src=\"tbl_spacer.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_extension_simple.png\" alt=\".\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Simple Extension\" class=\"hierarchy\"/> <span style=\"text-decoration:line-through\">extension</span><a name=\"Extension.extension\"> </a></td><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"text-decoration:line-through\"/><span style=\"text-decoration:line-through\">0</span><span style=\"text-decoration:line-through\">..</span><span style=\"text-decoration:line-through\">0</span></td><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/></tr>\r\n<tr style=\"border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: white\"><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px; white-space: nowrap; background-image: url(tbl_bck10.png)\" class=\"hierarchy\"><img src=\"tbl_spacer.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_element.gif\" alt=\".\" style=\"background-color: white; background-color: inherit\" title=\"Element\" class=\"hierarchy\"/> <a href=\"StructureDefinition-cpg-caseFeatureType-definitions.html#Extension.url\">url</a><a name=\"Extension.url\"> </a></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"opacity: 0.5\">1</span><span style=\"opacity: 0.5\">..</span><span style=\"opacity: 0.5\">1</span></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a style=\"opacity: 0.5\" href=\"http://hl7.org/fhir/R4/datatypes.html#uri\">uri</a></td><td style=\"vertical-align: top; text-align : left; background-color: white; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"color: darkgreen\">&quot;http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-caseFeatureType&quot;</span></td></tr>\r\n<tr style=\"border: 0px #F0F0F0 solid; padding:0px; vertical-align: top; background-color: #F7F7F7\"><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px; white-space: nowrap; background-image: url(tbl_bck00.png)\" class=\"hierarchy\"><img src=\"tbl_spacer.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"tbl_vjoin_end.png\" alt=\".\" style=\"background-color: inherit\" class=\"hierarchy\"/><img src=\"icon_primitive.png\" alt=\".\" style=\"background-color: #F7F7F7; background-color: inherit\" title=\"Primitive Data Type\" class=\"hierarchy\"/> <a href=\"StructureDefinition-cpg-caseFeatureType-definitions.html#Extension.value[x]\">value[x]</a><a name=\"Extension.value_x_\"> </a></td><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"/><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"opacity: 0.5\">0</span><span style=\"opacity: 0.5\">..</span><span style=\"opacity: 0.5\">1</span></td><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><a href=\"http://hl7.org/fhir/R4/datatypes.html#code\">code</a></td><td style=\"vertical-align: top; text-align : left; background-color: #F7F7F7; border: 0px #F0F0F0 solid; padding:0px 4px 0px 4px\" class=\"hierarchy\"><span style=\"opacity: 0.5\">Value of extension</span><br/><span style=\"font-weight:bold\">Binding: </span><a href=\"ValueSet-cpg-casefeature-type-vs.html\" title=\"http://hl7.org/fhir/uv/cpg/ValueSet/cpg-casefeature-type-vs\">CPG Case Feature Type Value Set</a> (<a href=\"http://hl7.org/fhir/R4/terminologies.html#required\" title=\"To be conformant, the concept in this element SHALL be from the specified value set.\">required</a>): Whether the case feature is asserted or inferred<br/><br/></td></tr>\r\n<tr><td colspan=\"5\" class=\"hierarchy\"><br/><a href=\"https://build.fhir.org/ig/FHIR/ig-guidance/readingIgs.html#table-views\" title=\"Legend for this format\"><img src=\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3goXBCwdPqAP0wAAAldJREFUOMuNk0tIlFEYhp9z/vE2jHkhxXA0zJCMitrUQlq4lnSltEqCFhFG2MJFhIvIFpkEWaTQqjaWZRkp0g26URZkTpbaaOJkDqk10szoODP//7XIMUe0elcfnPd9zsfLOYplGrpRwZaqTtw3K7PtGem7Q6FoidbGgqHVy/HRb669R+56zx7eRV1L31JGxYbBtjKK93cxeqfyQHbehkZbUkK20goELEuIzEd+dHS+qz/Y8PTSif0FnGkbiwcAjHaU1+QWOptFiyCLp/LnKptpqIuXHx6rbR26kJcBX3yLgBfnd7CxwJmflpP2wUg0HIAoUUpZBmKzELGWcN8nAr6Gpu7tLU/CkwAaoKTWRSQyt89Q8w6J+oVQkKnBoblH7V0PPvUOvDYXfopE/SJmALsxnVm6LbkotrUtNowMeIrVrBcBpaMmdS0j9df7abpSuy7HWehwJdt1lhVwi/J58U5beXGAF6c3UXLycw1wdFklArBn87xdh0ZsZtArghBdAA3+OEDVubG4UEzP6x1FOWneHh2VDAHBAt80IbdXDcesNoCvs3E5AFyNSU5nbrDPZpcUEQQTFZiEVx+51fxMhhyJEAgvlriadIJZZksRuwBYMOPBbO3hePVVqgEJhFeUuFLhIPkRP6BQLIBrmMenujm/3g4zc398awIe90Zb5A1vREALqneMcYgP/xVQWlG+Ncu5vgwwlaUNx+3799rfe96u9K0JSDXcOzOTJg4B6IgmXfsygc7/Bvg9g9E58/cDVmGIBOP/zT8Bz1zqWqpbXIsd0O9hajXfL6u4BaOS6SeWAAAAAElFTkSuQmCC\" alt=\"doco\" style=\"background-color: inherit\"/> Documentation for this format</a></td></tr></table></div>"
+      }
+    },
+    {
+      "resourceType": "ValueSet",
+      "id": "cpg-casefeature-type-vs",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "shareable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "computable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "publishable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+          "valueCode": "cds"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/cpg/ValueSet/cpg-casefeature-type-vs",
+      "identifier": [
+        {
+          "system": "urn:ietf:rfc:3986",
+          "value": "urn:oid:2.16.840.1.113883.4.642.40.48.48.5"
+        }
+      ],
+      "version": "2.0.0",
+      "name": "CPGCaseFeatureTypeVS",
+      "title": "CPG Case Feature Type Value Set",
+      "status": "active",
+      "experimental": false,
+      "date": "2024-11-26T16:34:39+00:00",
+      "publisher": "HL7 International / Clinical Decision Support",
+      "contact": [
+        {
+          "name": "HL7 International / Clinical Decision Support",
+          "telecom": [
+            {
+              "system": "url",
+              "value": "http://www.hl7.org/Special/committees/dss"
+            }
+          ]
+        }
+      ],
+      "description": "A type of activity that can be performed as part of the delivery of guideline-based care",
+      "jurisdiction": [
+        {
+          "coding": [
+            {
+              "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+              "code": "001",
+              "display": "World"
+            }
+          ]
+        }
+      ],
+      "compose": {
+        "include": [
+          {
+            "system": "http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-casefeature-type-cs"
+          }
+        ]
+      },
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: ValueSet cpg-casefeature-type-vs</b></p><a name=\"cpg-casefeature-type-vs\"> </a><a name=\"hccpg-casefeature-type-vs\"> </a><a name=\"cpg-casefeature-type-vs-en-US\"> </a><ul><li>Include all codes defined in <a href=\"CodeSystem-cpg-casefeature-type-cs.html\"><code>http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-casefeature-type-cs</code></a></li></ul></div>"
+      }
+    },
+    {
+      "resourceType": "CodeSystem",
+      "id": "cpg-casefeature-type-cs",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "shareable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "computable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-knowledgeCapability",
+          "valueCode": "publishable"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/structuredefinition-wg",
+          "valueCode": "cds"
+        }
+      ],
+      "url": "http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-casefeature-type-cs",
+      "identifier": [
+        {
+          "system": "urn:ietf:rfc:3986",
+          "value": "urn:oid:2.16.840.1.113883.4.642.40.48.16.5"
+        }
+      ],
+      "version": "2.0.0",
+      "name": "CPGCaseFeatureTypeCS",
+      "title": "CPG Case Feature Type Code System",
+      "status": "active",
+      "experimental": false,
+      "date": "2024-11-26T16:34:39+00:00",
+      "publisher": "HL7 International / Clinical Decision Support",
+      "contact": [
+        {
+          "name": "HL7 International / Clinical Decision Support",
+          "telecom": [
+            {
+              "system": "url",
+              "value": "http://www.hl7.org/Special/committees/dss"
+            }
+          ]
+        }
+      ],
+      "description": "The type of a case feature, whether asserted (i.e. documented in the patient's record) or inferred (i.e. calculated from the case feature expression)",
+      "jurisdiction": [
+        {
+          "coding": [
+            {
+              "system": "http://unstats.un.org/unsd/methods/m49/m49.htm",
+              "code": "001",
+              "display": "World"
+            }
+          ]
+        }
+      ],
+      "caseSensitive": true,
+      "valueSet": "http://hl7.org/fhir/uv/cpg/ValueSet/cpg-casefeature-type-vs",
+      "content": "complete",
+      "count": 2,
+      "concept": [
+        {
+          "code": "asserted",
+          "display": "Asserted",
+          "definition": "The case feature is asserted as part of the patient's record"
+        },
+        {
+          "code": "inferred",
+          "display": "Inferred",
+          "definition": "The case feature was inferred by calculation of the case feature expression"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>Generated Narrative: CodeSystem cpg-casefeature-type-cs</b></p><a name=\"cpg-casefeature-type-cs\"> </a><a name=\"hccpg-casefeature-type-cs\"> </a><a name=\"cpg-casefeature-type-cs-en-US\"> </a><p>This case-sensitive code system <code>http://hl7.org/fhir/uv/cpg/CodeSystem/cpg-casefeature-type-cs</code> defines the following codes:</p><table class=\"codes\"><tr><td style=\"white-space:nowrap\"><b>Code</b></td><td><b>Display</b></td><td><b>Definition</b></td></tr><tr><td style=\"white-space:nowrap\">asserted<a name=\"cpg-casefeature-type-cs-asserted\"> </a></td><td>Asserted</td><td>The case feature is asserted as part of the patient's record</td></tr><tr><td style=\"white-space:nowrap\">inferred<a name=\"cpg-casefeature-type-cs-inferred\"> </a></td><td>Inferred</td><td>The case feature was inferred by calculation of the case feature expression</td></tr></table></div>"
+      }
+    }
+  ]
+}</script>
 <script id="atlas-data" type="application/json">[
   {
     "id": "C3-10001-6",
@@ -1373,6 +2238,7 @@ function validateAtlasCodes(records){
   });
 }
 
+var fhirData=JSON.parse(document.getElementById('fhir-data').textContent),activeRecord=null,activeFhirTab='capability';
 var data=JSON.parse(document.getElementById('atlas-data').textContent), query=document.getElementById('query'), rows=document.getElementById('records'), overlay=document.getElementById('overlay'), previousFocus=null;
 validateAtlasCodes(data);
 function el(id){return document.getElementById(id)}
@@ -1415,11 +2281,11 @@ function renderHierarchy(){
 el('hierarchy').addEventListener('click',function(e){var button=e.target.closest('button[data-id]');if(button)openRecord(button.getAttribute('data-id'))});
 renderHierarchy();
 
-function openRecord(id){var r=data.filter(function(x){return x.id===id})[0];if(!r)return;previousFocus=document.activeElement;
+function openRecord(id){var r=data.filter(function(x){return x.id===id})[0];if(!r)return;previousFocus=document.activeElement;activeRecord=r;el('detail').hidden=false;el('fhir-view').hidden=true;document.querySelector('.panel').setAttribute('aria-labelledby','record-title');
 var labels={age:'Age',gender:'Gender',score:'Total score',risk:'Risk estimate',bmi:'Body mass index',rxcuis:'Medication identifiers (RxCUIs)',cigsPerDay:'Cigarettes per day',edLevel:'Education level',hxLungCancer:'Personal history of lung cancer',hxLungCancerFam:'Family history of lung cancer',yrsQuit:'Years since quitting smoking',yrsSmoker:'Years of smoking',wound_area:'Wound area',wound_duration:'Wound duration',dfu_confirmed:'Whether a diabetic foot ulcer is confirmed',wagner_grade:'Wagner grade',acute_surgical_intervention:'Acute surgical intervention',not_healed_after_30_days:'Whether the ulcer remains unhealed after 30 days',hyperbaric_oxygen_therapy_location:'HBOT facility',one_way_miles:'One-way travel distance',one_way_travel_minutes:'One-way travel time',weekday_attendance_difficulty:'Difficulty attending on weekdays',has_never_smoked:'Whether the person has never smoked',has_cardiovascular_risk_factors:'Presence of cardiovascular risk factors',ten_year_CVD_risk:'Ten-year cardiovascular disease risk'};
 function inputLabel(i){return labels[i.name]||i.name.replace(/_/g,' ')}
 el('detail').innerHTML=
-  '<div class="detail-code">'+esc(r.id)+' · C3ATLAS CODE</div><h2 id="record-title">'+esc(r.title)+'</h2>'+
+  '<div class="detail-code">'+esc(r.id)+' · C3ATLAS CODE</div><h2 id="record-title">'+esc(r.title)+'</h2><button class="secondary use-code" id="use-code" type="button">Use this code <span aria-hidden="true">↗</span></button>'+
   '<section class="compute-summary"><h3>What it computes</h3><p>'+esc(r.description)+'</p></section>'+
   '<div class="capability-io"><section><h3>What it needs</h3><ul>'+r.inputs.map(function(i){return '<li>'+esc(inputLabel(i))+'</li>'}).join('')+'</ul></section><section><h3>What it returns</h3><p>'+esc(r.output)+'</p></section></div>'+
   '<section class="record-section"><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'</section>'+
@@ -1429,9 +2295,35 @@ el('detail').innerHTML=
   '<section class="record-section"><h3>Implementation details</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div></section>';
 
 overlay.hidden=false;document.querySelector('.panel').scrollTop=0;document.body.style.overflow='hidden';el('close').focus();}
+
+// Proposed FHIR R4 examples; no clinical algorithms are executed.
+function capabilityCodeSystem(records){return {resourceType:'CodeSystem',id:'capabilities',url:fhirData.base+'/CodeSystem/capabilities',version:fhirData.version,name:'C3AtlasCapabilities',title:'C3Atlas clinical computational capabilities',status:'draft',experimental:true,text:{status:'generated',div:'<div xmlns="http://www.w3.org/1999/xhtml"><p>Proposed C3Atlas capability terminology, version '+fhirData.version+'. '+records.length+' source-derived draft concepts. Not curatorial confirmation or clinical validation.</p></div>'},description:'Proposed C3Atlas terminology. Source-derived draft definitions; not curatorial confirmation or clinical validation.',caseSensitive:true,content:records.length===data.length?'complete':'fragment',concept:records.map(function(r){return {code:r.id,display:r.title,definition:r.description.trim()}})}}
+function selectedFhirResource(){var example=fhirData.examples[activeRecord.id];return activeFhirTab==='capability'?capabilityCodeSystem([activeRecord]):example[activeFhirTab==='implementation'?'library':'observation']}
+function fhirBundle(){var example=fhirData.examples[activeRecord.id];var resources=[capabilityCodeSystem(data)].concat(fhirData.definitions,fhirData.dependencies);if(example)resources=resources.concat([example.library,example.observation]);return {resourceType:'Bundle',type:'collection',entry:resources.map(function(r){return {fullUrl:r.url||'https://example.org/c3atlas/'+r.resourceType+'/'+r.id,resource:r}})}}
+function showFhir(tabName){activeFhirTab=tabName||'capability';var worked=!!fhirData.examples[activeRecord.id];
+ var explanations={capability:'This code identifies a capability, not a software artifact or an individual result. This CodeSystem fragment contains the selected concept; the package includes the complete 22-record draft terminology.',implementation:'This Library describes a source knowledge artifact and associates it with the capability. Its example canonical URL and representation version are distinct from the native artifact identifier and version, retained in the description and source links.',result:'This synthetic Observation illustrates an inferred result. The clinical finding is named in code; the C3Atlas code is carried in a separate capability extension. It links to a versioned Library and an illustrative input snapshot. The sample value was not calculated.'};
+ el('detail').hidden=true;el('fhir-view').hidden=false;document.querySelector('.panel').setAttribute('aria-labelledby','fhir-title');
+ el('fhir-view').innerHTML='<button class="fhir-back" id="fhir-back">← Back to capability</button><div class="detail-code">'+esc(activeRecord.id)+'</div><h2 id="fhir-title">Use this code</h2><p class="fhir-lead">Connect a capability definition, a knowledge artifact, and an inferred clinical result.</p><span class="badge">Proposed conventions · FHIR R4</span><div class="fhir-tabs" role="tablist" aria-label="FHIR examples">'+[['capability','Capability'],['implementation','Implementation'],['result','Inferred result']].map(function(t){var disabled=t[0]!=='capability'&&!worked;return '<button id="fhir-tab-'+t[0]+'" role="tab" aria-controls="fhir-example" aria-selected="'+(activeFhirTab===t[0])+'" tabindex="'+(activeFhirTab===t[0]?'0':'-1')+'" data-fhir-tab="'+t[0]+'"'+(disabled?' disabled':'')+'>'+t[1]+'</button>'}).join('')+'</div>'+
+ (!worked?'<p class="fhir-status"></p>':'')+
+ '<section id="fhir-example" role="tabpanel" aria-labelledby="fhir-tab-'+activeFhirTab+'"><div class="fhir-caption"><p>'+explanations[activeFhirTab]+'</p></div><div class="fhir-actions"><button class="secondary" id="fhir-copy">Copy JSON</button><button class="secondary" id="fhir-download">Download JSON</button><button class="secondary" id="fhir-package">Download example package</button></div><label class="sr-only" for="fhir-json">FHIR JSON example</label><textarea class="fhir-json" id="fhir-json" readonly spellcheck="false"></textarea><div class="fhir-status" id="fhir-status" role="status" aria-live="polite"></div></section><details class="fhir-convention"><summary>Conventions and the future Inference profile</summary><p>Terminology URI: <code>'+esc(fhirData.base+'/CodeSystem/capabilities')+'</code> · version '+esc(fhirData.version)+'. These proposed identifiers are stable within this prototype; they are not live FHIR service endpoints.</p><p>The computational-capability extension asserts an implements relationship on Library and a produced-using relationship on Observation. The knowledge-artifact extension identifies the Library and its version. Draft extension definitions are included in the package.</p><p>The CPG Case Feature Type extension marks the Observation as inferred. The future goal is an Inference profile covering the conclusion, inputs, capability, artifact, provenance, and uncertainty. No Inference profile is declared or claimed by these examples.</p><p>Example Library URLs use example.org and are not authoritative publications of the source KOs. Patient, input snapshots, timestamps, and result values are synthetic. Input mappings, execution provenance, and clinical correctness are not demonstrated.</p><p>Observation.code uses descriptive text here; no unverified LOINC mapping is asserted. This is a demonstration of representation, not a clinical execution.</p><p>'+link('https://hl7.org/fhir/uv/cpg/2.0.0/StructureDefinition-cpg-caseFeatureType.html','CPG inferred-information extension')+' · '+link('https://hl7.org/fhir/R4/observation.html','FHIR R4 Observation')+'</p></details>';
+ if(!worked){var note=el('fhir-view').querySelector('.fhir-status');note.innerHTML='Two worked examples: <button class="fhir-back" data-example="C3-10019-8">Lesion classification</button> · <button class="fhir-back" data-example="C3-10013-1">Medication-regimen complexity</button>. This record currently provides its capability definition only.';}
+ el('fhir-json').value=JSON.stringify(selectedFhirResource(),null,2);document.querySelector('.panel').scrollTop=0;
+}
+function downloadFhir(value,suffix){var blob=new Blob([JSON.stringify(value,null,2)+'\n'],{type:'application/fhir+json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeRecord.id+'-'+suffix+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},1000);el('fhir-status').textContent='Download prepared.'}
+el('detail').addEventListener('click',function(e){if(e.target.closest('#use-code')){showFhir('capability');el('fhir-back').focus()}});
+el('fhir-view').addEventListener('click',function(e){var button=e.target.closest('button');if(!button)return;
+ if(button.dataset.fhirTab){showFhir(button.dataset.fhirTab);el('fhir-tab-'+activeFhirTab).focus()}
+ else if(button.dataset.example){activeRecord=data.filter(function(r){return r.id===button.dataset.example})[0];var savedFocus=previousFocus;openRecord(activeRecord.id);previousFocus=savedFocus;showFhir('result');el('fhir-back').focus()}
+ else if(button.id==='fhir-back'){el('fhir-view').hidden=true;el('detail').hidden=false;document.querySelector('.panel').setAttribute('aria-labelledby','record-title');el('use-code').focus()}
+ else if(button.id==='fhir-download')downloadFhir(selectedFhirResource(),activeFhirTab);
+ else if(button.id==='fhir-package')downloadFhir(fhirBundle(),'fhir-example-package');
+ else if(button.id==='fhir-copy'){var text=el('fhir-json').value;function fallback(){el('fhir-json').focus();el('fhir-json').select();el('fhir-status').textContent='JSON selected. Use your browser’s Copy command.'}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){el('fhir-status').textContent='JSON copied.'},fallback);else fallback()}
+});
+el('fhir-view').addEventListener('keydown',function(e){if(!e.target.matches('[role=tab]')||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();var tabs=Array.from(el('fhir-view').querySelectorAll('[role=tab]:not(:disabled)')),index=tabs.indexOf(e.target);index=e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;showFhir(tabs[index].dataset.fhirTab);el('fhir-tab-'+activeFhirTab).focus()});
+
 function closeRecord(){overlay.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
 el('search-form').addEventListener('submit',function(e){e.preventDefault();render(true)});query.addEventListener('input',function(){render(false)});function reset(){query.value='';render();query.focus()};el('clear').addEventListener('click',reset);el('reset').addEventListener('click',reset);
-rows.addEventListener('click',function(e){var button=e.target.closest('button[data-id]');if(button)openRecord(button.getAttribute('data-id'))});el('close').addEventListener('click',closeRecord);overlay.addEventListener('click',function(e){if(e.target===overlay)closeRecord()});document.addEventListener('keydown',function(e){if(overlay.hidden)return;if(e.key==='Escape'){e.preventDefault();closeRecord()}if(e.key==='Tab'){var focusable=overlay.querySelectorAll('button,a[href],[tabindex="0"]');var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});el('explore-nav').addEventListener('click',function(){showPage('explore')});el('browse-nav').addEventListener('click',function(){showPage('browse')});el('about-nav').addEventListener('click',function(){showPage('about')});el('return-search').addEventListener('click',function(){showPage('explore');query.focus()});render();
+rows.addEventListener('click',function(e){var button=e.target.closest('button[data-id]');if(button)openRecord(button.getAttribute('data-id'))});el('close').addEventListener('click',closeRecord);overlay.addEventListener('click',function(e){if(e.target===overlay)closeRecord()});document.addEventListener('keydown',function(e){if(overlay.hidden)return;if(e.key==='Escape'){e.preventDefault();closeRecord()}if(e.key==='Tab'){var focusable=Array.from(overlay.querySelectorAll('button:not(:disabled),a[href],textarea,summary,[tabindex="0"]')).filter(function(node){return node.getClientRects().length&&node.getAttribute('tabindex')!=='-1'});var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});el('explore-nav').addEventListener('click',function(){showPage('explore')});el('browse-nav').addEventListener('click',function(){showPage('browse')});el('about-nav').addEventListener('click',function(){showPage('about')});el('return-search').addEventListener('click',function(){showPage('explore');query.focus()});render();
 }());
 </script>
 <noscript><p style="padding:30px">Enable JavaScript to search this self-contained atlas prototype.</p></noscript>

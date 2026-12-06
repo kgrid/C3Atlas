@@ -12,9 +12,13 @@ Open `index.html` in a modern browser, or serve the repository locally:
 python3 -m http.server 8000
 ```
 
-Visit **http://localhost:8000**. Enter a query such as `risk`, `opioid`, `diabetes`, or `HBOT`, then press **Search** or **Enter**. No records appear before a search. Select a result to inspect its inputs, output, scope, knowledge basis, source implementation, and review notes.
+Visit **http://localhost:8000**. Enter a query such as `risk`, `opioid`, `diabetes`, or `HBOT`, then press **Search** or **Enter**. The app opens on Search, with no records shown before a search. **Browse** in the left navigation opens a provisional hierarchy with record counts. Select a result to inspect its inputs, output, scope, knowledge basis, source implementation, and review notes.
 
 Search uses case-insensitive text matching across record fields; multiple search terms must all match. It is not semantic search. Clearing or editing the query hides results until the next submission.
+
+## FHIR examples
+
+Select **Use this code** in a record to copy or download a draft FHIR R4 capability definition. Lesion classification and medication-regimen complexity also demonstrate a Library and a synthetic inferred Observation. Packages include the proposed extension definitions and CPG inferred-information terminology. These are illustrative conventions toward a future Inference profile, not executed computations. See [FHIR examples and conventions](FHIR-EXAMPLES.md).
 
 ## Seed data and provenance
 
@@ -30,9 +34,10 @@ Within `index.html`:
 
 - `<style>` defines the purple visual identity and responsive layouts.
 - `<script id="atlas-data" type="application/json">` holds the record array.
+- `<script id="fhir-data" type="application/json">` holds the worked FHIR examples and extension definitions.
 - The final script handles search, result rendering, navigation, and the keyboard-accessible detail panel.
 
-To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
+To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Add a provisional `browsePaths` entry keyed by the numeric body of the code. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
 
 Before committing, check a matching query, an empty/no-match query, record opening and closing (including Escape), and a narrow-screen layout. Keep all application assets embedded so the app remains portable. External source links require an internet connection; search and record viewing do not.
 
