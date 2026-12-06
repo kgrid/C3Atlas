@@ -95,6 +95,23 @@ body{min-height:100vh;display:flex;flex-direction:column}
 .footer-bottom{border-top:1px solid #484848;padding-top:7px;display:flex;justify-content:space-between;gap:20px;color:#aaa;font-size:11px;letter-spacing:.015em}
 @media(max-width:900px){.footer-inner{padding:14px 24px 9px}.footer-grid{gap:20px;grid-template-columns:1.3fr 1fr 1fr}.footer-contact{grid-column:auto}}
 @media(max-width:600px){.shell{min-height:360px}.footer-inner{padding:14px 18px 9px}.footer-grid{grid-template-columns:1fr;gap:14px;padding-bottom:10px}.footer-contact{grid-column:auto}.footer-bottom{flex-direction:column;gap:5px}.site-footer h2{font-size:21px}}
+
+/* Capability-first record overview. */
+.panel .compute-summary{margin:20px 0 18px;padding-left:16px;border-left:3px solid #8b5bb4}
+.panel .compute-summary h3{margin:0 0 6px;color:#654080;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.panel .compute-summary p{margin:0;font-size:16px;line-height:1.6;color:var(--ink)}
+.capability-io{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.capability-io section{padding:16px;background:#f7f4fa;border:1px solid var(--line);border-radius:7px;min-width:0}
+.panel .capability-io h3{margin:0 0 9px;font-size:15px}
+.panel .capability-io ul{margin:0;padding-left:18px;font-size:14px}
+.panel .capability-io li{margin:3px 0;overflow-wrap:anywhere}
+.panel .capability-io p{margin:0;font-size:15px;font-weight:500;color:var(--ink)}
+.record-section{padding-top:19px;margin-top:19px;border-top:1px solid var(--line)}
+.panel .record-section>h3{margin:0 0 9px}
+.panel .record-section p{font-size:14px}
+.panel .record-section ul{margin-bottom:0}
+.record-taxonomy{font-size:12px;color:var(--muted);margin-top:18px}
+@media(max-width:600px){.capability-io{grid-template-columns:1fr}.capability-io section{padding:13px}.panel .compute-summary p{font-size:15px}}
 </style>
 </head>
 <body>
@@ -191,7 +208,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
       }
     ],
     "sourceTitle": "3-year Predictor of Hepatocellular Carcinoma in Hepatitis B without Cirrhosis for an Asian Population",
-    "description": "This knowledge object can be used to predict liver cancer for those with Hepatitis B who are without Cirrhosis of the liver.",
+    "description": "This capability can be used to predict liver cancer for those with Hepatitis B who are without Cirrhosis of the liver.",
     "koId": "ark:/99999/fk41g0zc28/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -229,7 +246,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
       }
     ],
     "sourceTitle": "3-Year Liver Cancer Risk Score Interpreter",
-    "description": "This object accepts a 3-Year Hepatocellular Cancer risk score as input and generates a recommendation depending on an individual's risk of developing liver cancer.",
+    "description": "This capability accepts a 3-Year Hepatocellular Cancer risk score as input and generates a recommendation depending on an individual's risk of developing liver cancer.",
     "koId": "ark:/99999/fk4474n87d/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -340,7 +357,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
       }
     ],
     "sourceTitle": "6 year Lung Cancer Risk Interpretation for Screening Decision-making",
-    "description": "This object interprets an individual's 6-year risk of having lung cancer and makes individualized recommendations regarding lung cancer screening.",
+    "description": "This capability interprets an individual's 6-year risk of having lung cancer and makes individualized recommendations regarding lung cancer screening.",
     "koId": "ark:/99999/fk4805c32z/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -482,7 +499,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
       }
     ],
     "sourceTitle": "Prostate Cancer Risk Interpreter for Screening Recommendations",
-    "description": "This object accepts as input a prostate cancer risk score and uses it to generate prostate cancer screening recommendations.",
+    "description": "This capability accepts as input a prostate cancer risk score and uses it to generate prostate cancer screening recommendations.",
     "koId": "ark:/99999/fk4n87hh26/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -685,7 +702,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Fields declared in the source service specification.",
     "sourceTitle": "Opioid Use Detector",
-    "description": "A knowledge object that scans a medication regimen for the presence of an opioid.  This object has many potential uses, including one use as a filtering/screening mechanism when applied in the context of messaging and health information exchange at Transitions of Care. ",
+    "description": "A capability that scans a medication regimen for the presence of an opioid.  This capability has many potential uses, including one use as a filtering/screening mechanism when applied in the context of messaging and health information exchange at Transitions of Care. ",
     "koId": "ark:/99999/10101/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -723,7 +740,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Fields declared in the source service specification.",
     "sourceTitle": "Opioid and Benzodiazepine Detector",
-    "description": "This object scans a list of a patient's prescriptions and determines if they are at risk being exposed simultaneously to a known dangerous combination of an opioid and a benzodiazepine.",
+    "description": "This capability scans a list of a patient's prescriptions and determines if they are at risk being exposed simultaneously to a known dangerous combination of an opioid and a benzodiazepine.",
     "koId": "ark:/99999/10102/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -826,7 +843,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Fields declared in the source service specification.",
     "sourceTitle": "Ischemic Bleeding Risk post Percutaneous Coronary Intervention Calculator",
-    "description": "This object is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This object's input is a dictionary containing risk values for five different factors. It will then calculate the estimated risk of GUSTO moderate or severe bleeding in the 12 to 30 month period post PCI using the formula from the study",
+    "description": "This capability is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This capability's input is a dictionary containing risk values for five different factors. It will then calculate the estimated risk of GUSTO moderate or severe bleeding in the 12 to 30 month period post PCI using the formula from the study",
     "koId": "ark:/67034/k47c7m/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -934,7 +951,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Fields declared in the source service specification.",
     "sourceTitle": "Stent Thrombosis Risk Calculator",
-    "description": "This object is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This objects input is a dictionary containing risk values for 12 different risk factors. It will then calculate the estimated risk of MI/stent thrombosis in the 12-30 month period post PCI using the following formula: RISK = 1 - S(18)^exp(sum of [coefficient * risk factor values] - sum) .",
+    "description": "This capability is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This capabilitys input is a dictionary containing risk values for 12 different risk factors. It will then calculate the estimated risk of MI/stent thrombosis in the 12-30 month period post PCI using the following formula: RISK = 1 - S(18)^exp(sum of [coefficient * risk factor values] - sum) .",
     "koId": "ark:/99999/fk45m6gq9t/v1.0",
     "version": "v1.0",
     "keywords": [
@@ -1122,7 +1139,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
     "sourceTitle": "Meggitt-Wagner Classification of Diabetic Foot Lesions Knowledge Object",
-    "description": "This knowledge object classifies one diabetic foot lesion or assessment site, at one assessment event, as Wagner score 0-5. It specifies classification-not treatment, prognosis, amputation risk, or hyperbaric-oxygen eligibility.",
+    "description": "This capability classifies one diabetic foot lesion or assessment site, at one assessment event, as Wagner score 0-5. It specifies classification-not treatment, prognosis, amputation risk, or hyperbaric-oxygen eligibility.",
     "koId": "workshop-ko-1 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-severity-score-ko-v1.0.0/collection/DFU-Severity-Score-KO · https://doi.org/10.5281/zenodo.23367043",
     "version": "1.0",
     "keywords": [],
@@ -1173,7 +1190,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
     "sourceTitle": "Two-Factor Prognostic Model for Diabetic Foot Ulcer Healing by 16 Weeks",
-    "description": "This knowledge object estimates the model-based probability that one diabetic foot ulcer will heal by 16 weeks, using only wound area and wound duration measured at the first clinical visit. It is a categorical pretreatment prognosis; not a continuous individualized risk equation, treatment-effect estimate, HBOT eligibility decision, or treatment recommendation.",
+    "description": "This capability estimates the model-based probability that one diabetic foot ulcer will heal by 16 weeks, using only wound area and wound duration measured at the first clinical visit. It is a categorical pretreatment prognosis; not a continuous individualized risk equation, treatment-effect estimate, HBOT eligibility decision, or treatment recommendation.",
     "koId": "workshop-ko-4 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-prognostic-indicator-ko-v1.0.0/collection/DFU-Prognostic-Indicator-KO · https://doi.org/10.5281/zenodo.23367115",
     "version": "1.0",
     "keywords": [],
@@ -1230,7 +1247,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
     "sourceTitle": "Clinical Practice Guideline Algorithm for Hyperbaric Oxygen Therapy in Diabetic Foot Ulcers Knowledge Object",
-    "description": "This knowledge object converts four supplied facts about one candidate diabetic foot ulcer into one guideline-branch result for adjunctive hyperbaric oxygen therapy (HBO2). It implements Figure 6 of the 2015 UHMS guideline; it does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
+    "description": "This capability converts four supplied facts about one candidate diabetic foot ulcer into one guideline-branch result for adjunctive hyperbaric oxygen therapy (HBO2). It implements Figure 6 of the 2015 UHMS guideline; it does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
     "koId": "workshop-ko-2 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-treatment-decision-ko-v1.0.0/collection/HBOT-Treatment-Decision-KO · https://doi.org/10.5281/zenodo.23367087",
     "version": "1.0",
     "keywords": [],
@@ -1286,7 +1303,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
     ],
     "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
     "sourceTitle": "DFU HBOT Bounded Regimen and Execution Burden",
-    "description": "This knowledge object estimates the execution burden of a contemplated outpatient HBOT course. It combines a fixed population-level regimen range with one selected facility, patient-reported travel distance and duration, and reported weekday-attendance difficulty.",
+    "description": "This capability estimates the execution burden of a contemplated outpatient HBOT course. It combines a fixed population-level regimen range with one selected facility, patient-reported travel distance and duration, and reported weekday-attendance difficulty.",
     "koId": "workshop-ko-3 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-regimen-burden-ko-v1.0.0/collection/HBOT-Regimen-Burden-KO · https://doi.org/10.5281/zenodo.23367111",
     "version": "1.0",
     "keywords": [],
@@ -1342,8 +1359,19 @@ function link(url,label){return '<a href="'+esc(url)+'" target="_blank" rel="noo
 function render(submitted){var active=!!submitted&&!!query.value.trim();var terms=norm(query.value).split(' ').filter(Boolean);var matches=active?data.filter(function(r){var text=norm([r.id,(r.aliases||[]).join(' '),r.title,r.category,r.operation,r.output,r.scope,r.description,r.koId,r.sourceTitle,r.repository,r.keywords.join(' '),r.inputs.map(function(i){return i.name}).join(' ')].join(' '));return terms.every(function(t){return text.indexOf(t)!==-1||text.replace(/ /g,'').indexOf(t.replace(/ /g,''))!==-1})}):[];rows.innerHTML=matches.map(function(r){return '<tr><td><button class="code" data-id="'+r.id+'" aria-label="Open '+esc(r.title)+'">'+r.id+'</button></td><td><button class="name" data-id="'+r.id+'">'+esc(r.title)+'</button><span class="operation">'+esc(r.operation)+'</span></td><td class="category-col"><span class="category">'+esc(r.category)+'</span></td><td class="output-col">'+esc(r.output)+'</td><td class="status-col"><span class="review-status" title="Derived from source metadata; not yet curator-confirmed">Source-derived draft</span></td></tr>'}).join('');el('result-count').innerHTML=active?'<strong>'+matches.length+'</strong> of '+data.length+' capabilities matching “'+esc(query.value.trim())+'”':'Search by topic, capability name, or code—for example, risk, PHQ9, or CYP2C19.';el('start').hidden=true;document.querySelector('.table-scroll').hidden=!active||matches.length===0;el('empty').hidden=!active||matches.length!==0;el('clear').hidden=!query.value;el('total').textContent=data.length;el('about-total').textContent=data.length;el('about-sources').textContent=Array.from(new Set(data.map(function(r){return r.repository}))).length;}
 function showPage(about){el('explore').hidden=about;el('about').hidden=!about;el('explore-nav').className=about?'':'active';el('about-nav').className=about?'active':'';el('explore-nav').removeAttribute('aria-current');el('about-nav').removeAttribute('aria-current');el(about?'about-nav':'explore-nav').setAttribute('aria-current','page');el('main').focus();}
 function openRecord(id){var r=data.filter(function(x){return x.id===id})[0];if(!r)return;previousFocus=document.activeElement;
-el('detail').innerHTML='<div class="detail-code">'+esc(r.id)+' · C3ATLAS CODE</div><h2 id="record-title">'+esc(r.title)+'</h2><span class="badge">Source-derived draft</span><dl class="detail-grid"><div><dt>Category</dt><dd>'+esc(r.category)+'</dd></div><div><dt>Operation</dt><dd>'+esc(r.operation)+'</dd></div></dl><h3>What it computes</h3><p>'+esc(r.description)+'</p><h3>Scope and conditions</h3><p>'+esc(r.scope)+'</p><h3>Inputs</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Output</h3><p>'+esc(r.output)+'</p><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'<h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div><h3>Review notes</h3><div class="review-note"><ul>'+r.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div><h3>Operational evidence</h3><p>Not assessed. Repository presence does not establish deployment, execution, or clinical effectiveness.</p>';
-overlay.hidden=false;document.body.style.overflow='hidden';el('close').focus();}
+var labels={age:'Age',gender:'Gender',score:'Total score',risk:'Risk estimate',bmi:'Body mass index',rxcuis:'Medication identifiers (RxCUIs)',cigsPerDay:'Cigarettes per day',edLevel:'Education level',hxLungCancer:'Personal history of lung cancer',hxLungCancerFam:'Family history of lung cancer',yrsQuit:'Years since quitting smoking',yrsSmoker:'Years of smoking',wound_area:'Wound area',wound_duration:'Wound duration',dfu_confirmed:'Whether a diabetic foot ulcer is confirmed',wagner_grade:'Wagner grade',acute_surgical_intervention:'Acute surgical intervention',not_healed_after_30_days:'Whether the ulcer remains unhealed after 30 days',hyperbaric_oxygen_therapy_location:'HBOT facility',one_way_miles:'One-way travel distance',one_way_travel_minutes:'One-way travel time',weekday_attendance_difficulty:'Difficulty attending on weekdays',has_never_smoked:'Whether the person has never smoked',has_cardiovascular_risk_factors:'Presence of cardiovascular risk factors',ten_year_CVD_risk:'Ten-year cardiovascular disease risk'};
+function inputLabel(i){return labels[i.name]||i.name.replace(/_/g,' ')}
+el('detail').innerHTML=
+  '<div class="detail-code">'+esc(r.id)+' · C3ATLAS CODE</div><h2 id="record-title">'+esc(r.title)+'</h2>'+
+  '<section class="compute-summary"><h3>What it computes</h3><p>'+esc(r.description)+'</p></section>'+
+  '<div class="capability-io"><section><h3>What it needs</h3><ul>'+r.inputs.map(function(i){return '<li>'+esc(inputLabel(i))+'</li>'}).join('')+'</ul></section><section><h3>What it returns</h3><p>'+esc(r.output)+'</p></section></div>'+
+  '<section class="record-section"><h3>Knowledge basis</h3>'+(r.citations.length?'<p>References supplied by the source metadata:</p><ul>'+r.citations.map(function(c){return '<li>'+link(c,'Source reference · '+new URL(c).hostname)+'</li>'}).join('')+'</ul>':'<p>No citation supplied in the source metadata.</p>')+'</section>'+
+  '<section class="record-section"><h3>Curatorial review</h3><span class="badge">Source-derived draft</span><p>Not yet curator-confirmed.</p><div class="review-note"><ul>'+r.notes.map(function(n){return '<li>'+esc(n)+'</li>'}).join('')+'</ul></div></section>'+
+  '<section class="record-section"><h3>Scope and conditions</h3><p>'+esc(r.scope)+'</p><div class="record-taxonomy">'+esc(r.category)+' · '+esc(r.operation)+'</div></section>'+
+  '<section class="record-section"><h3>Operational evidence</h3><p>Not assessed. Repository presence does not establish deployment, execution, or clinical effectiveness.</p></section>'+
+  '<section class="record-section"><h3>Implementation details</h3><p>'+esc(r.inputNote||'Fields declared in the source service specification.')+'</p><div class="field-list">'+r.inputs.map(function(i){return '<div class="field"><div><code>'+esc(i.name)+'</code>'+(i.children.length?'<br><small>Contains '+esc(i.children.join(', '))+'</small>':'')+'</div><small>'+esc(i.type)+' · '+(i.required===true?'required in source':i.required===false?'not marked required':'requirement not confirmed')+'</small></div>'}).join('')+'</div><h3>Source knowledge object</h3><div class="source-box"><strong>'+esc(r.sourceTitle)+'</strong><p>'+esc(r.koId)+'<br>Source version '+esc(r.version)+' · '+esc(r.repository)+'</p>'+link(r.metadataUrl,'View metadata')+link(r.specUrl,r.specLabel||'View service specification')+'<p>Snapshot: December 5, 2026 · Revision '+esc(r.commit.slice(0,12))+'</p></div></section>';
+
+overlay.hidden=false;document.querySelector('.panel').scrollTop=0;document.body.style.overflow='hidden';el('close').focus();}
 function closeRecord(){overlay.hidden=true;document.body.style.overflow='';if(previousFocus)previousFocus.focus()}
 el('search-form').addEventListener('submit',function(e){e.preventDefault();render(true)});query.addEventListener('input',function(){render(false)});function reset(){query.value='';render();query.focus()};el('clear').addEventListener('click',reset);el('reset').addEventListener('click',reset);
 rows.addEventListener('click',function(e){var button=e.target.closest('button[data-id]');if(button)openRecord(button.getAttribute('data-id'))});el('close').addEventListener('click',closeRecord);overlay.addEventListener('click',function(e){if(e.target===overlay)closeRecord()});document.addEventListener('keydown',function(e){if(overlay.hidden)return;if(e.key==='Escape'){e.preventDefault();closeRecord()}if(e.key==='Tab'){var focusable=overlay.querySelectorAll('button,a[href],[tabindex="0"]');var first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});el('explore-nav').addEventListener('click',function(){showPage(false)});el('about-nav').addEventListener('click',function(){showPage(true)});el('return-search').addEventListener('click',function(){showPage(false);query.focus()});render();
