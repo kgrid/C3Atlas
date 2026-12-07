@@ -37,6 +37,7 @@ The [Positions folder](Positions/README.md) collects the starting policy, concep
 | [STRATEGY.md](STRATEGY.md) | Development priorities, adoption incentives, and sustainability. |
 | [INDEPENDENT.md](Positions/INDEPENDENT.md) | Independent use of C3Atlas content, with shared terminology stewardship and decentralized applications. |
 | [API.md](Positions/API.md) | Starting position on programmatic access, static publication, and future terminology and discovery services. |
+| [IDENTITY.md](Positions/IDENTITY.md) | Capability identity based on input and result semantics, independent of computational methods. |
 | [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
 | [LABELING.md](Positions/LABELING.md) | Capability identification and labeling, independent assertions, and procurement-driven adoption. |
