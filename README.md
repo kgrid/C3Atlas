@@ -1,8 +1,35 @@
 # C3Atlas
 
-**A searchable reference atlas of clinical computational capabilities.** This prototype demonstrates how a capability can be described independently of its implementation, then linked to the knowledge objects and sources that support its definition.
+**A reference atlas of clinical computational capabilities.** C3Atlas aims to give clinically meaningful computations shared names, stable codes, and explicit definitions, independent of their implementations.
 
-The entire application is [`index.html`](index.html): HTML, CSS, JavaScript, SVG icons, and an embedded JSON dataset. There is no build step, package installation, backend, or runtime dependency on a CDN or API.
+This repository contains a working browser prototype and the starting policy, conceptual, and architectural documents for C3Atlas. The prototype demonstrates capability discovery and links among capability definitions, source knowledge objects, and illustrative FHIR resources. Profiles, panels, graphs, and computational orders are documented proposals, not implemented application features.
+
+## Prototype
+
+The entire application is [`index.html`](index.html): HTML, CSS, JavaScript, SVG icons, and embedded JSON datasets. There is no build step, package installation, backend, or runtime dependency on a CDN or API.
+
+- **Search** the 22 seed records by text or C3Atlas code; no records appear until a search is submitted.
+- **Browse capabilities** through a provisional hierarchy with branch counts.
+- **Inspect a capability** through what it computes, what it needs, what it returns, its knowledge basis, and its curatorial review status.
+- **Use this code** to copy or download proposed FHIR representations.
+
+## Repository documents
+
+These documents establish starting positions for development; they do not imply that the prototype implements the full architecture.
+
+| Document | Focus |
+| --- | --- |
+| [VALUE.md](VALUE.md) | Value to computational agents, organizations, people, and society. |
+| [STRATEGY.md](STRATEGY.md) | Development priorities, adoption incentives, and sustainability. |
+| [INCLUSION.md](INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
+| [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
+| [PROFILE.md](PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
+| [PANELS.md](PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
+| [GRAPHS.md](GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
+| [ORDERS.md](ORDERS.md) | Computations about clinical phenomena and computations about computation itself. |
+| [HL7FHIR.md](HL7FHIR.md) | Architectural position on using FHIR for terminology, implementations, and results. |
+| [FHIR-EXAMPLES.md](FHIR-EXAMPLES.md) | Conventions and downloads implemented in the prototype. |
+| [FHIR-VALIDATION.md](FHIR-VALIDATION.md) | Recorded validation results, limitations, and reproduction guidance. |
 
 ## Run
 
@@ -40,6 +67,22 @@ Within `index.html`:
 To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Add a provisional `browsePaths` entry keyed by the numeric body of the code. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
 
 Before committing, check a matching query, an empty/no-match query, record opening and closing (including Escape), and a narrow-screen layout. Keep all application assets embedded so the app remains portable. External source links require an internet connection; search and record viewing do not.
+
+## Validation
+
+Run the dependency-free FHIR generator consistency checks with Node.js:
+
+```sh
+node tests/fhir-examples.test.cjs
+```
+
+An optional output directory exports the generated resources for inspection or separate HL7 validation:
+
+```sh
+node tests/fhir-examples.test.cjs /tmp/c3atlas-fhir-examples
+```
+
+The tests check all 22 capability fragments, the two worked examples, package references, and separation of capability, implementation, and result identities. Update the test counts when expanding the seed dataset. These checks do not replace HL7 FHIR validation; see [FHIR-VALIDATION.md](FHIR-VALIDATION.md) for the recorded validator results and remaining warnings.
 
 ## GitHub Pages
 
