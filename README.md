@@ -10,6 +10,7 @@ The entire application is [`index.html`](index.html): HTML, CSS, JavaScript, SVG
 
 - **Search** the 22 seed records by text or C3Atlas code; no records appear until a search is submitted.
 - **Browse capabilities** through a provisional hierarchy with branch counts.
+- **Visualize** every seed record in provisional clinical regions, open any capability’s record with one click.
 - **Inspect a capability** through what it computes, what it needs, what it returns, its knowledge basis, and its curatorial review status.
 - **Use this code** to copy or download proposed FHIR representations.
 
@@ -61,10 +62,11 @@ Within `index.html`:
 
 - `<style>` defines the purple visual identity and responsive layouts.
 - `<script id="atlas-data" type="application/json">` holds the record array.
+- `<script id="landscape-data" type="application/json">` holds provisional clinical region assignments and short display labels, separately from capability definitions.
 - `<script id="fhir-data" type="application/json">` holds the worked FHIR examples and extension definitions.
 - The final script handles search, result rendering, navigation, and the keyboard-accessible detail panel.
 
-To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Add a provisional `browsePaths` entry keyed by the numeric body of the code. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
+To add a record, follow an existing entry's structure, assign a unique code according to [NUMBERING.md](NUMBERING.md), and preserve provenance. Add a provisional `browsePaths` entry keyed by the numeric body of the code. Add a clinical region assignment in `landscape-data`; records without an assignment appear under Other capabilities. Landscape counts are calculated from the dataset. Keep the capability description separate from its source implementation. Result totals, the seed-record count, and the About-page repository count are calculated from the dataset at runtime. Update the static fallback counts and snapshot date when appropriate.
 
 Before committing, check a matching query, an empty/no-match query, record opening and closing (including Escape), and a narrow-screen layout. Keep all application assets embedded so the app remains portable. External source links require an internet connection; search and record viewing do not.
 
