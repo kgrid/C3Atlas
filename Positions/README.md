@@ -4,17 +4,19 @@ These documents describe the initial policy, concepts, and architecture guiding 
 
 ## Document guide
 
-| Document | Question addressed |
-| --- | --- |
-| [Independent utilization](INDEPENDENT.md) | How can external parties obtain, interpret, and use C3Atlas content without depending on centrally operated services? |
-| [APIs](API.md) | How should programmatic access evolve from static publication to terminology and discovery services while supporting independent utilization? |
-| [Inclusion policy](INCLUSION.md) | Which computational capabilities belong in C3Atlas, and how should they be distinguished and curated? |
-| [Identification and labeling](LABELING.md) | How can capabilities in products and artifacts be identified and labeled, and how can purchaser demand encourage adoption? |
-| [Computational capability profiles](PROFILE.md) | How can collections describe what products support, environments provide, contexts require, and users actually exercise? |
-| [Panels](PANELS.md) | How can established collections of capabilities identify the information needed for recurring clinical tasks? |
-| [Graphs](GRAPHS.md) | How can computational dependencies and potential connectivity among capabilities be described and investigated? |
-| [Orders of clinical computation](ORDERS.md) | How do computations about clinical phenomena differ from computations about other computations? |
-| [HL7 FHIR architecture](HL7FHIR.md) | How can existing interoperability standards represent capability terminology and its relationships to implementations and results? |
+This folder contains **nine starting-position documents**, listed below by filename. This README is their index.
+
+| File | Position | Question addressed |
+| --- | --- | --- |
+| [INDEPENDENT.md](INDEPENDENT.md) | Independent utilization | How can external parties obtain, interpret, and use C3Atlas content without depending on centrally operated services? |
+| [API.md](API.md) | APIs | How should programmatic access evolve from static publication to terminology and discovery services while supporting independent utilization? |
+| [INCLUSION.md](INCLUSION.md) | Inclusion policy | Which computational capabilities belong in C3Atlas, and how should they be distinguished and curated? |
+| [LABELING.md](LABELING.md) | Identification and labeling | How can capabilities in products and artifacts be identified and labeled, and how can purchaser demand encourage adoption? |
+| [PROFILE.md](PROFILE.md) | Computational capability profiles | How can collections describe what products support, environments provide, contexts require, and users actually exercise? |
+| [PANELS.md](PANELS.md) | Panels | How can established collections of capabilities identify the information needed for recurring clinical tasks? |
+| [GRAPHS.md](GRAPHS.md) | Graphs | How can computational dependencies and potential connectivity among capabilities be described and investigated? |
+| [ORDERS.md](ORDERS.md) | Orders of clinical computation | How do computations about clinical phenomena differ from computations about other computations? |
+| [HL7FHIR.md](HL7FHIR.md) | HL7 FHIR architecture | How can existing interoperability standards represent capability terminology and its relationships to implementations and results? |
 
 ## How the positions fit together
 
