@@ -39,6 +39,7 @@ The [Positions folder](Positions/README.md) collects the starting policy, concep
 | [API.md](Positions/API.md) | Starting position on programmatic access, static publication, and future terminology and discovery services. |
 | [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
+| [LABELING.md](Positions/LABELING.md) | Capability identification and labeling, independent assertions, and procurement-driven adoption. |
 | [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
 | [PANELS.md](Positions/PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
 | [GRAPHS.md](Positions/GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
