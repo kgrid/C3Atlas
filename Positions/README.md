@@ -6,6 +6,7 @@ These documents describe the initial policy, concepts, and architecture guiding 
 
 | Document | Question addressed |
 | --- | --- |
+| [Independent utilization](INDEPENDENT.md) | How can external parties obtain, interpret, and use C3Atlas content without depending on centrally operated services? |
 | [Inclusion policy](INCLUSION.md) | Which computational capabilities belong in C3Atlas, and how should they be distinguished and curated? |
 | [Computational capability profiles](PROFILE.md) | How can collections describe what products support, environments provide, contexts require, and users actually exercise? |
 | [Panels](PANELS.md) | How can established collections of capabilities identify the information needed for recurring clinical tasks? |
@@ -15,7 +16,7 @@ These documents describe the initial policy, concepts, and architecture guiding 
 
 ## How the positions fit together
 
-Inclusion establishes the basis for individual capability records. Profiles characterize collections associated with entities, contexts, or purposes; panels identify collections associated with recurring tasks. Graphs describe computational connectivity, while orders distinguish the subject matter of computational results. The FHIR position addresses representation and exchange using established standards.
+Inclusion establishes the basis for individual capability records. Profiles characterize collections associated with entities, contexts, or purposes; panels identify collections associated with recurring tasks. Graphs describe computational connectivity, while orders distinguish the subject matter of computational results. The FHIR position addresses representation and exchange using established standards. Independent utilization establishes the broader goal of making reference content usable outside C3Atlas-operated environments while preserving authoritative terminology stewardship.
 
 Across these positions, a capability remains distinct from a particular implementation or result. Inclusion does not establish local availability, actual utilization, clinical effectiveness, or safety. Collections and relationships do not by themselves prescribe executable workflows.
 
