@@ -1,0 +1,1166 @@
+[
+  {
+    "id": "C3-10001-6",
+    "title": "Three-year liver cancer risk prediction",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Numeric risk result",
+    "scope": "Asian population with hepatitis B, without cirrhosis, as specified in the source title.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "ALT",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HBeAg",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HepB",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "HBVDNAlevel",
+        "type": "string",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "3-year Predictor of Hepatocellular Carcinoma in Hepatitis B without Cirrhosis for an Asian Population",
+    "description": "This capability can be used to predict liver cancer for those with Hepatitis B who are without Cirrhosis of the liver.",
+    "koId": "ark:/99999/fk41g0zc28/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Hepatocellular Carcinoma"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/21497551"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk41g0zc28/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk41g0zc28/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-001"
+    ]
+  },
+  {
+    "id": "C3-10002-4",
+    "title": "Three-year liver cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Interpretation / recommendation",
+    "scope": "Accepts a three-year hepatocellular cancer risk score.",
+    "inputs": [
+      {
+        "name": "risk",
+        "type": "number",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "3-Year Liver Cancer Risk Score Interpreter",
+    "description": "This capability accepts a 3-Year Hepatocellular Cancer risk score as input and generates a recommendation depending on an individual's risk of developing liver cancer.",
+    "koId": "ark:/99999/fk4474n87d/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Hepatocellular Cancer"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/21497551"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4474n87d/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4474n87d/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-002"
+    ]
+  },
+  {
+    "id": "C3-10003-2",
+    "title": "Prostate cancer risk calculation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Array of risk results",
+    "scope": "Men aged 50 years and older, as specified in the source title.",
+    "inputs": [
+      {
+        "name": "Age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "PSA",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "DRE",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "PriorBiop",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "FamHist",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "AA",
+        "type": "integer",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Prostate Cancer Risk Calculator for Men 50 years and older II",
+    "description": "This is a prostate cancer risk scoring mechanism",
+    "koId": "ark:/99999/fk4571p57h/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Prostate Cancer"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/24862395"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4571p57h/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4571p57h/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-003"
+    ]
+  },
+  {
+    "id": "C3-10004-0",
+    "title": "Six-year lung cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Screening recommendation",
+    "scope": "Accepts a six-year lung cancer risk score.",
+    "inputs": [
+      {
+        "name": "risk",
+        "type": "number",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "6 year Lung Cancer Risk Interpretation for Screening Decision-making",
+    "description": "This capability interprets an individual's 6-year risk of having lung cancer and makes individualized recommendations regarding lung cancer screening.",
+    "koId": "ark:/99999/fk4805c32z/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "lung cancer"
+    ],
+    "citations": [
+      "http://www.nejm.org/doi/pdf/10.1056/NEJMoa1211776"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4805c32z/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4805c32z/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-004"
+    ]
+  },
+  {
+    "id": "C3-10005-7",
+    "title": "Six-year lung cancer risk prediction",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Numeric risk result",
+    "scope": "Adults aged 50 and over, as described in the source metadata.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "ethnicity",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "cigsPerDay",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "edLevel",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxLungCancer",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxLungCancerFam",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "hxNonLungCancerDz",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "yrsQuit",
+        "type": "integer",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "yrsSmoker",
+        "type": "integer",
+        "required": false,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Tammemagi, 6 year Lung Cancer Risk Prediction Model for Screening",
+    "description": "For adults ages 50 and over, this is a validated lung cancer risk prediction model that can be used to guide decisions about lung cancer screening. This model was created within a collection of lung cancer models including Spitz Model, Etzel Model, Park Model, Marcus Model, Hoggart Model, Cassidy Model, and Bach Model.",
+    "koId": "ark:/99999/fk4jh3tk9s/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Lung Cancer",
+      "Risk"
+    ],
+    "citations": [
+      "http://www.nejm.org/doi/pdf/10.1056/NEJMoa1211776"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4jh3tk9s/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4jh3tk9s/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-005"
+    ]
+  },
+  {
+    "id": "C3-10006-5",
+    "title": "Prostate cancer risk interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Screening recommendation",
+    "scope": "Accepts prostate cancer risk results.",
+    "inputs": [
+      {
+        "name": "noRisk",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "lowRisk",
+        "type": "string",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "highRisk",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "Prostate Cancer Risk Interpreter for Screening Recommendations",
+    "description": "This capability accepts as input a prostate cancer risk score and uses it to generate prostate cancer screening recommendations.",
+    "koId": "ark:/99999/fk4n87hh26/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Prostate Cancer",
+      "risk"
+    ],
+    "citations": [
+      "http://www.ncbi.nlm.nih.gov/pubmed/24862395"
+    ],
+    "repository": "cancer-risk-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4n87hh26/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4n87hh26/service.yaml",
+    "commit": "140db66090bdbc5f4acb15dc7b555aaac999f4b8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The specification marks only a subset of its input fields as required. Full clinical input requirements need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-006"
+    ]
+  },
+  {
+    "id": "C3-10007-3",
+    "title": "PHQ-9 total score interpretation",
+    "category": "Clinical decision support",
+    "operation": "Score interpretation",
+    "output": "Text interpretation",
+    "scope": "Accepts a total PHQ-9 survey score; does not calculate the total from questionnaire responses.",
+    "inputs": [
+      {
+        "name": "score",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "PHQ9 Score Interpreter",
+    "description": "Interprets a Total PHQ9 Survey Score",
+    "koId": "ark:/js/score/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "PHQ9",
+      "depression"
+    ],
+    "citations": [],
+    "repository": "PHQ9example",
+    "metadataUrl": "https://github.com/kgrid-objects/PHQ9example/blob/4aa5608269799edbf24c815cad02f954d9280af6/shelf/js-score-v1.0/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/PHQ9example/blob/4aa5608269799edbf24c815cad02f954d9280af6/shelf/js-score-v1.0/service.yaml",
+    "commit": "4aa5608269799edbf24c815cad02f954d9280af6",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "No knowledge-basis citation is supplied in the source metadata."
+    ],
+    "aliases": [
+      "C3-DEMO-007"
+    ]
+  },
+  {
+    "id": "C3-10008-1",
+    "title": "HLA-B–based abacavir recommendations",
+    "category": "Medication and treatment",
+    "operation": "Recommendation retrieval",
+    "output": "Structured recommendation",
+    "scope": "Uses HLA-B diplotype and phenotype information.",
+    "inputs": [
+      {
+        "name": "HLA-B",
+        "type": "object",
+        "required": true,
+        "children": [
+          "diplotype",
+          "phenotype"
+        ]
+      }
+    ],
+    "sourceTitle": "CPIC HLA-B abacavir recommendations",
+    "description": "CPIC recommendations for abacavir based on HLA-B phenotype",
+    "koId": "ark:/99999/fk45m7fn9t/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "HLA-B",
+      "abacavir",
+      "Recommendation"
+    ],
+    "citations": [
+      "https://cpicpgx.org/guidelines/guideline-for-abacavir-and-hla-b/"
+    ],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_abacavir_HLA-B/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_abacavir_HLA-B/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance."
+    ],
+    "aliases": [
+      "C3-DEMO-008"
+    ]
+  },
+  {
+    "id": "C3-10009-9",
+    "title": "CYP2C19-based clopidogrel recommendations",
+    "category": "Medication and treatment",
+    "operation": "Recommendation retrieval",
+    "output": "Structured recommendation",
+    "scope": "Uses CYP2C19 diplotype and phenotype information.",
+    "inputs": [
+      {
+        "name": "CYP2C19",
+        "type": "object",
+        "required": true,
+        "children": [
+          "diplotype",
+          "phenotype"
+        ]
+      }
+    ],
+    "sourceTitle": "CPIC CYP2C19 Clopidogrel recommendations",
+    "description": "CPIC recommendations for Clopidogrel based on CYP2C19 phenotype",
+    "koId": "ark:/99999/fk4bz6hp15/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "CYP2C19",
+      "Clopidogrel",
+      "Recommendation"
+    ],
+    "citations": [
+      "https://cpicpgx.org/guidelines/guideline-for-clopidogrel-and-cyp2c19/"
+    ],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_clopidogrel_CYP2C19/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_clopidogrel_CYP2C19/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "The source response schema uses “codeine” as its example drug despite identifying this KO as clopidogrel. This discrepancy requires review."
+    ],
+    "aliases": [
+      "C3-DEMO-009"
+    ]
+  },
+  {
+    "id": "C3-10010-7",
+    "title": "CYP2C19 genotype-to-phenotype translation",
+    "category": "Laboratory and diagnostic",
+    "operation": "Phenotype classification",
+    "output": "Diplotype and phenotype",
+    "scope": "Accepts a CYP2C19 genotype string.",
+    "inputs": [
+      {
+        "name": "CYP2C19",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "sourceTitle": "CPIC Genotype - Phenotype for CYP2C19",
+    "description": "KGrid CPIC guidelines Genotype to Phenotype for CYP2C19",
+    "koId": "ark:/99999/fk4mc97w0h/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "CPIC",
+      "CYP2C19",
+      "Genotype",
+      "Phenotype"
+    ],
+    "citations": [],
+    "repository": "cpic-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPIC_Phenotype_CYP2C19/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPIC_Phenotype_CYP2C19/service.yaml",
+    "commit": "eeac122c4ac141ea8a7c65457f5d878b33dc86c8",
+    "notes": [
+      "Names, categories, operation labels, and summaries are draft Atlas descriptions derived from the linked KO metadata and service specification.",
+      "This import does not establish current clinical applicability or operational performance.",
+      "No knowledge-basis citation is supplied in the source metadata."
+    ],
+    "aliases": [
+      "C3-DEMO-010"
+    ]
+  },
+  {
+    "id": "C3-10011-5",
+    "title": "Opioid presence detection",
+    "category": "Medication and treatment",
+    "operation": "Medication detection",
+    "output": "Opioid-presence result with medication detail",
+    "scope": "Scans a medication regimen for opioid presence; it does not establish actual medication use or quantify patient risk.",
+    "inputs": [
+      {
+        "name": "rxcuis",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Opioid Use Detector",
+    "description": "A capability that scans a medication regimen for the presence of an opioid.  This capability has many potential uses, including one use as a filtering/screening mechanism when applied in the context of messaging and health information exchange at Transitions of Care. ",
+    "koId": "ark:/99999/10101/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "opioid"
+    ],
+    "citations": [],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10101/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10101/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-011"
+    ]
+  },
+  {
+    "id": "C3-10012-3",
+    "title": "Opioid–benzodiazepine co-prescribing detection",
+    "category": "Medication and treatment",
+    "operation": "Combination detection",
+    "output": "Combination-detection result",
+    "scope": "Detects opioid and benzodiazepine co-presence in a prescription list; it does not establish concurrent ingestion or calculate a probability of harm.",
+    "inputs": [
+      {
+        "name": "rxcuis",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Opioid and Benzodiazepine Detector",
+    "description": "This capability scans a list of a patient's prescriptions and determines if they are at risk being exposed simultaneously to a known dangerous combination of an opioid and a benzodiazepine.",
+    "koId": "ark:/99999/10102/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "opioid",
+      "benzodiazepine"
+    ],
+    "citations": [],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10102/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-10102/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-012"
+    ]
+  },
+  {
+    "id": "C3-10013-1",
+    "title": "Medication Regimen Complexity Index calculation",
+    "category": "Medication and treatment",
+    "operation": "Index calculation",
+    "output": "Medication Regimen Complexity Index",
+    "scope": "Uses a patient’s prescription list. Detailed input fields are referenced through an external schema in the source specification.",
+    "inputs": [
+      {
+        "name": "Patient with prescription list",
+        "type": "object",
+        "required": null,
+        "children": []
+      }
+    ],
+    "inputNote": "Input described by the source; detailed external schema not resolved.",
+    "sourceTitle": "Computation of Medication Regimen Complexity Index",
+    "description": "Computing Patient's Medication Regimen Complexity Index based on the patient's prescription list",
+    "koId": "ark:/99999/mrci/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Medication Regimen Complexity Index, prescription, rxnorm"
+    ],
+    "citations": [
+      "https://journals.sagepub.com/doi/full/10.1345/aph.1D479"
+    ],
+    "repository": "opioid-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/opioid-collection/blob/87009809f7d0c4d924b17e16468e130df7887653/collection/99999-mrci/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "87009809f7d0c4d924b17e16468e130df7887653",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service references an external patient-with-prescription-list schema. Its detailed fields and requirements have not been resolved for this draft."
+    ],
+    "aliases": [
+      "C3-DEMO-013"
+    ]
+  },
+  {
+    "id": "C3-10014-9",
+    "title": "Post-PCI bleeding risk estimation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Estimated bleeding risk",
+    "scope": "DAPT-study-derived estimate of GUSTO moderate or severe bleeding during months 12–30 after percutaneous coronary intervention (PCI).",
+    "inputs": [
+      {
+        "name": "DAPT",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "age",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "periphDisease",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "hypertension",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "renal",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Ischemic Bleeding Risk post Percutaneous Coronary Intervention Calculator",
+    "description": "This capability is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This capability's input is a dictionary containing risk values for five different factors. It will then calculate the estimated risk of GUSTO moderate or severe bleeding in the 12 to 30 month period post PCI using the formula from the study",
+    "koId": "ark:/67034/k47c7m/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "GUSTO",
+      "bleeding",
+      "PCI"
+    ],
+    "citations": [
+      "https://www.ncbi.nlm.nih.gov/pubmed/27022822"
+    ],
+    "repository": "postpci",
+    "metadataUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/67034-k47c7m/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/67034-k47c7m/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "eb39136e513ac12693db5630d6f6ca48d9a2252f",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ],
+    "aliases": [
+      "C3-DEMO-014"
+    ]
+  },
+  {
+    "id": "C3-10015-6",
+    "title": "Post-PCI myocardial infarction / stent-thrombosis risk estimation",
+    "category": "Prediction and stratification",
+    "operation": "Risk calculation",
+    "output": "Estimated MI / stent-thrombosis risk",
+    "scope": "DAPT-study-derived estimate of myocardial infarction or stent thrombosis during months 12–30 after PCI.",
+    "inputs": [
+      {
+        "name": "DAPT",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "infar",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "priorPCI",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "CHF",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "veinGraft",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "stentDiameter",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "pac",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "cigSmoker",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "diabetes",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "periphDisease",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "hypertension",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "renal",
+        "type": "integer",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Stent Thrombosis Risk Calculator",
+    "description": "This capability is derived from the DAPT study that aimed to identify the risk of benefit vs. harm for patients that continue thienopyridine treatment beyond one year after percutaneous coronary intervention (PCI). This capabilitys input is a dictionary containing risk values for 12 different risk factors. It will then calculate the estimated risk of MI/stent thrombosis in the 12-30 month period post PCI using the following formula: RISK = 1 - S(18)^exp(sum of [coefficient * risk factor values] - sum) .",
+    "koId": "ark:/99999/fk45m6gq9t/v1.0",
+    "version": "v1.0",
+    "keywords": [
+      "Stent Thrombosis Risk",
+      "PCI"
+    ],
+    "citations": [
+      "https://www.ncbi.nlm.nih.gov/pubmed/27022822"
+    ],
+    "repository": "postpci",
+    "metadataUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/99999-fk45m6gq9t/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/postpci/blob/eb39136e513ac12693db5630d6f6ca48d9a2252f/collection/99999-fk45m6gq9t/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "eb39136e513ac12693db5630d6f6ca48d9a2252f",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source response schema encodes the numeric risk as a string; the Atlas output label describes its meaning."
+    ],
+    "aliases": [
+      "C3-DEMO-015"
+    ]
+  },
+  {
+    "id": "C3-10016-4",
+    "title": "Abdominal aortic aneurysm screening recommendation",
+    "category": "Clinical decision support",
+    "operation": "Screening inclusion",
+    "output": "Screening inclusion result",
+    "scope": "The source describes USPSTF recommendations; the linked service exposes a screening-inclusion check, not the full recommendation text.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "gender",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "has_never_smoked",
+        "type": "boolean",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Abdominal Aortic Aneurysm: Screening",
+    "description": "Determines abdominal aortic aneurysm screening inclusion from supplied patient characteristics, in the context of the USPSTF recommendations described by the source KO.",
+    "koId": "ark:AbdominalAorticAneurysmScreening",
+    "version": "v1.8",
+    "keywords": [],
+    "citations": [
+      "https://www.uspreventiveservicestaskforce.org/uspstf/index.php/recommendation/abdominal-aortic-aneurysm-screening"
+    ],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/abdominal-aortic-aneurysm-screening/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/abdominal-aortic-aneurysm-screening/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
+      "The metadata discusses family history, but the service input schema does not include it. Coverage of those recommendation branches remains unresolved."
+    ],
+    "aliases": [
+      "C3-DEMO-016"
+    ]
+  },
+  {
+    "id": "C3-10017-2",
+    "title": "Prediabetes and type 2 diabetes screening recommendation",
+    "category": "Clinical decision support",
+    "operation": "Screening inclusion",
+    "output": "Screening inclusion result",
+    "scope": "The source describes USPSTF screening recommendations; the linked service determines inclusion from supplied age and BMI.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "bmi",
+        "type": "number",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Prediabetes and Type 2 Diabetes: Screening",
+    "description": "Determines prediabetes and type 2 diabetes screening inclusion using age and body mass index, in the context of the USPSTF recommendations described by the source KO.",
+    "koId": "ark:DiabetesScreening",
+    "version": "v1.9",
+    "keywords": [],
+    "citations": [
+      "https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/screening-for-prediabetes-and-type-2-diabetes"
+    ],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/diabetes-screening/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/diabetes-screening/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation."
+    ],
+    "aliases": [
+      "C3-DEMO-017"
+    ]
+  },
+  {
+    "id": "C3-10018-0",
+    "title": "Statin primary-prevention recommendation",
+    "category": "Medication and treatment",
+    "operation": "Prevention inclusion",
+    "output": "Statin-use inclusion result",
+    "scope": "Uses supplied cardiovascular risk information; does not itself calculate the ten-year cardiovascular risk. The linked service returns inclusion, not a prescription.",
+    "inputs": [
+      {
+        "name": "age",
+        "type": "number",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "has_cardiovascular_risk_factors",
+        "type": "boolean",
+        "required": false,
+        "children": []
+      },
+      {
+        "name": "ten_year_CVD_risk",
+        "type": "number",
+        "required": false,
+        "children": []
+      }
+    ],
+    "inputNote": "Fields declared in the source service specification.",
+    "sourceTitle": "Statin Use for the Primary Prevention of Cardiovascular Disease in Adults: Preventive Medication",
+    "description": "Determines statin-use inclusion for primary cardiovascular prevention using age, cardiovascular risk-factor status, and an existing ten-year cardiovascular risk estimate.",
+    "koId": "ark:StatinUse",
+    "version": "v1.9",
+    "keywords": [],
+    "citations": [],
+    "repository": "USPSTF-collection",
+    "metadataUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/cardiovascular-prevention-statin-use/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/cardiovascular-prevention-statin-use/service.yaml",
+    "specLabel": "View service specification",
+    "commit": "dd826c73b67f183b79771711e75fcfb8b0f8ec8a",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The service declares an inclusion output but does not specify its value meanings or mark individual input fields required. These details need confirmation.",
+      "No knowledge-basis URL was supplied in the inspected metadata fields; consult the source documentation for further references."
+    ],
+    "aliases": [
+      "C3-DEMO-018"
+    ]
+  },
+  {
+    "id": "C3-10019-8",
+    "title": "Meggitt–Wagner diabetic-foot lesion classification",
+    "category": "Laboratory and diagnostic",
+    "operation": "Lesion classification",
+    "output": "Wagner score, grade label, and analysis status",
+    "scope": "One diabetic foot lesion or assessment site at one assessment event. Classification only; not prognosis, treatment selection, amputation risk, or HBOT eligibility.",
+    "inputs": [
+      {
+        "name": "Completed questionnaire response",
+        "type": "object",
+        "required": null,
+        "children": [
+          "question_ids",
+          "responses"
+        ]
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Meggitt-Wagner Classification of Diabetic Foot Lesions Knowledge Object",
+    "description": "This capability classifies one diabetic foot lesion or assessment site, at one assessment event, as Wagner score 0-5. It specifies classification-not treatment, prognosis, amputation risk, or hyperbaric-oxygen eligibility.",
+    "koId": "workshop-ko-1 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-severity-score-ko-v1.0.0/collection/DFU-Severity-Score-KO · https://doi.org/10.5281/zenodo.23367043",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://doi.org/10.1002/dmrr.3273",
+      "https://doi.org/10.1177/107110078100200202"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Severity-Score-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "The source exposes adaptive questionnaire collection and a separate response-analysis scorer. This record summarizes the classification capability; required-field details need formal specification review."
+    ],
+    "aliases": [
+      "C3-DEMO-019"
+    ]
+  },
+  {
+    "id": "C3-10020-6",
+    "title": "Diabetic-foot ulcer healing prognosis at 16 weeks",
+    "category": "Prediction and stratification",
+    "operation": "Prognostic classification",
+    "output": "Prognostic group and healing probability",
+    "scope": "One diabetic foot ulcer using initial wound area and duration. Categorical pretreatment prognosis, not a continuous individualized risk equation or a treatment-effect estimate.",
+    "inputs": [
+      {
+        "name": "wound_area",
+        "type": "object",
+        "required": true,
+        "children": [
+          "value",
+          "ucum_code"
+        ]
+      },
+      {
+        "name": "wound_duration",
+        "type": "object",
+        "required": true,
+        "children": [
+          "value",
+          "ucum_code"
+        ]
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Two-Factor Prognostic Model for Diabetic Foot Ulcer Healing by 16 Weeks",
+    "description": "This capability estimates the model-based probability that one diabetic foot ulcer will heal by 16 weeks, using only wound area and wound duration measured at the first clinical visit. It is a categorical pretreatment prognosis; not a continuous individualized risk equation, treatment-effect estimate, HBOT eligibility decision, or treatment recommendation.",
+    "koId": "workshop-ko-4 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/dfu-prognostic-indicator-ko-v1.0.0/collection/DFU-Prognostic-Indicator-KO · https://doi.org/10.5281/zenodo.23367115",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://onlinelibrary.wiley.com/doi/10.1111/wrr.13019",
+      "https://pubmed.ncbi.nlm.nih.gov/35470507/"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Prognostic-Indicator-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/DFU-Prognostic-Indicator-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "Source documentation accepts area in cm2 or mm2 and duration in wk or d. The metadata identifies this as demonstration-only and distinguishes CKS threshold-boundary decisions from the source publication."
+    ],
+    "aliases": [
+      "C3-DEMO-020"
+    ]
+  },
+  {
+    "id": "C3-10021-4",
+    "title": "Diabetic-foot ulcer HBOT guideline-branch determination",
+    "category": "Clinical decision support",
+    "operation": "Guideline-branch determination",
+    "output": "Guideline-branch result or out-of-scope / error status",
+    "scope": "Implements Figure 6 of the 2015 UHMS guideline using four supplied facts. Does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
+    "inputs": [
+      {
+        "name": "dfu_confirmed",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "wagner_grade",
+        "type": "integer",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "acute_surgical_intervention",
+        "type": "string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "not_healed_after_30_days",
+        "type": "string",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "Clinical Practice Guideline Algorithm for Hyperbaric Oxygen Therapy in Diabetic Foot Ulcers Knowledge Object",
+    "description": "This capability converts four supplied facts about one candidate diabetic foot ulcer into one guideline-branch result for adjunctive hyperbaric oxygen therapy (HBO2). It implements Figure 6 of the 2015 UHMS guideline; it does not diagnose a DFU, calculate Wagner grade, prescribe an HBO2 protocol, or determine coverage.",
+    "koId": "workshop-ko-2 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-treatment-decision-ko-v1.0.0/collection/HBOT-Treatment-Decision-KO · https://doi.org/10.5281/zenodo.23367087",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://pubmed.ncbi.nlm.nih.gov/26152105/"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Treatment-Decision-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Treatment-Decision-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "True/false flags are represented as strings in the documented interface. The metadata identifies this CKS as demonstration-only and distinguishes its added out-of-scope result from the guideline figure."
+    ],
+    "aliases": [
+      "C3-DEMO-021"
+    ]
+  },
+  {
+    "id": "C3-10022-2",
+    "title": "Outpatient HBOT regimen execution-burden estimation",
+    "category": "Workflow and operational",
+    "operation": "Burden estimation",
+    "output": "Regimen range and burden analysis",
+    "scope": "Estimates execution burden for a contemplated outpatient HBOT course, using one facility, reported travel, and weekday-attendance difficulty; not a treatment-indication decision.",
+    "inputs": [
+      {
+        "name": "hyperbaric_oxygen_therapy_location",
+        "type": "IRI string",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "one_way_miles",
+        "type": "number",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "one_way_travel_minutes",
+        "type": "number",
+        "required": true,
+        "children": []
+      },
+      {
+        "name": "weekday_attendance_difficulty",
+        "type": "none / some / major",
+        "required": true,
+        "children": []
+      }
+    ],
+    "inputNote": "Inputs summarized from the linked source documentation; see it for complete invocation contracts.",
+    "sourceTitle": "DFU HBOT Bounded Regimen and Execution Burden",
+    "description": "This capability estimates the execution burden of a contemplated outpatient HBOT course. It combines a fixed population-level regimen range with one selected facility, patient-reported travel distance and duration, and reported weekday-attendance difficulty.",
+    "koId": "workshop-ko-3 · https://github.com/kgrid-objects/FAIR-DO-Workshop/tree/hbot-regimen-burden-ko-v1.0.0/collection/HBOT-Regimen-Burden-KO · https://doi.org/10.5281/zenodo.23367111",
+    "version": "1.0",
+    "keywords": [],
+    "citations": [
+      "https://uhms.org/images/CPG/UHM_42-3_CPG_for_DFU.pdf",
+      "https://pubmed.ncbi.nlm.nih.gov/26152105/",
+      "https://iwgdfguidelines.org/wp-content/uploads/2023/07/IWGDF-Guidelines-2023.pdf"
+    ],
+    "repository": "FAIR-DO-Workshop",
+    "metadataUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Regimen-Burden-KO/metadata.json",
+    "specUrl": "https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Regimen-Burden-KO/README.md",
+    "specLabel": "View source documentation",
+    "commit": "068c131747fb2289600ff93a161daa252c6cada9",
+    "notes": [
+      "Atlas names, categories, and summaries are source-derived drafts, not curatorial confirmation.",
+      "Current clinical applicability and operational performance have not been assessed.",
+      "These are the four questionnaire inputs. The analysis invocation also uses a provider-roster version, a completed questionnaire response, and the fixed-regimen artifact."
+    ],
+    "aliases": [
+      "C3-DEMO-022"
+    ]
+  }
+]

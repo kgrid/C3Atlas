@@ -14,6 +14,19 @@ The entire application is [`index.html`](index.html): HTML, CSS, JavaScript, SVG
 - **Inspect a capability** through what it computes, what it needs, what it returns, its knowledge basis, and its curatorial review status.
 - **Use this code** to copy or download proposed FHIR representations.
 
+## Static API
+
+The complete capability collection is available as [JSON over HTTP GET](https://kgrid.github.io/C3Atlas/api/capabilities.json). See the [API guide](api/README.md) for its structure and retrieval examples. The app remains self-contained and continues to read its embedded records.
+
+After editing capability data in `index.html`, regenerate and verify the committed export:
+
+```sh
+node scripts/export-capabilities.cjs
+node scripts/export-capabilities.cjs --check
+```
+
+The export script uses only Node.js built-in modules and preserves every record field and value.
+
 ## Repository documents
 
 The [Positions folder](Positions/README.md) collects the starting policy, conceptual, and architectural positions. These guide development; they do not imply that the prototype implements the full architecture. Project rationale, strategy, numbering, and prototype validation documents remain at the repository root.
