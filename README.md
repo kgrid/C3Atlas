@@ -36,6 +36,7 @@ The [Positions folder](Positions/README.md) collects the starting policy, concep
 | [VALUE.md](VALUE.md) | Value to computational agents, organizations, people, and society. |
 | [STRATEGY.md](STRATEGY.md) | Development priorities, adoption incentives, and sustainability. |
 | [INDEPENDENT.md](Positions/INDEPENDENT.md) | Independent use of C3Atlas content, with shared terminology stewardship and decentralized applications. |
+| [API.md](Positions/API.md) | Starting position on programmatic access, static publication, and future terminology and discovery services. |
 | [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
 | [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
