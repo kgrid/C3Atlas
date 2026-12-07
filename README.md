@@ -16,19 +16,19 @@ The entire application is [`index.html`](index.html): HTML, CSS, JavaScript, SVG
 
 ## Repository documents
 
-These documents establish starting positions for development; they do not imply that the prototype implements the full architecture.
+The [Positions folder](Positions/README.md) collects the starting policy, conceptual, and architectural positions. These guide development; they do not imply that the prototype implements the full architecture. Project rationale, strategy, numbering, and prototype validation documents remain at the repository root.
 
 | Document | Focus |
 | --- | --- |
 | [VALUE.md](VALUE.md) | Value to computational agents, organizations, people, and society. |
 | [STRATEGY.md](STRATEGY.md) | Development priorities, adoption incentives, and sustainability. |
-| [INCLUSION.md](INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
+| [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
-| [PROFILE.md](PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
-| [PANELS.md](PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
-| [GRAPHS.md](GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
-| [ORDERS.md](ORDERS.md) | Computations about clinical phenomena and computations about computation itself. |
-| [HL7FHIR.md](HL7FHIR.md) | Architectural position on using FHIR for terminology, implementations, and results. |
+| [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
+| [PANELS.md](Positions/PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
+| [GRAPHS.md](Positions/GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
+| [ORDERS.md](Positions/ORDERS.md) | Computations about clinical phenomena and computations about computation itself. |
+| [HL7FHIR.md](Positions/HL7FHIR.md) | Architectural position on using FHIR for terminology, implementations, and results. |
 | [FHIR-EXAMPLES.md](FHIR-EXAMPLES.md) | Conventions and downloads implemented in the prototype. |
 | [FHIR-VALIDATION.md](FHIR-VALIDATION.md) | Recorded validation results, limitations, and reproduction guidance. |
 

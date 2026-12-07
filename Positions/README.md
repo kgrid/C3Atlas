@@ -1,0 +1,22 @@
+# C3Atlas Starting Positions
+
+These documents describe the initial policy, concepts, and architecture guiding C3Atlas development. They provide a basis for discussion, refinement, and implementation as practical needs and evidence emerge. They are starting positions, not finalized standards or claims about features already implemented in the prototype.
+
+## Document guide
+
+| Document | Question addressed |
+| --- | --- |
+| [Inclusion policy](INCLUSION.md) | Which computational capabilities belong in C3Atlas, and how should they be distinguished and curated? |
+| [Computational capability profiles](PROFILE.md) | How can collections describe what products support, environments provide, contexts require, and users actually exercise? |
+| [Panels](PANELS.md) | How can established collections of capabilities identify the information needed for recurring clinical tasks? |
+| [Graphs](GRAPHS.md) | How can computational dependencies and potential connectivity among capabilities be described and investigated? |
+| [Orders of clinical computation](ORDERS.md) | How do computations about clinical phenomena differ from computations about other computations? |
+| [HL7 FHIR architecture](HL7FHIR.md) | How can existing interoperability standards represent capability terminology and its relationships to implementations and results? |
+
+## How the positions fit together
+
+Inclusion establishes the basis for individual capability records. Profiles characterize collections associated with entities, contexts, or purposes; panels identify collections associated with recurring tasks. Graphs describe computational connectivity, while orders distinguish the subject matter of computational results. The FHIR position addresses representation and exchange using established standards.
+
+Across these positions, a capability remains distinct from a particular implementation or result. Inclusion does not establish local availability, actual utilization, clinical effectiveness, or safety. Collections and relationships do not by themselves prescribe executable workflows.
+
+For project rationale and adoption priorities, see [VALUE.md](../VALUE.md) and [STRATEGY.md](../STRATEGY.md). For the working prototype, setup, and implemented conventions, return to the [repository README](../README.md).
