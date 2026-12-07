@@ -214,7 +214,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
 <h2>Building an enduring public resource</h2>
 <p>A useful capability can outlast its original software. C3Atlas aims to preserve that knowledge and make it discoverable. Development priorities are to demonstrate practical value, establish shared stewardship, and pursue philanthropic and institutional support.</p>
 <p>Read the <a href="https://github.com/kgrid/C3Atlas/blob/main/VALUE.md" target="_blank" rel="noopener noreferrer">value proposition</a> and <a href="https://github.com/kgrid/C3Atlas/blob/main/STRATEGY.md" target="_blank" rel="noopener noreferrer">development and adoption strategy</a>, or <a href="mailto:knowledgesystemslab@umich.edu">contact the lab</a> to discuss collaboration.</p>
-<details class="about-technical"><summary>Technical details and sources</summary><p>C3Atlas codes combine a C3- prefix, a sequential number, and a Mod 10 check digit (for example, C3-10001-6). They are C3Atlas identifiers, not LOINC codes. A valid check digit does not establish clinical validity. Earlier C3-DEMO identifiers remain searchable aliases.</p><p>Source snapshot: December 5, 2026. Records link to the repository revisions used. Source citations are retained as supplied.</p><p>The app is self-contained, with no accounts, external libraries, or live data connection required. External source links require internet access.</p></details></section>
+<details class="about-technical"><summary>Technical details and sources</summary><p><strong>Programmatic access.</strong> Retrieve all capability records as JSON through the read-only static API. No account or API key is required.<br><a href="https://github.com/kgrid/C3Atlas/blob/main/api/README.md">API documentation</a> · <a href="https://kgrid.github.io/C3Atlas/api/capabilities.json">View JSON</a></p><p>C3Atlas codes combine a C3- prefix, a sequential number, and a Mod 10 check digit (for example, C3-10001-6). They are C3Atlas identifiers, not LOINC codes. A valid check digit does not establish clinical validity. Earlier C3-DEMO identifiers remain searchable aliases.</p><p>Source snapshot: December 5, 2026. Records link to the repository revisions used. Source citations are retained as supplied.</p><p>The app is self-contained, with no accounts, external libraries, or live data connection required. External source links require internet access.</p></details></section>
 </main>
 <footer class="site-footer" aria-label="Knowledge Systems Lab">
   <div class="footer-inner">
@@ -234,6 +234,7 @@ body{min-height:100vh;display:flex;flex-direction:column}
         <ul>
           <li><a href="mailto:knowledgesystemslab@umich.edu">Contact the lab</a></li>
           <li><a href="https://github.com/kgrid/C3Atlas">C3Atlas on GitHub</a></li>
+          <li><a href="https://github.com/kgrid/C3Atlas/blob/main/api/README.md">API</a></li>
           <li><a href="https://github.com/kgrid-objects">KGrid knowledge objects</a></li>
         </ul>
       </div>
