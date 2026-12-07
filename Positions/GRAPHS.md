@@ -26,15 +26,19 @@ The foundational justification for C3Atlas does not depend upon the existence or
 
 The C3Atlas approach to computational dependencies and connectivity rests on five complementary principles.
 
-**Composition neutrality principle.** The identity of a clinical computational capability is independent of whether its realization involves exercising other computational capabilities.
+**Composition neutrality principle.** The identity of a clinical computational capability is independent of whether its realization involves exercising other computational capabilities, provided the identity-defining semantic characteristics of its computational inputs and results remain unchanged.
 
-**Computational dependency principle.** When a clinical computational capability requires a computational result as an input, it necessarily depends upon the prior or concurrent exercise of a computational capability capable of producing that result.
+**Computational dependency principle.** When a clinical computational capability requires a computational result as an input, it necessarily depends upon the prior or concurrent exercise of a computational capability capable of producing a result that satisfies that input requirement.
 
 **Persistence of computational origin principle.** A computational result retains its computational origin regardless of when, where, how, or by whom it was produced and how it is subsequently represented, stored, transmitted, retrieved, or reused.
 
 **Computational connectivity principle.** Networks of clinical computational capabilities arise from relationships between the computational results produced by some capabilities and the computational inputs required by others.
 
 **Implementation independence principle.** C3Atlas describes computational dependencies and connectivity without prescribing, maintaining, or executing the computational implementations and workflows through which capabilities are realized.
+
+These principles are consistent with *C3Atlas: Computational Capability Identity — Starting Position*, which establishes meaningful semantic differences in computational inputs, computational results, or both as the basis for differentiating clinical computational capabilities.
+
+Differences in the internal computational composition of a capability do not, by themselves, warrant distinct capability identities. However, differences in the kinds of information required as inputs or produced as results may warrant distinct capability identities, irrespective of whether those differences arise in the context of computational composition.
 
 Together, these principles establish a foundation for revealing computational relationships without extending C3Atlas's responsibilities into computational implementation or orchestration.
 
@@ -49,9 +53,27 @@ A fundamental distinction exists between computational dependency and execution 
 
 For example, a clinical computational capability requiring estimated glomerular filtration rate (eGFR) as an input necessarily depends upon the prior or concurrent exercise of an eGFR estimation capability.
 
+As illustrated in the C3Atlas computational capability identity position, multiple distinct clinical computational capabilities can produce estimates of GFR.
+
+| Computational inputs | Computational result | Capability identity |
+|---|---|---|
+| Age, sex, and serum creatinine | Body surface area-indexed eGFR | Capability A |
+| Age, sex, and serum cystatin C | Body surface area-indexed eGFR | Capability B |
+| Age, sex, and both serum creatinine and cystatin C | Body surface area-indexed eGFR | Capability C |
+
+A downstream capability requiring eGFR may have potential computational connectivity with each of these three capabilities.
+
+Whether the result of any particular eGFR estimation capability satisfies the input requirement of the downstream capability depends upon the precise semantics of that requirement and any applicable scientific and clinical constraints.
+
+The three eGFR estimation capabilities should retain their distinct identities even when their results satisfy a common downstream input requirement.
+
 The eGFR value may have been computed moments earlier or at a previous clinical encounter. It may have been computed manually or by machine, within the same organization or elsewhere. Retrieving a previously computed eGFR value eliminates the immediate need to compute it again but does not eliminate the underlying computational dependency.
 
-Computational dependency does not necessarily imply dependence upon a particular computational method or implementation. Alternative computational capabilities may also produce results satisfying a given input requirement.
+Computational dependency does not necessarily imply dependence upon a particular computational capability, method, or implementation. Multiple distinct computational capabilities may produce results capable of satisfying a given input requirement.
+
+Established biomedical terminology concepts and relationships may help reveal such alternative computational relationships through the identification of shared or related result semantics.
+
+However, semantic commonality among computational results does not, by itself, establish their scientific or clinical interchangeability.
 
 C3Atlas Graphs principally characterize computational dependencies rather than execution dependencies.
 
@@ -146,18 +168,44 @@ C3Atlas can make computational possibilities and established relationships visib
 
 C3Atlas does not require a separate category of identifiers for computational capabilities realized through the composition of other capabilities.
 
-The existing significance, granularity, method neutrality, and inclusion principles apply equally to capabilities realized directly and capabilities realized through composition.
+The significance, granularity, method neutrality, semantic reuse, and inclusion principles established in the C3Atlas computational capability identity and inclusion positions apply equally to capabilities realized directly and capabilities realized through composition.
+
+Capability identity is established according to the semantic characteristics of computational inputs and results, independently of the internal computational methods or compositions employed.
 
 | Circumstance | Treatment within C3Atlas |
 |---|---|
-| A demonstrated computational composition produces a meaningfully distinct kind of clinically relevant information. | Eligible for inclusion as a distinct computational capability under existing inclusion criteria. |
-| A computational composition produces the same kind of information as an existing capability. | No distinct capability identifier is warranted solely because of its compositional realization. |
+| A demonstrated computational composition produces a meaningfully distinct kind of clinically relevant information. | Eligible for inclusion as a distinct computational capability, subject to all inclusion criteria. |
+| A demonstrated computational composition produces an existing kind of computational result from meaningfully different kinds of input information. | Eligible for inclusion as a distinct computational capability, subject to all inclusion criteria. |
+| A computational composition operates upon semantically equivalent kinds of input information and produces semantically equivalent kinds of computational results as an existing capability. | No distinct capability identifier is warranted solely because of its compositional realization. |
 | A proposed computational composition has not yet been realized. | Not eligible for formal inclusion until the realization criterion is satisfied. |
 | A computational dependency exists between previously identified capabilities. | May be represented through input and result specifications or explicitly documented relationships. |
 
+### Illustrative example
+
+Consider two clinical computational capabilities that produce the same kind of GFR category classification.
+
+| Computational inputs | Computational result | Capability identity |
+|---|---|---|
+| Age, sex, and serum creatinine | GFR category classification | Capability D |
+| Previously computed eGFR | GFR category classification | Capability E |
+
+Capability D may be realized through the composition of creatinine-based eGFR estimation and GFR category classification.
+
+Capability E requires an already-established eGFR result as its input.
+
+Although both capabilities produce the same kind of computational result, they represent distinct informational transformations because their input requirements are meaningfully different.
+
+Capability D could also be realized through an integrated computational method that does not separately expose an intermediate eGFR result.
+
+The distinction between Capability D and Capability E is grounded in their computational input semantics, not in the internal structure of their implementations.
+
 Whether a capability is realized through a single computational method or through multiple interconnected methods is not, by itself, constitutive of capability identity.
 
-A capability realized compositionally today may subsequently be realized through a single integrated method without changing its C3Atlas identity.
+A capability realized compositionally today may subsequently be realized through a single integrated method without changing its C3Atlas identity, provided its identity-defining input and result semantics remain unchanged.
+
+Similarly, a capability realized through a single integrated method today may subsequently be realized through the composition of other capabilities without changing its identity.
+
+Computational relationships that depend upon particular methods or internal compositions should not be presumed to apply universally to every realization of a method-neutral C3Atlas capability.
 
 Accordingly, a separate C3Atlas Composite construct is not presently warranted.
 
@@ -237,26 +285,45 @@ The scientific value of C3Atlas Graphs does not require a finding of extensive c
 
 ## 13. Curatorial implications
 
-The development of C3Atlas Graphs should remain consistent with the Basic and Refined approach to Capability Record curation.
+The development of C3Atlas Graphs should remain consistent with the Basic and Refined approach to Capability Record curation and the established principles of clinical computational capability identity.
 
-Basic Capability Records need not contain exhaustive input and result specifications or comprehensive documentation of computational dependencies.
+**Basic Capability Records** must establish the essential semantic characteristics of computational inputs and results necessary to establish the distinct identity of each clinical computational capability.
 
-Refined Capability Records provide opportunities to develop more detailed Computational Input and Result Specifications and to document scientifically established computational relationships.
+These essential semantic specifications provide an initial foundation for discovering computational relationships among independently identified capabilities.
+
+However, Basic Capability Records need not contain exhaustive input and result specifications, exhaustive external terminology bindings, or comprehensive documentation of computational dependencies.
+
+**Refined Capability Records** provide opportunities to develop more detailed Computational Input and Result Specifications and to document scientifically established computational relationships.
+
+Additional curatorial development may include:
+
+- More precise specification of computational input and result semantics.
+- More comprehensive reuse of established biomedical terminology identifiers and relationships.
+- Identification of inputs that necessarily originate as computational results.
+- Identification of alternative capabilities capable of producing required computational results.
+- Documentation of conditional and method-specific computational relationships.
+- Documentation of scientific and clinical constraints affecting computational connectivity.
+
+Such refinement should elaborate the established identity of a capability without changing its identity-defining computational input or result semantics.
 
 The extent to which computational connectivity can be revealed will depend in part upon the availability, precision, and completeness of these specifications.
 
 An important distinction must therefore be maintained between:
 
 - **Actual computational sparsity:** Relatively few computational dependencies exist among the capabilities under investigation.
-- **Apparent computational sparsity:** Relatively few computational dependencies are discoverable because of incomplete terminology coverage, insufficiently detailed specifications, or limitations in the mechanisms used to identify relationships.
+- **Apparent computational sparsity:** Relatively few computational dependencies are discoverable because of incomplete terminology coverage, insufficiently detailed specifications, incomplete recognition of semantic commonalities, or limitations in the mechanisms used to identify relationships.
 
 The absence of a discoverable relationship between two C3Atlas capabilities does not necessarily establish the absence of an actual or potential computational relationship.
+
+Similarly, the discovery of shared or related terminology references does not necessarily establish a computational dependency or the scientific appropriateness of a potential computational relationship.
 
 Investigations of computational connectivity should account for the extent of curatorial development of the underlying Capability Records.
 
 Curatorial investment in input and result specifications may have value beyond improving individual records where those specifications contribute to revealing meaningful computational relationships.
 
 However, C3Atlas should not impose a requirement to comprehensively identify and document all possible computational relationships as a condition of capability inclusion.
+
+The semantic information required to establish distinct capability identity should remain distinguishable from the additional curatorial information that may be useful in revealing computational connectivity.
 
 ## 14. Distributed development and stewardship
 
