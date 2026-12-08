@@ -105,6 +105,10 @@ Independent utilization requires attention to the intelligibility of C3Atlas con
 
 Capability Records should not depend upon undocumented conventions, interface-specific interpretations, or proprietary software behaviors for their meaning.
 
+Independently distributed Capability Records must preserve the essential semantic characteristics of computational inputs and results upon which capability identities are established.
+
+Where established biomedical terminology identifiers and semantic relationships are used to characterize computational inputs and results, sufficient information should accompany those references to enable their independent interpretation.
+
 C3Atlas should provide publicly accessible specifications describing:
 
 - Capability Record structures.
@@ -182,7 +186,7 @@ Independent Profile development enables C3Atlas to support many organizational, 
 
 ## 11. Independent utilization of C3Atlas Panels
 
-C3Atlas Panels identify established collections of computational capabilities whose results are collectively needed to accomplish recurring clinical or clinically oriented research tasks.
+C3Atlas Panels identify established, determinate collections of clinical computational capabilities whose results are collectively needed to accomplish recurring clinical or clinically oriented research tasks.
 
 Once established and published, C3Atlas Panel definitions should be independently retrievable, interpretable, and usable.
 
@@ -278,6 +282,7 @@ External parties should be able to establish:
 - The C3Atlas release underlying an application or investigation.
 - The revisions of Capability Records being referenced.
 - The information specifications used to interpret those records.
+- The versions of external terminologies and associated semantic specifications used to characterize computational inputs and results, where applicable.
 - The provenance of independently derived information resources.
 - The relationship between historical and current terminology content.
 
