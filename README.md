@@ -106,3 +106,41 @@ The tests check all 22 capability fragments, the two worked examples, package re
 ## GitHub Pages
 
 Publish the repository's **`main` branch, root directory (`/`)** through GitHub Pages. No build workflow is required; `index.html` is the entry point. Deployment configuration is managed in the repository's Pages settings.
+
+## Position Summary
+
+The following statements summarize the principal policies and architectural commitments guiding C3Atlas development at the outset.
+
+1. **Terminology primacy.** C3Atlas is a universal reference terminology of clinical computational capabilities, with responsibility for establishing and maintaining their authoritative identities and descriptions.
+
+2. **Capability identity.** C3Atlas identifies what can be computed from what, independently of how. Meaningful semantic differences in computational inputs, computational results, or both establish distinct capability identities.
+
+3. **Method neutrality.** Capability identity is independent of computational methods, implementations, and their relative scientific merits. Identification and labeling do not require disclosure of proprietary computational methods.
+
+4. **Inclusion.** Capabilities must satisfy six inclusion criteria: actual computational realization, clinical relevance, knowledge basis, definitional sufficiency, significance, and distinctness. Significance derives from the potential informational value of computational results.
+
+5. **Selective curation.** C3Atlas pursues breadth through Basic Capability Records and selective depth through Refined Capability Records. Essential input and result semantics must be established before assigning a permanent identifier.
+
+6. **Semantic reuse.** Established biomedical terminologies and semantic relationships should be reused wherever appropriate to characterize computational inputs and results and establish commonalities among distinct capabilities.
+
+7. **Implementation independence.** C3Atlas does not develop, maintain, distribute, or operate executable implementations of clinical computational capabilities.
+
+8. **Computational activity neutrality.** C3Atlas does not prescribe the extent, timing, frequency, or circumstances of clinical computation. Inclusion does not constitute scientific validation, clinical endorsement, or authorization to exercise a capability.
+
+9. **Independent utilization.** C3Atlas content should be readily obtainable, intelligible, and usable without ongoing access to C3Atlas-operated software or services. Authoritative terminology stewardship supports decentralized utilization and innovation.
+
+10. **Programmatic accessibility.** C3Atlas provides machine-readable, versioned reference content, prioritizing static publication and developing additional distribution, terminology, and discovery services in response to demonstrated needs.
+
+11. **Identification and labeling.** C3Atlas actively promotes standardized computational capability disclosure, particularly by cultivating purchaser demand for C3Atlas-coded capability inventories in healthcare technology RFI and RFP activities.
+
+12. **Profiles.** C3Atlas supports independently maintained Product, Availability, Requirements, and Utilization Profiles. Capabilities supported, available, required, and actually exercised must remain distinguishable.
+
+13. **Panels.** C3Atlas Panels identify determinate collections of computational capabilities whose results are collectively needed to accomplish actual, recurring tasks. Different established collections warrant distinct Panels, subject to inclusion criteria.
+
+14. **Graphs.** C3Atlas enables the discovery and investigation of computational dependencies through input–result relationships without presupposing extensive connectivity or prescribing computational workflows.
+
+15. **Orders of computation.** C3Atlas accommodates capabilities producing information about clinical phenomena and capabilities producing information about clinical computation itself, subject to the same inclusion policies.
+
+16. **Standards alignment.** C3Atlas leverages existing interoperability standards, particularly HL7 FHIR. A direct `computational-capability` extension carrying a C3Atlas identifier is the preferred starting mechanism for associating FHIR-represented computational results with the capabilities exercised to produce them.
+
+**C3Atlas should aspire to become indispensable as a reference terminology without becoming indispensable as an operational service provider.**
