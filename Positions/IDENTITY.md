@@ -12,7 +12,7 @@ C3Atlas identifies neither computational results in isolation nor the particular
 
 ## 2. Definition of clinical computational capability
 
-A **clinical computational capability** is the ability to computationally produce a specified kind or collection of kinds of clinically meaningful information from specified kinds of input information, irrespective of the computational method employed.
+A **clinical computational capability** is the ability to produce a specified kind or collection of kinds of clinically meaningful information from specified kinds of input information, irrespective of the computational method employed.
 
 The semantic characteristics of both computational inputs and computational results are constitutive of capability identity.
 
