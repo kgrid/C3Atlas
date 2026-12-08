@@ -8,6 +8,12 @@ The principal adoption activity for C3Atlas is therefore **identification and la
 
 Identification involves recognizing distinct clinical computational capabilities within existing products, systems, services, and knowledge artifacts. Labeling involves associating those capabilities with C3Atlas identifiers.
 
+Consistent with the C3Atlas computational capability identity position, identification requires establishing the essential semantic characteristics of both the computational inputs and the computational results of a capability, independently of the computational method employed.
+
+Identifying the kind of computational result produced is insufficient on its own to establish capability identity. Distinct capabilities may produce the same or closely related kinds of computational results from meaningfully different kinds of input information.
+
+Established biomedical terminology identifiers and semantic relationships can assist in characterizing computational inputs and results and identifying corresponding C3Atlas capabilities.
+
 ## 2. Locations of labeling
 
 C3Atlas labeling need not entail modifications to executable software. Identifiers can be incorporated into:
@@ -20,6 +26,12 @@ C3Atlas labeling need not entail modifications to executable software. Identifie
 - Computational result metadata.
 
 Initially, labeling through externally maintained metadata and Product Profiles may offer the least burdensome means of adoption.
+
+**Identification and labeling of clinical computational capabilities should not require disclosure of proprietary computational methods. A product may be associated with a C3Atlas capability identifier by establishing that it supports the informational transformation specified by that identifier.**
+
+This distinction makes computational capability transparency compatible with the protection of proprietary algorithms, executable source code, model parameters, and other intellectual property associated with computational methods and implementations.
+
+C3Atlas labeling identifies what kinds of information a product can computationally produce from specified kinds of input information. It does not require disclosure of how the product transforms those inputs into results.
 
 ## 3. The incentive problem
 
