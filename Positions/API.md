@@ -70,7 +70,7 @@ C3Atlas API development should adhere to eight complementary principles.
 
 **Content parity principle.** Authoritative reference information made available through human-oriented interfaces should also be available programmatically.
 
-**Identity consistency principle.** All API representations should preserve authoritative C3Atlas identifiers, definitions, and relevant semantic distinctions.
+**Identity consistency principle.** All authoritative API representations of clinical computational capabilities should preserve C3Atlas identifiers, definitions, and the identity-defining semantic characteristics of computational inputs and results, independently of the computational methods employed.
 
 **Technical simplicity principle.** C3Atlas should favor the least complex technical mechanisms sufficient to satisfy established programmatic information needs.
 
@@ -83,6 +83,10 @@ C3Atlas API development should adhere to eight complementary principles.
 **Execution independence principle.** C3Atlas APIs provide information about clinical computational capabilities without realizing those capabilities.
 
 Together, these principles establish a foundation for API development that is consistent with the broader purposes, architectural goals, and responsibility boundaries of C3Atlas.
+
+Consistent with the C3Atlas computational capability identity position, programmatic representations should enable external parties to distinguish clinical computational capabilities according to the semantics of their inputs and results.
+
+Established biomedical terminology identifiers and semantic relationships should be made programmatically accessible where they are used to characterize computational inputs and results.
 
 ## 6. Principal API families
 
@@ -168,15 +172,78 @@ Potential searchable characteristics include:
 - Curatorial levels.
 - Orders of clinical computation.
 
+### Input-oriented, result-oriented, and combined searches
+
+The C3Atlas computational capability identity position establishes that clinical computational capabilities are distinguished according to the semantics of their inputs and results, independently of the computational methods employed.
+
+This establishes a foundation for three complementary forms of capability discovery.
+
+| Search orientation | Principal purpose |
+|---|---|
+| **Input-oriented search** | Discover capabilities that require or accept specified kinds of input information. |
+| **Result-oriented search** | Discover capabilities that can produce specified kinds of computational results, irrespective of their input requirements. |
+| **Combined input–result search** | Discover capabilities that can produce specified kinds of computational results from specified kinds of input information. |
+
+These forms of searching address different programmatic information needs.
+
+Input-oriented searching can assist computational agents and other users in investigating what kinds of clinically meaningful information might be computed given the kinds of information already available.
+
+Result-oriented searching can assist in discovering capabilities that can produce desired kinds of clinical information, including distinct capabilities producing the same or closely related kinds of computational results.
+
+Combined input–result searching can assist in identifying capabilities that satisfy both specified computational input criteria and specified computational result criteria.
+
+### Illustrative example: eGFR estimation
+
+The C3Atlas computational capability identity position distinguishes three clinical computational capabilities for estimating glomerular filtration rate (eGFR).
+
+| Computational inputs | Computational result | Capability identity |
+|---|---|---|
+| Age, sex, and serum creatinine | Body surface area-indexed eGFR | Capability A |
+| Age, sex, and serum cystatin C | Body surface area-indexed eGFR | Capability B |
+| Age, sex, and both serum creatinine and cystatin C | Body surface area-indexed eGFR | Capability C |
+
+Different forms of searching could identify different collections of capabilities.
+
+| Illustrative search | Matching capabilities among the three examples |
+|---|---|
+| Identify capabilities that use serum creatinine as an input. | A and C |
+| Identify capabilities that produce body surface area-indexed eGFR. | A, B, and C |
+| Identify capabilities that produce body surface area-indexed eGFR using only age, sex, and serum creatinine as inputs. | A |
+| Identify capabilities that can be exercised given only age, sex, and serum cystatin C as available input information. | B, subject to implementation availability and other applicable constraints |
+
+An important distinction exists between identifying capabilities that use a specified kind of input information and identifying capabilities for which all required kinds of input information are available.
+
+The latter requires consideration of the complete computational input requirements associated with a capability.
+
+### Semantic searching
+
+Established biomedical terminology identifiers and semantic relationships can support searching according to the meanings of computational inputs and results.
+
+Semantic searching may reveal commonalities among distinct capabilities even when their names, definitions, and external terminology bindings differ.
+
+For example, related LOINC concepts, LOINC Groups, LOINC Parts, and applicable SNOMED CT concepts may assist in discovering capabilities producing semantically common or related kinds of clinical information.
+
+Search mechanisms should distinguish exact semantic correspondence from broader, narrower, and other forms of semantic relatedness.
+
+Shared or related terminology references do not necessarily establish identical capability identities, complete semantic equivalence, scientific suitability, or clinical interchangeability.
+
+The ability to discover capabilities through semantic searching will depend in part upon the extent and precision of the Computational Input Specifications, Computational Result Specifications, and external terminology bindings maintained within Capability Records.
+
+### Independent and centrally operated searching
+
 Search functionality may initially be undertaken independently by external systems using content acquired through the Distribution API.
 
 Centrally operated search services should be developed where they provide demonstrated advantages over independently performed searching.
 
 Potential subsequent approaches include keyword searching, structured metadata filtering, terminology-based searching, and semantic similarity searching.
 
+Input-oriented, result-oriented, and combined input–result searching do not necessarily require separate APIs, dedicated software services, or new technical infrastructure.
+
 Search results should remain distinguishable from recommendations concerning the exercise of clinical computational capabilities.
 
 Identification of a potentially relevant capability does not establish that its exercise is clinically warranted.
+
+Similarly, a match between available kinds of input information and the input requirements of a capability does not establish that a suitable implementation is accessible, that the available information satisfies all applicable scientific and technical constraints, or that exercising the capability is clinically appropriate.
 
 ## 10. Static and dynamic API approaches
 
@@ -244,9 +311,51 @@ These may include:
 - Downloadable terminology distributions.
 - Other machine-readable representations where warranted.
 
-All authoritative representations should preserve C3Atlas capability identities and definitions.
+All authoritative representations of clinical computational capabilities should preserve C3Atlas capability identities, definitions, and the identity-defining semantic characteristics of computational inputs and results.
 
 Information provided through different representations may vary in structure, format, or extent, but such differences should be explicit and should not introduce unintended semantic inconsistencies.
+
+### Preservation of computational capability identity
+
+Consistent with the C3Atlas computational capability identity position, the following distinctions must be preserved across authoritative representations:
+
+- Meaningful semantic differences in computational inputs.
+- Meaningful semantic differences in computational results.
+- Semantic commonalities among the inputs and results of distinct capabilities.
+- The distinction between computational capability identity and computational method or implementation identity.
+- The distinction between computational capability identifiers and external terminology identifiers characterizing computational inputs and results.
+
+An authoritative representation of a clinical computational capability must not omit or alter essential input or result semantics in ways that obscure or change the identity of that capability.
+
+For example, the three distinct eGFR estimation capabilities must remain distinguishable in native JSON, FHIR CodeSystem representations, human-oriented representations, and downloadable terminology distributions.
+
+Representing all three capabilities merely as eGFR estimation would fail to preserve their identity-defining distinctions.
+
+Conversely, differences in the technical representation of semantically equivalent input or result information must not be interpreted as differences in capability identity.
+
+### Computational Input and Result Specifications
+
+Where Computational Input Specifications and Computational Result Specifications are maintained separately from other Capability Record content, authoritative representations should provide sufficient information to establish their relationships to the corresponding capability identifiers.
+
+These specifications may be included directly or made accessible through appropriately identified and independently retrievable resources.
+
+Basic and Refined Capability Records may differ in the extent of their semantic and technical specifications. However, both must preserve the essential input and result semantics necessary to establish distinct capability identity.
+
+External terminology bindings should retain their intended meanings and relationship types across representations.
+
+Where applicable, information concerning the referenced terminology systems and versions should be preserved to support independent interpretation and utilization.
+
+### Complete and partial representations
+
+Not every API response must contain a complete Capability Record.
+
+Search results, identifier lists, collection membership representations, and other partial responses may provide selected information appropriate to their purposes.
+
+Such representations should remain consistent with authoritative capability identities and enable users to obtain the relevant authoritative definitions and specifications.
+
+A partial representation must not be presented as a complete definition when essential identity-defining information has been omitted.
+
+### Generation and publication consistency
 
 Where multiple representations are derived from the same authoritative content, generation and publication mechanisms should minimize opportunities for divergence.
 
@@ -357,7 +466,7 @@ Programmatically accessible Panel information may include:
 - Panel identifiers and definitions.
 - Associated recurring tasks.
 - Constituent capability identifiers.
-- Required and conditionally required membership.
+- Complete and unambiguous specification of determinate Panel membership.
 - Evidence supporting Panel inclusion.
 - Knowledge-basis references.
 - Curatorial information.
