@@ -26,21 +26,21 @@ Together, these principles establish an information-centered approach to capabil
 
 ## Inclusion criteria
 
-To qualify for inclusion in C3Atlas, a clinical computational capability must satisfy the following six criteria:
+To qualify for inclusion in C3Atlas, a clinical computational capability must satisfy the following five criteria:
 
 1. **Realization.** Credible evidence establishes that the capability has been computationally realized, producing specified kinds of computational results from specified kinds of input information.
 
 2. **Clinical relevance.** The capability has an identifiable purpose in clinical work or clinically oriented research.
 
-3. **Knowledge basis.** There is an identifiable scientific, mathematical, logical, technical, or empirical basis for producing and interpreting its computational results. Establishing this basis does not necessarily require disclosure of the particular computational method employed.
+3. **Definitional sufficiency.** Sufficient information exists to establish the essential semantic characteristics of the computational inputs and results and thereby establish the distinct identity of the capability.
 
-4. **Definitional sufficiency.** Sufficient information exists to establish the essential semantic characteristics of the computational inputs and results and thereby establish the distinct identity of the capability.
+4. **Significance.** The computational results the capability can produce have credible potential to meaningfully inform clinical work or clinically oriented research.
 
-5. **Significance.** The computational results the capability can produce have credible potential to meaningfully inform clinical work or clinically oriented research.
+5. **Distinctness.** The capability is distinguishable from capabilities already represented in C3Atlas on the basis of meaningful semantic differences in its computational inputs, its computational results, or both.
 
-6. **Distinctness.** The capability is distinguishable from capabilities already represented in C3Atlas on the basis of meaningful semantic differences in its computational inputs, its computational results, or both.
+All five criteria must be satisfied before a permanent C3Atlas capability identifier is assigned and a Basic Capability Record is published.
 
-All six criteria must be satisfied before a permanent C3Atlas capability identifier is assigned and a Basic Capability Record is published.
+Documentation of the scientific, mathematical, logical, technical, or empirical knowledge basis for producing and interpreting computational results is not a prerequisite for inclusion.
 
 Comprehensive technical specifications, exhaustive terminology bindings, and extensive documentation are not prerequisites for inclusion.
 
@@ -51,10 +51,11 @@ Computational results are information artifacts. Their potential value may arise
 To establish that the significance threshold has been met, curators should document:
 
 - **Information content:** What information can the computational capability produce?
-- **Knowledge basis:** What provides a credible basis for producing and interpreting that information?
 - **Potential informational value:** How could that information meaningfully inform clinical work or clinically oriented research?
 
-These determinations draw on established concepts of information content, semantic relevance, epistemic justification, information utility, and the value of information. Formal quantification of information value is not required.
+These determinations draw on established concepts of information content, semantic relevance, information utility, and the value of information. Formal quantification of information value is not required.
+
+Documentation of the knowledge basis may contribute to establishing significance but is not universally required to do so.
 
 Significance is determined by the potential informational value of computational results rather than the technological sophistication, commercial success, or prevalence of use of particular computational implementations.
 
@@ -200,7 +201,6 @@ Minimum information should include:
 | Computational inputs | A description of the kinds of input information sufficient to establish the distinct identity of the capability. |
 | Computational results | A description of the nature and meaning of the kinds of information produced, sufficient to establish the distinct identity of the capability. |
 | Evidence of realization | One or more credible sources documenting actual computational realization of the specified informational transformation. |
-| Knowledge basis | An initial identification of the scientific, mathematical, logical, technical, or empirical basis for producing and interpreting the computational results. |
 | Potential informational value | A brief account of how the information produced could meaningfully inform clinical work or clinically oriented research. |
 | Typological classification | Assignment to one or more applicable C3Atlas categories. |
 | Capability identifier | A unique C3Atlas code assigned upon satisfaction of all inclusion criteria. |
@@ -211,6 +211,8 @@ Basic curation includes assessing the inclusion criteria and checking for duplic
 The essential semantic characteristics of computational inputs and results must be established at the Basic level.
 
 Established biomedical terminology identifiers should be incorporated where readily identifiable and appropriate.
+
+**Documentation of the knowledge basis of a clinical computational capability is optional for Basic Capability Records.** When available, such documentation may be included and subsequently elaborated through record refinement. Its absence does not preclude inclusion in C3Atlas.
 
 Basic curation does not require comprehensive literature review, exhaustive identification of clinical purposes, detailed technical specifications of inputs and results, exhaustive terminology bindings, enumeration of competing methods, or comparative scientific evaluation.
 
@@ -226,7 +228,7 @@ Refinement may include:
 |---|---|
 | Capability definition | Greater precision and clarity concerning the specified informational transformation. |
 | Purposes | Identification and characterization of clinical and research purposes. |
-| Knowledge basis | More extensive documentation of underlying scientific knowledge, evidence, mathematical relationships, guidelines, and standards. |
+| Knowledge basis | Initial or more extensive documentation of underlying scientific knowledge, evidence, mathematical relationships, guidelines, and standards. |
 | Computational inputs | More detailed specification of input semantics, requirements, constraints, representational characteristics, and relationships. |
 | Computational results | More detailed structured specification of result semantics, form, characteristics, and possible values. |
 | Applicability | Relevant populations, circumstances, assumptions, and limitations. |
@@ -262,9 +264,10 @@ Candidate status may arise from uncertainty concerning:
 
 - Actual computational realization.
 - Clinical relevance or potential informational value.
-- The knowledge basis for producing and interpreting computational results.
 - The essential semantic characteristics of computational inputs or results.
 - Distinctness from previously identified capabilities.
+
+Absence of knowledge-basis documentation does not, by itself, warrant Candidate status.
 
 Candidate records must be clearly distinguishable from published Basic and Refined Capability Records.
 
