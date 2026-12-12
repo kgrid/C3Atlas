@@ -1,0 +1,31 @@
+Service type: CLI (command-line interface)
+Implementation: ../implementation/V2.3_C3_loinc_api_query.py
+
+Requirements
+  Python 3.9 or later. The application uses the Python standard library.
+  certifi is optional; if installed it supplies the TLS trust store.
+  API discovery requires LOINC Search API credentials and an interactive terminal.
+
+Discovery
+  python3 V2.3_C3_loinc_api_query.py --queries queries.json --output-dir /path/out
+
+The --queries argument is optional when using the script's embedded 66-query
+default. The packaged queries.json records that same 66-query configuration.
+Credentials are prompted interactively; the password entry is hidden.
+
+Offline modes (no API discovery calls)
+  python3 V2.3_C3_loinc_api_query.py --refine-run PATH_TO_COMPLETE_V2_RUN --output-dir /path/out
+  python3 V2.3_C3_loinc_api_query.py --characterize-run PATH_TO_COMPLETE_RUN --output-dir /path/out
+  python3 V2.3_C3_loinc_api_query.py --screen-run PATH_TO_CHARACTERIZED_RUN --output-dir /path/out
+
+Discovery options
+  --page-size N     API page size (default 50)
+  --timeout SECONDS request timeout (default 30)
+  --delay SECONDS   delay between requests (default 0.5)
+  --baseline PATH   select a previous complete run for comparison
+  --no-baseline     disable automatic baseline selection
+
+Run folders may contain full LOINC records and API response bodies. They are
+not part of this Knowledge Object or the study RO-Crate. Direct all generated
+run folders outside the crate and retain only curated, identifier-only lists
+when LOINC membership data are included in the study crate.

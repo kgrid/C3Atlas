@@ -1,0 +1,19 @@
+{
+  "activity": "Deterministic screening of the refined candidate inventory",
+  "run_id": "C3_loinc_screening_20261210T120708861693Z",
+  "started_utc": "2026-12-10T12:07:08.961785+00:00",
+  "ended_utc": "2026-12-10T12:07:10.148228+00:00",
+  "utility_version": "2.3.0",
+  "build": "2.3.0-screening-1",
+  "execution_mode": "screen_previous_run",
+  "screening_version": "1.0.0",
+  "input_candidate_count": 10516,
+  "dispositions": {
+    "retained": 9288,
+    "set_aside": 1168,
+    "excluded": 60
+  },
+  "status": "complete",
+  "script_sha256": "3a566580293b3e853834a0fcaf0f1e3eb74bcde01e29a50370a5f44bea3037aa",
+  "note": "Offline rule-based screening. The source record-level tables and decisions are not included."
+}

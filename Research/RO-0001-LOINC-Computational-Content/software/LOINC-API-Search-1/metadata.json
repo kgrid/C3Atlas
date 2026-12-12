@@ -1,0 +1,109 @@
+{
+  "@context": [
+    "https://kgrid.org/koio/2.1/context",
+    {
+      "koio": "https://kgrid.org/koio#",
+      "dcterms": "http://purl.org/dc/terms/",
+      "swo": "http://www.ebi.ac.uk/swo/",
+      "implementedBy": {
+        "@id": "koio:isImplementedBy",
+        "@type": "@id"
+      },
+      "hasInterface": {
+        "@id": "koio:hasInterface",
+        "@type": "@id"
+      },
+      "dependsOn": {
+        "@id": "koio:dependsOn",
+        "@type": "@id"
+      },
+      "isImplementedBy": {
+        "@id": "koio:isImplementedBy",
+        "@type": "@id"
+      },
+      "hasDocumentation": {
+        "@id": "koio:hasDocumentation",
+        "@type": "@id"
+      },
+      "hasService": {
+        "@id": "koio:hasService",
+        "@type": "@id"
+      },
+      "hasKnowledge": {
+        "@id": "koio:hasKnowledge",
+        "@type": "@id"
+      }
+    }
+  ],
+  "@id": "./",
+  "@type": "koio:KnowledgeObject",
+  "dcterms:title": "C3Atlas LOINC API Search and Analysis Utility",
+  "dcterms:identifier": "LOINC-API-Search-1",
+  "version": "1.0",
+  "dcterms:description": "A command-line Knowledge Object for discovering candidate LOINC content through the LOINC Search API and for locally refining, characterizing, and screening saved study runs. Candidate discovery and later analytical classification do not by themselves establish that a LOINC term represents a computable capability. The software and query configuration are distributed under the MIT License; this grant does not apply to LOINC materials returned by the API.",
+  "dcterms:source": "https://loinc.org/",
+  "koio:hasService": [
+    {
+      "@id": "#loinc-search-cli",
+      "@type": "koio:Service",
+      "dcterms:title": "LOINC search and run-processing command-line service",
+      "dcterms:description": "Runs authenticated API discovery using a configurable query library, or applies offline refinement, characterization, and screening to compatible prior run folders.",
+      "hasInterface": {
+        "@id": "swo:interface/SWO_9000053"
+      },
+      "dependsOn": {
+        "@id": "#loinc-search-and-analysis-methods"
+      },
+      "isImplementedBy": {
+        "@id": "implementation/V2.3_C3_loinc_api_query.py",
+        "@type": "koio:Implementation"
+      },
+      "hasDocumentation": {
+        "@id": "README.md",
+        "@type": "koio:InformationArtifact"
+      }
+    }
+  ],
+  "koio:hasKnowledge": {
+    "@id": "#loinc-search-and-analysis-methods",
+    "@type": "koio:Knowledge",
+    "dcterms:title": "LOINC computational-content search and local curation methods",
+    "dcterms:description": "A documented set of API queries and deterministic local procedures for building and refining a candidate inventory. The procedures identify candidate content; they do not adjudicate whether each term is a computational capability or an EHR-based phenotype.",
+    "isImplementedBy": {
+      "@id": "implementation/V2.3_C3_loinc_api_query.py",
+      "@type": "koio:Implementation"
+    },
+    "hasDocumentation": [
+      {
+        "@id": "implementation/queries.json",
+        "@type": "koio:InformationArtifact"
+      },
+      {
+        "@id": "README.md",
+        "@type": "koio:InformationArtifact"
+      }
+    ]
+  },
+  "hasDocumentation": [
+    {
+      "@id": "README.md",
+      "@type": "koio:InformationArtifact"
+    },
+    {
+      "@id": "service/help.txt",
+      "@type": "koio:InformationArtifact"
+    }
+  ],
+  "keywords": [
+    "LOINC",
+    "API search",
+    "computable content",
+    "candidate discovery",
+    "command-line utility"
+  ],
+  "koio:kgrid": "2",
+  "dcterms:rightsHolder": "Knowledge Systems Lab, University of Michigan",
+  "dcterms:license": {
+    "@id": "https://spdx.org/licenses/MIT"
+  }
+}

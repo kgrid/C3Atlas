@@ -1,0 +1,464 @@
+[
+  {
+    "id": "method_calculated",
+    "scope": "loincs",
+    "query": "Method:Calculated",
+    "purpose": "Discover calculation-related Methods, including named variants.",
+    "verification": "previously_executed_LOINC_2.83_2026-12-09"
+  },
+  {
+    "id": "methodless_candidates",
+    "scope": "loincs",
+    "query": "Component:(score OR risk OR index) Methodless:true",
+    "purpose": "Discover candidate results lacking a Method.",
+    "verification": "previously_executed_LOINC_2.83_2026-12-09"
+  },
+  {
+    "id": "method_parts",
+    "scope": "parts",
+    "query": "Type:Method DisplayName:Calculated",
+    "purpose": "Discover calculation-related Method Parts.",
+    "verification": "previously_executed_LOINC_2.83_2026-12-09"
+  },
+  {
+    "id": "component_parts",
+    "scope": "parts",
+    "query": "Type:Component DisplayName:risk",
+    "purpose": "Discover risk-related Component Parts.",
+    "verification": "previously_executed_LOINC_2.83_2026-12-09"
+  },
+  {
+    "id": "challenge_parts",
+    "scope": "parts",
+    "query": "Type:Challenge DisplayName:calculation",
+    "purpose": "Discover calculation-related Challenge Parts.",
+    "verification": "previously_executed_LOINC_2.83_2026-12-09"
+  },
+  {
+    "id": "component_calculated",
+    "scope": "loincs",
+    "query": "Component:calculated",
+    "purpose": "Discover calculated in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_calculation",
+    "scope": "loincs",
+    "query": "Component:calculation",
+    "purpose": "Discover calculation in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_computed",
+    "scope": "loincs",
+    "query": "Component:computed",
+    "purpose": "Discover computed in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_derived",
+    "scope": "loincs",
+    "query": "Component:derived",
+    "purpose": "Discover derived in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_estimated",
+    "scope": "loincs",
+    "query": "Component:estimated",
+    "purpose": "Discover estimated in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_predicted",
+    "scope": "loincs",
+    "query": "Component:predicted",
+    "purpose": "Discover predicted in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_risk",
+    "scope": "loincs",
+    "query": "Component:risk",
+    "purpose": "Discover risk in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_probability",
+    "scope": "loincs",
+    "query": "Component:probability",
+    "purpose": "Discover probability in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_score",
+    "scope": "loincs",
+    "query": "Component:score",
+    "purpose": "Discover score in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_index",
+    "scope": "loincs",
+    "query": "Component:index",
+    "purpose": "Discover index in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_corrected",
+    "scope": "loincs",
+    "query": "Component:corrected",
+    "purpose": "Discover corrected in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_adjusted",
+    "scope": "loincs",
+    "query": "Component:adjusted",
+    "purpose": "Discover adjusted in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_normalized",
+    "scope": "loincs",
+    "query": "Component:normalized",
+    "purpose": "Discover normalized in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_ratio",
+    "scope": "loincs",
+    "query": "Component:ratio",
+    "purpose": "Discover ratio in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_difference",
+    "scope": "loincs",
+    "query": "Component:difference",
+    "purpose": "Discover difference in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_formula",
+    "scope": "loincs",
+    "query": "Component:formula",
+    "purpose": "Discover formula in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_algorithm",
+    "scope": "loincs",
+    "query": "Component:algorithm",
+    "purpose": "Discover algorithm in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_model",
+    "scope": "loincs",
+    "query": "Component:model",
+    "purpose": "Discover model in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "component_calculator",
+    "scope": "loincs",
+    "query": "Component:calculator",
+    "purpose": "Discover calculator in Component without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_calculation",
+    "scope": "loincs",
+    "query": "Method:calculation",
+    "purpose": "Discover calculation in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_computed",
+    "scope": "loincs",
+    "query": "Method:computed",
+    "purpose": "Discover computed in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_derived",
+    "scope": "loincs",
+    "query": "Method:derived",
+    "purpose": "Discover derived in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_estimated",
+    "scope": "loincs",
+    "query": "Method:estimated",
+    "purpose": "Discover estimated in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_predicted",
+    "scope": "loincs",
+    "query": "Method:predicted",
+    "purpose": "Discover predicted in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_risk",
+    "scope": "loincs",
+    "query": "Method:risk",
+    "purpose": "Discover risk in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_probability",
+    "scope": "loincs",
+    "query": "Method:probability",
+    "purpose": "Discover probability in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_score",
+    "scope": "loincs",
+    "query": "Method:score",
+    "purpose": "Discover score in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_index",
+    "scope": "loincs",
+    "query": "Method:index",
+    "purpose": "Discover index in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_corrected",
+    "scope": "loincs",
+    "query": "Method:corrected",
+    "purpose": "Discover corrected in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_adjusted",
+    "scope": "loincs",
+    "query": "Method:adjusted",
+    "purpose": "Discover adjusted in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_normalized",
+    "scope": "loincs",
+    "query": "Method:normalized",
+    "purpose": "Discover normalized in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_ratio",
+    "scope": "loincs",
+    "query": "Method:ratio",
+    "purpose": "Discover ratio in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_difference",
+    "scope": "loincs",
+    "query": "Method:difference",
+    "purpose": "Discover difference in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_formula",
+    "scope": "loincs",
+    "query": "Method:formula",
+    "purpose": "Discover formula in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_algorithm",
+    "scope": "loincs",
+    "query": "Method:algorithm",
+    "purpose": "Discover algorithm in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_model",
+    "scope": "loincs",
+    "query": "Method:model",
+    "purpose": "Discover model in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "method_calculator",
+    "scope": "loincs",
+    "query": "Method:calculator",
+    "purpose": "Discover calculator in Method without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_calculated",
+    "scope": "loincs",
+    "query": "Description:calculated",
+    "purpose": "Discover calculated in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_calculation",
+    "scope": "loincs",
+    "query": "Description:calculation",
+    "purpose": "Discover calculation in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_computed",
+    "scope": "loincs",
+    "query": "Description:computed",
+    "purpose": "Discover computed in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_derived",
+    "scope": "loincs",
+    "query": "Description:derived",
+    "purpose": "Discover derived in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_estimated",
+    "scope": "loincs",
+    "query": "Description:estimated",
+    "purpose": "Discover estimated in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_predicted",
+    "scope": "loincs",
+    "query": "Description:predicted",
+    "purpose": "Discover predicted in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_risk",
+    "scope": "loincs",
+    "query": "Description:risk",
+    "purpose": "Discover risk in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_probability",
+    "scope": "loincs",
+    "query": "Description:probability",
+    "purpose": "Discover probability in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_score",
+    "scope": "loincs",
+    "query": "Description:score",
+    "purpose": "Discover score in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_index",
+    "scope": "loincs",
+    "query": "Description:index",
+    "purpose": "Discover index in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_corrected",
+    "scope": "loincs",
+    "query": "Description:corrected",
+    "purpose": "Discover corrected in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_adjusted",
+    "scope": "loincs",
+    "query": "Description:adjusted",
+    "purpose": "Discover adjusted in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_normalized",
+    "scope": "loincs",
+    "query": "Description:normalized",
+    "purpose": "Discover normalized in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_ratio",
+    "scope": "loincs",
+    "query": "Description:ratio",
+    "purpose": "Discover ratio in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_difference",
+    "scope": "loincs",
+    "query": "Description:difference",
+    "purpose": "Discover difference in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_formula",
+    "scope": "loincs",
+    "query": "Description:formula",
+    "purpose": "Discover formula in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_algorithm",
+    "scope": "loincs",
+    "query": "Description:algorithm",
+    "purpose": "Discover algorithm in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_model",
+    "scope": "loincs",
+    "query": "Description:model",
+    "purpose": "Discover model in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "description_calculator",
+    "scope": "loincs",
+    "query": "Description:calculator",
+    "purpose": "Discover calculator in Description without Method/status restrictions.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "input_qualifier",
+    "scope": "loincs",
+    "query": "Component:\"for peak half-time calculation\"",
+    "purpose": "Discover explicitly qualified computational inputs.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "instrument_bcrat",
+    "scope": "loincs",
+    "query": "Component:\"Breast Cancer Risk Assessment Tool\"",
+    "purpose": "Instrument positive control via Component.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "named_method_bcrat",
+    "scope": "loincs",
+    "query": "Method:BCRAT",
+    "purpose": "Discover a named Method lacking calculated.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "formula_concentration",
+    "scope": "loincs",
+    "query": "Formula:Concentration",
+    "purpose": "Discover formulas containing concentration.",
+    "verification": "experimental_pending_live_checks"
+  },
+  {
+    "id": "formula_loinc",
+    "scope": "loincs",
+    "query": "Formula:LOINC",
+    "purpose": "Discover formula text referencing LOINC.",
+    "verification": "experimental_pending_live_checks"
+  }
+]

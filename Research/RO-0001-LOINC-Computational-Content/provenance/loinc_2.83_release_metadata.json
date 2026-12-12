@@ -1,0 +1,10 @@
+{
+  "version": "2.83",
+  "releaseDate": "2026-08-19T00:00:00",
+  "relmaVersion": "7.16",
+  "numberOfLoincs": 112405,
+  "downloadUrl": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83",
+  "downloadMD5Hash": "057ddf203164705d5a4c3604257060a4",
+  "downloadSHA256": "077a0718e87d8309ffe3a673f75b836a8e783dc36a646413ef97c71c12eab27e",
+  "license_file_included": "LICENSES/LoincLicense_5.8.txt"
+}

@@ -1,0 +1,10 @@
+rule,target,definition,matched,protected,responsible_for_disposition,retained,set_aside,excluded
+exclude_device_model,excluded,Vendor/manufacturer/device model identifier phrase; Nom scale; ID/Prid/ACnt/Find Property; no other suggestive Component words besides model.,52,0,52,0,0,52
+exclude_biological_derived,excluded,"Named cell/tissue-derived neurotoxin, chemokine, neurotrophic factor or growth factor; laboratory CLASSTYPE 1; concentration/threshold Property; no other suggestive Component words besides derived.",8,0,8,0,0,8
+aside_panel_collection,set_aside,"Populated PanelType, panel/collection/profile/battery in Component with Set/Cmplx/PANEL context, or Set scale with Cmplx Property.",352,6,346,6,346,0
+aside_survey_question,set_aside,CLASSTYPE 4 and SURVEY/PHENX context; question wording or question text with Find and Ord/Nom; excludes Score Property and score/index/total Component wording.,15,0,15,0,15,0
+aside_document,set_aside,"Doc scale with Find/Imp Property, or DOC class plus Nar scale and note/report/document wording.",141,1,140,1,140,0
+aside_computational_input,set_aside,"Explicit caret qualifier for/used for calculation, or Component computational input wording; excludes Score Property and score/index wording.",3,0,3,0,3,0
+aside_computational_metadata,set_aside,Nom/Nar/Ord method/algorithm/model identity or parameter wording; ADMIN formula names; conversion-method metadata; constrained to clinical CLASSTYPE 2 and metadata-compatible Properties.,16,0,16,0,16,0
+aside_experimental_condition,set_aside,COAG/CHAL context and caret qualifier specifying numerical mixing ratio or ratio/fraction with mixing/reagent/plasma wording.,1,1,0,1,0,0
+aside_description_only,set_aside,Suggestive DefinitionDescription evidence without any other existing computational evidence indicator or inferred-result protection.,950,0,950,0,950,0

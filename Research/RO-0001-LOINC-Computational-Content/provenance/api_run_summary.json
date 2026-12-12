@@ -1,0 +1,17 @@
+{
+  "activity": "Expanded LOINC Search API discovery",
+  "run_id": "C3_loinc_20261209T231214439284Z",
+  "started_utc": "2026-12-09T23:12:14.439526+00:00",
+  "ended_utc": "2026-12-09T23:46:07.395443+00:00",
+  "utility_version": "2.0.0",
+  "build": "2.0.0-part-links-completed-1",
+  "query_library_version": "2.0.0",
+  "query_count": 66,
+  "request_count": 2019,
+  "status": "complete",
+  "unique_candidate_count": 75136,
+  "observed_loinc_release": "2.83",
+  "source_script_sha256": "7260668c7a75008f1ba6576c47232d4bdec869500d811b80c128eaea1ab8a4d5",
+  "query_library_sha256": "6df9f781d380d337c45e30a3bd532a050ca2d0b1c194619e7411b94e75f5d463",
+  "note": "Full response bodies and request-level response files are excluded from this crate."
+}

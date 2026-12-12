@@ -1,0 +1,563 @@
+{
+  "@context": "https://w3id.org/ro/crate/1.3/context",
+  "@graph": [
+    {
+      "@id": "ro-crate-metadata.json",
+      "@type": "CreativeWork",
+      "conformsTo": {
+        "@id": "https://w3id.org/ro/crate/1.3"
+      },
+      "about": {
+        "@id": "./"
+      }
+    },
+    {
+      "@id": "./",
+      "@type": "Dataset",
+      "name": "An Initial Analysis of Computation-related Records in LOINC",
+      "description": "An initial study in a planned series of C3Atlas Research Objects; the series is not limited to LOINC studies. This review copy was assembled and delivered on 2026-12-12 and is not a public release. The study examines computation-related content in LOINC release 2.83 using API discovery, offline refinement, Component–Property characterization, deterministic screening, and a separate lexical search of phenotype-related records. It preserves identifier-only membership lists, aggregate findings, sanitized provenance, the reviewed Knowledge Object, and frozen graphics.",
+      "dateCreated": "2026-12-12",
+      "datePublished": "2026-12-12",
+      "inLanguage": "en",
+      "hasPart": [
+        {
+          "@id": "LICENSES/LoincLicense_5.8.txt"
+        },
+        {
+          "@id": "README.md"
+        },
+        {
+          "@id": "data/component_property_frequencies.csv"
+        },
+        {
+          "@id": "data/component_property_strata.csv"
+        },
+        {
+          "@id": "data/component_property_summary.json"
+        },
+        {
+          "@id": "data/computational_evidence_overlap.csv"
+        },
+        {
+          "@id": "data/computational_evidence_patterns.csv"
+        },
+        {
+          "@id": "data/part_discovery_productivity.csv"
+        },
+        {
+          "@id": "data/query_overlap.csv"
+        },
+        {
+          "@id": "data/query_productivity.csv"
+        },
+        {
+          "@id": "data/refinement_change_counts.csv"
+        },
+        {
+          "@id": "data/screening_field_strata.csv"
+        },
+        {
+          "@id": "data/screening_rule_counts.csv"
+        },
+        {
+          "@id": "data/screening_rule_overlaps.csv"
+        },
+        {
+          "@id": "figures/Estimated%20Computational%20Content%20in%20LOINC.png"
+        },
+        {
+          "@id": "figures/LOINC%20Calculation%20Records%20Overview.png"
+        },
+        {
+          "@id": "ids/loinc_2.83_api_candidates_75136.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_explicit_divisor_5720.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_formula_897.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_method_calculated_retained_503.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_phenotype_related_87.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_refined_candidates_10516.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_screening_excluded_60.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_screening_retained_9288.csv"
+        },
+        {
+          "@id": "ids/loinc_2.83_screening_set_aside_1168.csv"
+        },
+        {
+          "@id": "provenance/SHA256SUMS.txt"
+        },
+        {
+          "@id": "provenance/api_run_summary.json"
+        },
+        {
+          "@id": "provenance/loinc_2.83_release_metadata.json"
+        },
+        {
+          "@id": "provenance/refinement_run_summary.json"
+        },
+        {
+          "@id": "provenance/screening_run_summary.json"
+        },
+        {
+          "@id": "reports/C3_LOINC_refinement_report.md"
+        },
+        {
+          "@id": "reports/V2.3_screening_report.md"
+        },
+        {
+          "@id": "reports/api_discovery_methods.md"
+        },
+        {
+          "@id": "reports/component_property_report.md"
+        },
+        {
+          "@id": "reports/phenotype_term_search.md"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/LICENSE"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/README.md"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/implementation/V2.3_C3_loinc_api_query.py"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/implementation/queries.json"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/metadata.json"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/service/help.txt"
+        },
+        {
+          "@id": "#loinc-api-search-1"
+        }
+      ],
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      },
+      "license": {
+        "@id": "#crate-rights-status"
+      }
+    },
+    {
+      "@id": "#loinc-api-search-1",
+      "@type": "Dataset",
+      "name": "LOINC API Search Knowledge Object",
+      "identifier": "LOINC-API-Search-1",
+      "version": "1.0",
+      "description": "The complete KO sub-object is included as its implementation source, query configuration, service help, KOIO metadata, README, and MIT license.",
+      "hasPart": [
+        {
+          "@id": "software/LOINC-API-Search-1/LICENSE"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/README.md"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/implementation/V2.3_C3_loinc_api_query.py"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/implementation/queries.json"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/metadata.json"
+        },
+        {
+          "@id": "software/LOINC-API-Search-1/service/help.txt"
+        }
+      ],
+      "license": {
+        "@id": "https://spdx.org/licenses/MIT"
+      }
+    },
+    {
+      "@id": "#crate-rights-status",
+      "@type": "CreativeWork",
+      "name": "No blanket license asserted for this Research Object",
+      "description": "Individual resource terms apply. The included Knowledge Object has an MIT license; LOINC-derived content is subject to the LOINC license. No blanket license is asserted for reports, graphics, or the Research Object as a whole."
+    },
+    {
+      "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83",
+      "@type": "CreativeWork",
+      "name": "LOINC release 2.83",
+      "version": "2.83",
+      "datePublished": "2026-08-19",
+      "description": "Official LOINC release cited as the study source; the full release archive is not included."
+    },
+    {
+      "@id": "https://loinc.org/license",
+      "@type": "CreativeWork",
+      "name": "LOINC License",
+      "description": "Governs use of LOINC-derived content according to its terms."
+    },
+    {
+      "@id": "LICENSES/LoincLicense_5.8.txt",
+      "@type": "File",
+      "name": "LoincLicense_5.8.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": 25709,
+      "description": "License text extracted verbatim from the official LOINC 2.83 release archive.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "README.md",
+      "@type": "File",
+      "name": "README.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 3365,
+      "description": "Research Object overview, contents, scope, licensing boundaries, and limitations."
+    },
+    {
+      "@id": "data/component_property_frequencies.csv",
+      "@type": "File",
+      "name": "component_property_frequencies.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 6104,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/component_property_strata.csv",
+      "@type": "File",
+      "name": "component_property_strata.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 16998,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/component_property_summary.json",
+      "@type": "File",
+      "name": "component_property_summary.json",
+      "encodingFormat": "application/json",
+      "contentSize": 3272,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/computational_evidence_overlap.csv",
+      "@type": "File",
+      "name": "computational_evidence_overlap.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 1779,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/computational_evidence_patterns.csv",
+      "@type": "File",
+      "name": "computational_evidence_patterns.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 3019,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/part_discovery_productivity.csv",
+      "@type": "File",
+      "name": "part_discovery_productivity.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 242,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/query_overlap.csv",
+      "@type": "File",
+      "name": "query_overlap.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 238667,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/query_productivity.csv",
+      "@type": "File",
+      "name": "query_productivity.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 6905,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/refinement_change_counts.csv",
+      "@type": "File",
+      "name": "refinement_change_counts.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 262,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/screening_field_strata.csv",
+      "@type": "File",
+      "name": "screening_field_strata.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 31592,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/screening_rule_counts.csv",
+      "@type": "File",
+      "name": "screening_rule_counts.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 1868,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "data/screening_rule_overlaps.csv",
+      "@type": "File",
+      "name": "screening_rule_overlaps.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 1951,
+      "description": "Aggregate analysis output; no term-level record rows."
+    },
+    {
+      "@id": "figures/Estimated%20Computational%20Content%20in%20LOINC.png",
+      "@type": "File",
+      "name": "Estimated Computational Content in LOINC.png",
+      "encodingFormat": "image/png",
+      "contentSize": 1625636,
+      "description": "Frozen study graphic copied unchanged."
+    },
+    {
+      "@id": "figures/LOINC%20Calculation%20Records%20Overview.png",
+      "@type": "File",
+      "name": "LOINC Calculation Records Overview.png",
+      "encodingFormat": "image/png",
+      "contentSize": 1512613,
+      "description": "Frozen study graphic copied unchanged."
+    },
+    {
+      "@id": "ids/loinc_2.83_api_candidates_75136.csv",
+      "@type": "File",
+      "name": "loinc_2.83_api_candidates_75136.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 602642,
+      "description": "One-column LOINC_NUM list of 75,136 identifiers from the expanded API candidate inventory.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_explicit_divisor_5720.csv",
+      "@type": "File",
+      "name": "loinc_2.83_explicit_divisor_5720.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 45896,
+      "description": "One-column LOINC_NUM list of 5,720 records meeting the explicit analyte/divisor rule.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_formula_897.csv",
+      "@type": "File",
+      "name": "loinc_2.83_formula_897.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 7420,
+      "description": "One-column LOINC_NUM list of 897 records with nonempty Formula.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_method_calculated_retained_503.csv",
+      "@type": "File",
+      "name": "loinc_2.83_method_calculated_retained_503.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 4091,
+      "description": "One-column LOINC_NUM list of 503 retained records with whole-word Calculated in Method.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_phenotype_related_87.csv",
+      "@type": "File",
+      "name": "loinc_2.83_phenotype_related_87.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 707,
+      "description": "One-column LOINC_NUM list of 87 phenotype-term matches in the retained set.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_refined_candidates_10516.csv",
+      "@type": "File",
+      "name": "loinc_2.83_refined_candidates_10516.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 84804,
+      "description": "One-column LOINC_NUM list of 10,516 refined candidate identifiers.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_screening_excluded_60.csv",
+      "@type": "File",
+      "name": "loinc_2.83_screening_excluded_60.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 489,
+      "description": "One-column LOINC_NUM list of 60 excluded identifiers.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_screening_retained_9288.csv",
+      "@type": "File",
+      "name": "loinc_2.83_screening_retained_9288.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 74888,
+      "description": "One-column LOINC_NUM list of 9,288 retained identifiers.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "ids/loinc_2.83_screening_set_aside_1168.csv",
+      "@type": "File",
+      "name": "loinc_2.83_screening_set_aside_1168.csv",
+      "encodingFormat": "text/csv",
+      "contentSize": 9447,
+      "description": "One-column LOINC_NUM list of 1,168 set-aside identifiers.",
+      "isBasedOn": {
+        "@id": "https://loinc.regenstrief.org/api/v1/Loinc/Download?version=2.83"
+      }
+    },
+    {
+      "@id": "provenance/SHA256SUMS.txt",
+      "@type": "File",
+      "name": "SHA256SUMS.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": 4268,
+      "description": "SHA-256 checksums for included files, excluding this checksum file."
+    },
+    {
+      "@id": "provenance/api_run_summary.json",
+      "@type": "File",
+      "name": "api_run_summary.json",
+      "encodingFormat": "application/json",
+      "contentSize": 742
+    },
+    {
+      "@id": "provenance/loinc_2.83_release_metadata.json",
+      "@type": "File",
+      "name": "loinc_2.83_release_metadata.json",
+      "encodingFormat": "application/json",
+      "contentSize": 408
+    },
+    {
+      "@id": "provenance/refinement_run_summary.json",
+      "@type": "File",
+      "name": "refinement_run_summary.json",
+      "encodingFormat": "application/json",
+      "contentSize": 1130
+    },
+    {
+      "@id": "provenance/screening_run_summary.json",
+      "@type": "File",
+      "name": "screening_run_summary.json",
+      "encodingFormat": "application/json",
+      "contentSize": 717
+    },
+    {
+      "@id": "reports/C3_LOINC_refinement_report.md",
+      "@type": "File",
+      "name": "C3_LOINC_refinement_report.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 6112,
+      "description": "Study report; crate copy excludes record-level examples and full LOINC fields."
+    },
+    {
+      "@id": "reports/V2.3_screening_report.md",
+      "@type": "File",
+      "name": "V2.3_screening_report.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 5198,
+      "description": "Study report; crate copy excludes record-level examples and full LOINC fields."
+    },
+    {
+      "@id": "reports/api_discovery_methods.md",
+      "@type": "File",
+      "name": "api_discovery_methods.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 1090,
+      "description": "Study report; crate copy excludes record-level examples and full LOINC fields."
+    },
+    {
+      "@id": "reports/component_property_report.md",
+      "@type": "File",
+      "name": "component_property_report.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 7377,
+      "description": "Study report; crate copy excludes record-level examples and full LOINC fields."
+    },
+    {
+      "@id": "reports/phenotype_term_search.md",
+      "@type": "File",
+      "name": "phenotype_term_search.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 1953,
+      "description": "Study report; crate copy excludes record-level examples and full LOINC fields."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/LICENSE",
+      "@type": "File",
+      "name": "LICENSE",
+      "encodingFormat": "application/octet-stream",
+      "contentSize": 1102,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/README.md",
+      "@type": "File",
+      "name": "README.md",
+      "encodingFormat": "text/markdown",
+      "contentSize": 3512,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/implementation/V2.3_C3_loinc_api_query.py",
+      "@type": "File",
+      "name": "V2.3_C3_loinc_api_query.py",
+      "encodingFormat": "text/x-python",
+      "contentSize": 120848,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/implementation/queries.json",
+      "@type": "File",
+      "name": "queries.json",
+      "encodingFormat": "application/json",
+      "contentSize": 15667,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/metadata.json",
+      "@type": "File",
+      "name": "metadata.json",
+      "encodingFormat": "application/json",
+      "contentSize": 3685,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    },
+    {
+      "@id": "software/LOINC-API-Search-1/service/help.txt",
+      "@type": "File",
+      "name": "help.txt",
+      "encodingFormat": "text/plain",
+      "contentSize": 1586,
+      "description": "File contained in the complete LOINC-API-Search-1 Knowledge Object."
+    }
+  ]
+}

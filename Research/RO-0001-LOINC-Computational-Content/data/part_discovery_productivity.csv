@@ -1,0 +1,4 @@
+query_id,associated_terms,retrieved_terms,additional_beyond_direct,new_vs_baseline,method_mentions_calculated,other_method,method_empty
+method_parts,517,517,0,0,503,14,0
+component_parts,374,374,0,0,14,269,91
+challenge_parts,3,3,0,0,0,1,2

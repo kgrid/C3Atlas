@@ -1,0 +1,26 @@
+{
+  "refinement": {
+    "run_id": "C3_loinc_20261210T112055606389Z",
+    "started_utc": "2026-12-10T11:20:55.632471+00:00",
+    "ended_utc": "2026-12-10T11:20:59.375453+00:00",
+    "utility_version": "2.1.0",
+    "build": "2.1.0-specificity-refinement-1",
+    "execution_mode": "refine_previous_run",
+    "input_api_run_id": "C3_loinc_20261209T231214439284Z",
+    "result_candidate_count": 10516,
+    "status": "complete",
+    "script_sha256": "d5d0dd38e29652338bfd70018bf086c3a36fad9b26d0c5240292ae013286fa11"
+  },
+  "component_property_characterization": {
+    "run_id": "C3_loinc_characterization_20261210T115258979138Z",
+    "started_utc": "2026-12-10T11:52:59.058086+00:00",
+    "ended_utc": "2026-12-10T11:53:00.430337+00:00",
+    "utility_version": "2.2.0",
+    "build": "2.2.0-component-property-1",
+    "execution_mode": "characterize_previous_run",
+    "input_candidate_count": 10516,
+    "status": "complete",
+    "script_sha256": "06aa5845026b72d2187ed15f12d36000dcadbac070e7431ba9bf0b8f72a979b8"
+  },
+  "note": "Both steps were offline; they did not repeat API retrieval. Original full-record inputs are excluded."
+}
