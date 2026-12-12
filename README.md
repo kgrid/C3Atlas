@@ -144,3 +144,7 @@ The following statements summarize the principal policies and architectural comm
 16. **Standards alignment.** C3Atlas leverages existing interoperability standards, particularly HL7 FHIR. A direct `computational-capability` extension carrying a C3Atlas identifier is the preferred starting mechanism for associating FHIR-represented computational results with the capabilities exercised to produce them.
 
 **C3Atlas should aspire to become indispensable as a reference terminology without becoming indispensable as an operational service provider.**
+
+## Research Related to C3Atlas
+
+The Research folder in this repository contains formalized Research Objects conforming to the RO-Crate specification. Each Research Object describes and provides verifiable results for a single study. 
