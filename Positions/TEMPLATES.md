@@ -116,6 +116,10 @@ Reusable subordinate templates may be introduced where demonstrated information-
 
 Unnecessary template specialization, formalization, and complexity should be avoided.
 
+## Template representation
+
+Linked data representation principle. JSON-LD is the foundational representation for C3Atlas Capability Record templates and Capability Records at all levels of curatorial development. Other representations may be derived from these foundational representations to support authoring, validation, presentation, exchange, and independent utilization.
+
 ## Foundational position
 
 **C3Atlas uses publicly available, reusable templates to make its Capability Record information models explicit, understandable, and practically applicable by humans and computational agents.**
