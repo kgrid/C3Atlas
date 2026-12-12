@@ -41,6 +41,8 @@ C3Atlas thereby provides semantic infrastructure for an emerging ecosystem of cl
 
 - **For research organizations**, C3Atlas supports systematic investigation of computational capability availability, accessibility, utilization, performance, clinical utility, and effects on healthcare processes and patient outcomes.
 
+- **For clinical and clinical research data stewards**, C3Atlas provides a standardized means of identifying the computational capabilities exercised to produce computationally derived data. Incorporating C3Atlas identifiers into data provenance records can make the computational origins of data interpretable across technologies, organizations, and time, supporting data traceability, interpretation, harmonization, reuse, scientific reproducibility, and accountability without requiring disclosure of proprietary computational methods.
+
 - **For policymakers and government agencies**, C3Atlas provides reference infrastructure for establishing and assessing expectations for clinical computation and promoting its safe, effective, and equitable use.
 
 ## Value to people
