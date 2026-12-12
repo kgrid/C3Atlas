@@ -168,7 +168,7 @@ C3Atlas can make computational possibilities and established relationships visib
 
 C3Atlas does not require a separate category of identifiers for computational capabilities realized through the composition of other capabilities.
 
-The significance, granularity, method neutrality, semantic reuse, and inclusion principles established in the C3Atlas computational capability identity and inclusion positions apply equally to capabilities realized directly and capabilities realized through composition.
+The evaluative neutrality, granularity, method neutrality, semantic reuse, and inclusion principles established in the C3Atlas computational capability identity and inclusion positions apply equally to capabilities realized directly and capabilities realized through composition.
 
 Capability identity is established according to the semantic characteristics of computational inputs and results, independently of the internal computational methods or compositions employed.
 

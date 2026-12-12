@@ -34,7 +34,7 @@ The C3Atlas approach to Panels rests on six complementary principles.
 
 **Determinate membership principle.** The constituent clinical computational capabilities of a C3Atlas Panel must be unambiguously specified and grounded in the recurring accomplishment of a clinical or clinically oriented research task. Panel membership does not depend upon the selection of alternative computational capabilities on individual occasions of task accomplishment.
 
-**Panel significance principle.** The significance of a C3Atlas Panel derives from the collective contribution of its constituent computational results to the accomplishment of the associated task.
+**Evaluative neutrality principle.** C3Atlas documents established Panels without assessing the quality, clinical utility, or value of their constituent capabilities or associated tasks.
 
 **Panel distinctness principle.** Distinct Panel identities are warranted when meaningfully different collections of computational capabilities are needed to accomplish recurring tasks, including different established approaches to accomplishing the same task.
 

@@ -14,7 +14,7 @@ Consistent with *C3Atlas: Computational Capability Identity — Starting Positio
 
 The C3Atlas inclusion policy rests on four complementary principles governing the identification, differentiation, and semantic characterization of clinical computational capabilities.
 
-**Significance principle.** The significance of a clinical computational capability derives from the potential informational value of its computational results in clinical work or clinically oriented research.
+**Evaluative neutrality principle.** C3Atlas identifies and documents realized clinical computational capabilities without assessing their quality, clinical utility, or value.
 
 **Granularity principle.** The justification for distinguishing clinical computational capabilities derives from meaningful differences in the semantic characteristics of their computational inputs, their computational results, or both.
 
@@ -26,42 +26,21 @@ Together, these principles establish an information-centered approach to capabil
 
 ## Inclusion criteria
 
-To qualify for inclusion in C3Atlas, a clinical computational capability must satisfy the following five criteria:
+To qualify for inclusion in C3Atlas, a clinical computational capability must satisfy the following four criteria:
 
 1. **Realization.** Credible evidence establishes that the capability has been computationally realized, producing specified kinds of computational results from specified kinds of input information.
 
-2. **Clinical relevance.** The capability has an identifiable purpose in clinical work or clinically oriented research.
+2. **Clinical relevance.** The capability has an identifiable purpose in clinical work or clinically oriented research. This is a matter of scope, not an assessment of quality, clinical utility, or value.
 
 3. **Definitional sufficiency.** Sufficient information exists to establish the essential semantic characteristics of the computational inputs and results and thereby establish the distinct identity of the capability.
 
-4. **Significance.** The computational results the capability can produce have credible potential to meaningfully inform clinical work or clinically oriented research.
+4. **Distinctness.** The capability is distinguishable from capabilities already represented in C3Atlas on the basis of meaningful semantic differences in its computational inputs, its computational results, or both.
 
-5. **Distinctness.** The capability is distinguishable from capabilities already represented in C3Atlas on the basis of meaningful semantic differences in its computational inputs, its computational results, or both.
-
-All five criteria must be satisfied before a permanent C3Atlas capability identifier is assigned and a Basic Capability Record is published.
+All four criteria must be satisfied before a permanent C3Atlas capability identifier is assigned and a Basic Capability Record is published.
 
 Documentation of the scientific, mathematical, logical, technical, or empirical knowledge basis for producing and interpreting computational results is not a prerequisite for inclusion.
 
 Comprehensive technical specifications, exhaustive terminology bindings, and extensive documentation are not prerequisites for inclusion.
-
-## Establishing significance
-
-Computational results are information artifacts. Their potential value may arise from making clinically relevant information explicit, reducing uncertainty, improving understanding, supporting judgments and decisions, or otherwise contributing to clinical work or clinically oriented research.
-
-To establish that the significance threshold has been met, curators should document:
-
-- **Information content:** What information can the computational capability produce?
-- **Potential informational value:** How could that information meaningfully inform clinical work or clinically oriented research?
-
-These determinations draw on established concepts of information content, semantic relevance, information utility, and the value of information. Formal quantification of information value is not required.
-
-Documentation of the knowledge basis may contribute to establishing significance but is not universally required to do so.
-
-Significance is determined by the potential informational value of computational results rather than the technological sophistication, commercial success, or prevalence of use of particular computational implementations.
-
-Distinct capabilities may derive their significance from producing the same kind of clinically meaningful information from different kinds of input information.
-
-A capability need not produce a previously unrepresented kind of computational result to warrant inclusion.
 
 ## Establishing distinctness and granularity
 
@@ -190,7 +169,7 @@ Both Basic and Refined Capability Records represent clinical computational capab
 
 ### Stage 1: Basic Capability Record
 
-A Basic Capability Record is a public C3Atlas record containing the minimum curated information necessary to establish the existence, significance, and distinct identity of a clinical computational capability.
+A Basic Capability Record is a public C3Atlas record containing the minimum curated information necessary to establish the existence, clinical scope, and distinct identity of a clinical computational capability.
 
 Minimum information should include:
 
@@ -201,7 +180,6 @@ Minimum information should include:
 | Computational inputs | A description of the kinds of input information sufficient to establish the distinct identity of the capability. |
 | Computational results | A description of the nature and meaning of the kinds of information produced, sufficient to establish the distinct identity of the capability. |
 | Evidence of realization | One or more credible sources documenting actual computational realization of the specified informational transformation. |
-| Potential informational value | A brief account of how the information produced could meaningfully inform clinical work or clinically oriented research. |
 | Typological classification | Assignment to one or more applicable C3Atlas categories. |
 | Capability identifier | A unique C3Atlas code assigned upon satisfaction of all inclusion criteria. |
 | Curatorial level | Designation as Basic. |
@@ -250,7 +228,7 @@ Procedures for concept correction, differentiation, deprecation, and replacement
 
 Not every Basic Capability Record is expected to become a Refined Capability Record. Many records may remain Basic indefinitely.
 
-Priorities for refinement may reflect clinical importance, extent of use, demand from computational agents and other C3Atlas users, professional and institutional needs, patient safety, healthcare equity, and opportunities for renewed clinical computational innovation.
+Priorities for refinement may reflect extent of use, demand from computational agents and other C3Atlas users, professional and institutional needs, patient safety, healthcare equity, and opportunities for renewed clinical computational innovation.
 
 The designation of a record as Basic or Refined reflects the extent of its curatorial development. It does not indicate the clinical importance, scientific validity, or utility of the capability represented.
 
@@ -263,7 +241,7 @@ Computational capabilities for which supporting evidence is insufficient to esta
 Candidate status may arise from uncertainty concerning:
 
 - Actual computational realization.
-- Clinical relevance or potential informational value.
+- Clinical relevance as a matter of scope.
 - The essential semantic characteristics of computational inputs or results.
 - Distinctness from previously identified capabilities.
 
@@ -283,11 +261,11 @@ Candidate status concerns eligibility for inclusion, whereas Basic and Refined c
 
 ## Meaning and limitations of inclusion
 
-Inclusion in C3Atlas establishes the documented existence, distinct identity, and credible potential informational value of a clinical computational capability.
+Inclusion in C3Atlas establishes the documented existence, distinct identity, and clinical scope of a clinical computational capability.
 
 The identity of an included capability is grounded in the semantics of its computational inputs and results, independently of the computational methods through which it is realized.
 
-Neither inclusion nor refinement constitutes an endorsement of the scientific validity, clinical effectiveness, safety, or appropriateness of particular computational methods or implementations. Nor does either establish that a computational implementation is currently available.
+Neither inclusion nor refinement assesses the quality, clinical utility, or value of a capability or constitutes an endorsement of the scientific validity, clinical effectiveness, safety, or appropriateness of particular computational methods or implementations. Nor does either establish that a computational implementation is currently available.
 
 Available evidence, implementation availability, methodological characteristics, and curatorial level may be separately documented without making these characteristics constitutive of capability identity.
 
@@ -301,7 +279,7 @@ C3Atlas remains neutral regarding the extent, timing, frequency, and circumstanc
 
 ## Foundational inclusion position
 
-C3Atlas is an atlas of realized clinical computational possibilities with credible potential informational value.
+C3Atlas is an atlas of realized clinical computational possibilities.
 
 C3Atlas distinguishes clinical computational capabilities according to meaningful semantic differences in their inputs, their results, or both, independently of the computational methods employed.
 

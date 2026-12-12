@@ -118,7 +118,7 @@ An nth-order clinical computational capability may produce information concernin
 
 However, higher orders should not be introduced into C3Atlas merely because they are logically conceivable.
 
-As with all clinical computational capabilities, their formal inclusion requires credible evidence of actual computational realization, identifiable clinical relevance, definitional sufficiency, and credible potential informational value.
+As with all clinical computational capabilities, their formal inclusion requires credible evidence of actual computational realization, identifiable clinical relevance as a matter of scope, definitional sufficiency, and distinctness.
 
 The existence, prevalence, utility, and significance of higher-order clinical computational capabilities remain open scientific matters.
 
@@ -301,7 +301,6 @@ In particular:
 
 - Actual computational realization must be documented.
 - The capability must have an identifiable clinical or clinically oriented research purpose.
-- Its computational results must have credible potential informational value.
 - Its identity must be meaningfully distinct from those of previously included capabilities.
 - Its identity must remain independent of particular computational implementations.
 

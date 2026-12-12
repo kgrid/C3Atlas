@@ -24,7 +24,7 @@ Consequently, distinct clinical computational capabilities may produce the same 
 
 Four complementary principles govern the identification, differentiation, and semantic characterization of clinical computational capabilities.
 
-**Significance principle.** The significance of a clinical computational capability derives from the potential informational value of its computational results in clinical work or clinically oriented research.
+**Evaluative neutrality principle.** C3Atlas identifies and documents realized clinical computational capabilities without assessing their quality, clinical utility, or value.
 
 **Granularity principle.** The justification for distinguishing clinical computational capabilities derives from meaningful differences in the semantic characteristics of their computational inputs, their computational results, or both.
 
@@ -32,7 +32,7 @@ Four complementary principles govern the identification, differentiation, and se
 
 **Semantic reuse principle.** C3Atlas should leverage established terminology identifiers and semantic relationships to characterize computational inputs and results, including establishing semantic commonalities among the inputs and results of distinct clinical computational capabilities.
 
-The significance principle establishes the basis for considering a capability worthy of identification. The granularity and method neutrality principles establish the basis for distinguishing one capability from another. The semantic reuse principle supports the consistent characterization and comparison of capabilities.
+The evaluative neutrality principle separates capability identification and documentation from assessments of quality, clinical utility, or value. The granularity and method neutrality principles establish the basis for distinguishing one capability from another. The semantic reuse principle supports the consistent characterization and comparison of capabilities.
 
 ## 4. The methodological black box
 
