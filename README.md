@@ -40,6 +40,7 @@ The [Positions folder](Positions/README.md) collects the starting policy, concep
 | [IDENTITY.md](Positions/IDENTITY.md) | Capability identity based on input and result semantics, independent of computational methods. |
 | [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
+| [TEMPLATES.md](Positions/TEMPLATES.md) | Basic and Refined Capability Record templates, required and optional elements, and the threshold for refinement. |
 | [LABELING.md](Positions/LABELING.md) | Capability identification and labeling, independent assertions, and procurement-driven adoption. |
 | [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
 | [PANELS.md](Positions/PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
