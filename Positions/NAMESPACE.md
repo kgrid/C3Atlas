@@ -120,6 +120,10 @@ Namespace development and maintenance should prioritize:
 - Independence from particular technical infrastructures.
 - Controlled expansion of the namespace in response to demonstrated needs.
 
+## Vocabulary scope principle 
+
+C3Atlas establishes vocabulary terms only for concepts necessary to identify, represent, relate, and administer C3Atlas entities and information artifacts. C3Atlas does not establish terminology concepts or authoritative definitions for individual kinds of computational inputs or computational results. Such inputs and results may be described textually and linked to concepts in existing external terminologies, vocabularies, and ontologies. The absence of suitable external terminology concepts does not justify expanding the scope of the C3Atlas vocabulary.
+
 ## Foundational position
 
 **The C3Atlas namespace provides enduring identities for C3Atlas entities and information artifacts, independent of the technologies through which they are stored, maintained, represented, and accessed.**
