@@ -243,14 +243,6 @@ A permanent C3Atlas capability identifier is assigned only upon satisfaction of 
 
 **The threshold for suggesting a computational capability should be substantially lower than the threshold for including it in C3Atlas.**
 
-| Record category | Inclusion established | C3Atlas capability code |
-|---|---|---|
-| Candidate | No | Not assigned |
-| Basic | Yes | Assigned |
-| Refined | Yes | Retained |
-
-Candidate status concerns eligibility for inclusion, whereas Basic and Refined concern the extent of curatorial development following inclusion.
-
 ## Meaning and limitations of inclusion
 
 Inclusion in C3Atlas establishes the documented existence, distinct identity, and clinical scope of a clinical computational capability.
