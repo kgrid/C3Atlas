@@ -14,6 +14,7 @@ This folder contains **eleven starting-position documents**, listed below by fil
 | [INCLUSION.md](INCLUSION.md) | Inclusion policy | Which computational capabilities belong in C3Atlas, and how should they be distinguished and curated? |
 | [TEMPLATES.md](TEMPLATES.md) | Capability Record templates | How do templates represent required and optional information elements and support Basic and Refined Capability Records? |
 | [LABELING.md](LABELING.md) | Identification and labeling | How can capabilities in products and artifacts be identified and labeled, and how can purchaser demand encourage adoption? |
+| [NAMESPACE.md](LABELING.md) | Use of Unique Namespace | How can dereferenceable URIs be associated with key C3Atlas elements and content? |
 | [PROFILE.md](PROFILE.md) | Computational capability profiles | How can collections describe what products support, environments provide, contexts require, and users actually exercise? |
 | [PANELS.md](PANELS.md) | Panels | How can established collections of capabilities identify the information needed for recurring clinical tasks? |
 | [GRAPHS.md](GRAPHS.md) | Graphs | How can computational dependencies and potential connectivity among capabilities be described and investigated? |
