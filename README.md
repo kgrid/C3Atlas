@@ -42,6 +42,7 @@ The [Positions folder](Positions/README.md) collects the starting policy, concep
 | [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
 | [TEMPLATES.md](Positions/TEMPLATES.md) | Basic and Refined Capability Record templates, required and optional elements, and the threshold for refinement. |
 | [LABELING.md](Positions/LABELING.md) | Capability identification and labeling, independent assertions, and procurement-driven adoption. |
+| [NAMESPACE.md](Positions/NAMESPACE.md) | Use of c3atlas.org to organize and make c3atlas content available on the web. |
 | [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
 | [PANELS.md](Positions/PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
 | [GRAPHS.md](Positions/GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
