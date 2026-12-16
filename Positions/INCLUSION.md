@@ -171,18 +171,7 @@ Both Basic and Refined Capability Records represent clinical computational capab
 
 A Basic Capability Record is a public C3Atlas record containing the minimum curated information necessary to establish the existence, clinical scope, and distinct identity of a clinical computational capability.
 
-Minimum information should include:
-
-| Record element | Required information |
-|---|---|
-| Capability name | A sufficiently specific name identifying the clinical computational capability. |
-| Capability definition | A concise description of the informational transformation the capability makes possible. |
-| Computational inputs | A description of the kinds of input information sufficient to establish the distinct identity of the capability. |
-| Computational results | A description of the nature and meaning of the kinds of information produced, sufficient to establish the distinct identity of the capability. |
-| Evidence of realization | One or more credible sources documenting actual computational realization of the specified informational transformation. |
-| Typological classification | Assignment to one or more applicable C3Atlas categories. |
-| Capability identifier | A unique C3Atlas code assigned upon satisfaction of all inclusion criteria. |
-| Curatorial level | Designation as Basic. |
+The required and optional information elements of Basic Capability Records are established by the Basic Capability Record information model and its corresponding template, as described in [Capability Record Templates](TEMPLATES.md). Capability definition, typological classification, and knowledge-basis documentation are optional and are not prerequisites for inclusion.
 
 Basic curation includes assessing the inclusion criteria and checking for duplicate or semantically equivalent Capability Records.
 
