@@ -223,22 +223,25 @@ The designation of a record as Basic or Refined reflects the extent of its curat
 
 Both curatorial levels may benefit from AI-assisted discovery, information extraction, semantic comparison, terminology binding, and record development, with appropriate human oversight of inclusion and identity determinations.
 
-## Candidate computational capabilities
+## Suggested computational capabilities
 
-Computational capabilities for which supporting evidence is insufficient to establish inclusion may be maintained in a C3Atlas Candidate Register pending further investigation.
+C3Atlas may receive and maintain suggestions concerning computational capabilities that may warrant inclusion.
 
-Candidate status may arise from uncertainty concerning:
+Suggestions may originate from humans or computational agents and may be incomplete, imprecise, redundant, or unverified. Suggestions need not conform to a Capability Record template.
 
-- Actual computational realization.
-- Clinical relevance as a matter of scope.
-- The essential semantic characteristics of computational inputs or results.
-- Distinctness from previously identified capabilities.
+A suggestion does not establish that a computational capability has been realized or that it satisfies the C3Atlas inclusion criteria.
 
-Absence of knowledge-basis documentation does not, by itself, warrant Candidate status.
+| Designation | Meaning | C3Atlas capability identifier |
+|---|---|---|
+| Suggested | A lead for potential inclusion. | Not assigned |
+| Basic | An established Capability Record satisfying Basic information requirements. | Assigned |
+| Refined | An established Capability Record that has undergone refinement. | Retained |
 
-Candidate records must be clearly distinguishable from published Basic and Refined Capability Records.
+Suggested is a pre-inclusion designation, not a curatorial level or a Record Status.
 
-A permanent C3Atlas capability identifier is not assigned until all inclusion criteria have been satisfied.
+A permanent C3Atlas capability identifier is assigned only upon satisfaction of all inclusion criteria.
+
+**The threshold for suggesting a computational capability should be substantially lower than the threshold for including it in C3Atlas.**
 
 | Record category | Inclusion established | C3Atlas capability code |
 |---|---|---|
