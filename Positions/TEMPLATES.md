@@ -64,7 +64,6 @@ The initial Basic Capability Record template comprises thirteen information elem
 | Computational Input Specification (CIS) | Required | Author |
 | Computational Result Specification (CRS) | Required | Author |
 | Evidence of Realization | Required | Author |
-| Date of Documented Realization | Optional | Author |
 | Knowledge Basis | Optional | Author |
 | Typological Classification | Optional | Author or curator |
 | Curatorial Level | Required | C3Atlas-assigned |
