@@ -29,27 +29,9 @@ The export script uses only Node.js built-in modules and preserves every record 
 
 ## Repository documents
 
-The [Positions folder](Positions/README.md) collects the starting policy, conceptual, and architectural positions. These guide development; they do not imply that the prototype implements the full architecture. Project rationale, strategy, numbering, and prototype validation documents remain at the repository root.
+Project rationale, strategy, numbering, and prototype validation documents remain at the repository root.
 
-| Document | Focus |
-| --- | --- |
-| [VALUE.md](VALUE.md) | Value to computational agents, organizations, people, and society. |
-| [STRATEGY.md](STRATEGY.md) | Development priorities, adoption incentives, and sustainability. |
-| [INDEPENDENT.md](Positions/INDEPENDENT.md) | Independent use of C3Atlas content, with shared terminology stewardship and decentralized applications. |
-| [API.md](Positions/API.md) | Starting position on programmatic access, static publication, and future terminology and discovery services. |
-| [IDENTITY.md](Positions/IDENTITY.md) | Capability identity based on input and result semantics, independent of computational methods. |
-| [INCLUSION.md](Positions/INCLUSION.md) | Inclusion criteria, capability granularity, and stages of curatorial review. |
-| [NUMBERING.md](NUMBERING.md) | C3-prefixed identifiers, check digits, allocation, and initial assignments. |
-| [TEMPLATES.md](Positions/TEMPLATES.md) | Basic and Refined Capability Record templates, required and optional elements, and the threshold for refinement. |
-| [LABELING.md](Positions/LABELING.md) | Capability identification and labeling, independent assertions, and procurement-driven adoption. |
-| [NAMESPACE.md](Positions/NAMESPACE.md) | Use of c3atlas.org to organize and make c3atlas content available on the web. |
-| [PROFILE.md](Positions/PROFILE.md) | Collections describing product support, availability, requirements, and utilization. |
-| [PANELS.md](Positions/PANELS.md) | Collections of capabilities whose results are needed for recurring clinical tasks. |
-| [GRAPHS.md](Positions/GRAPHS.md) | Computational dependencies and potential connectivity among capabilities. |
-| [ORDERS.md](Positions/ORDERS.md) | Computations about clinical phenomena and computations about computation itself. |
-| [HL7FHIR.md](Positions/HL7FHIR.md) | Architectural position on using FHIR for terminology, implementations, and results. |
-| [FHIR-EXAMPLES.md](FHIR-EXAMPLES.md) | Conventions and downloads implemented in the prototype. |
-| [FHIR-VALIDATION.md](FHIR-VALIDATION.md) | Recorded validation results, limitations, and reproduction guidance. |
+In addition, the [Positions folder](Positions/README.md) collects position documents covering starting and evolving policy, conceptual, and architectural positions. These guide C3Atlas development; they do not imply that the C3Atlas prototype implements the full architecture. 
 
 ## Run
 
