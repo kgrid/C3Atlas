@@ -89,6 +89,24 @@ Archiving a Capability Record does not extinguish its identifier or the identifi
 
 Stated positions retain their identities as their content evolves. Published template versions retain their distinct identities and remain independently obtainable.
 
+## Application access paths
+
+The `/tools/` path is reserved for public access to C3Atlas software tools.
+
+Individual tools are accessible through URLs of the form:
+
+`https://c3atlas.org/tools/{tool-name}/`
+
+Tool names within application access paths should use lowercase, hyphen-separated words.
+
+Application access URLs are distinct from persistent semantic identifiers assigned to C3Atlas entities and information artifacts.
+
+The organization of software source code, build products, and deployment infrastructure need not correspond directly to the organization of public application access paths.
+
+The establishment of application access paths does not, by itself, warrant expansion of the C3Atlas semantic vocabulary.
+
+The development, organization, and deployment of C3Atlas tools are described in [Tools/README.md](../Tools/README.md).
+
 ## Dereferenceability
 
 C3Atlas URIs should resolve to meaningful information about the entities they identify.
