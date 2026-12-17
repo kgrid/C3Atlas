@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>C3Atlas layered atlas mark</title>
+  <path d="M20 3 36 12 20 21 4 12Z" fill="#d8c1f1"/>
+  <path d="m4 19 16 9 16-9" stroke="#b68cde" stroke-width="3"/>
+  <path d="m4 27 16 9 16-9" stroke="#ffffff" stroke-width="3"/>
+  <path d="M20 13v22" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+</svg>
