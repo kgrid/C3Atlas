@@ -20,6 +20,7 @@ This folder contains **eleven starting-position documents**, listed below by fil
 | [GRAPHS.md](GRAPHS.md) | Graphs | How can computational dependencies and potential connectivity among capabilities be described and investigated? |
 | [ORDERS.md](ORDERS.md) | Orders of clinical computation | How do computations about clinical phenomena differ from computations about other computations? |
 | [HL7FHIR.md](HL7FHIR.md) | HL7 FHIR architecture | How can existing interoperability standards represent capability terminology and its relationships to implementations and results? |
+| [VOCABULARY.md](VOCABULARY.md) | C3Atlas approach to its vocabulary | What will be the terms used in C3Atlas to describe computational capabilities, and which terminologies will they be drawn from? |
 
 ## How the positions fit together
 
