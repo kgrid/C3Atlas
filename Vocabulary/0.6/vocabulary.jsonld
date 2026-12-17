@@ -1,0 +1,289 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  },
+  "@id": "https://c3atlas.org/vocabulary/",
+  "@type": "schema:DefinedTermSet",
+  "name": "C3Atlas Minimum Vocabulary",
+  "version": "0.6",
+  "description": "Experimental infrastructural vocabulary for the Basic Capability Record template. No domain terms for individual computational inputs or results are defined. schema:isBasedOn identifies documentation supporting vocabulary definitions and template requirements; draft sources indicate terms proposed during artifact development. Version 0.3 consolidates template requirements and uses Schema.org relationships for template composition and subject references. Version 0.4 removes the separate Information Element Specification class while retaining the individual specifications in templates, and revises two class definitions. Version 0.5 removes Date of Documented Realization as a separate information element. Version 0.6 replaces three specialized relationships with Schema.org properties: about, exampleOfWork, and isBasedOn.",
+  "@graph": [
+    {
+      "@id": "c3atlas:ComputationalCapability",
+      "@type": "rdfs:Class",
+      "name": "Computational Capability",
+      "description": "An ability to produce specified kinds of clinically meaningful information from specified kinds of input information, independently of the computational method employed.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity"
+      ]
+    },
+    {
+      "@id": "c3atlas:CapabilityRecord",
+      "@type": "rdfs:Class",
+      "name": "Capability Record",
+      "description": "A C3Atlas information artifact documenting an identified clinical computational capability.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:CapabilityRecordTemplate",
+      "@type": "rdfs:Class",
+      "name": "Capability Record Template",
+      "description": "A reusable specification of the information found in Capability Records.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:TemplateVersion",
+      "@type": "rdfs:Class",
+      "name": "Template Version",
+      "description": "A particular version of a Capability Record template.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/namespace",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:capabilityDefinition",
+      "@type": "rdf:Property",
+      "name": "Capability Definition",
+      "description": "A description of the informational transformation represented by a computational capability.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@type": "rdf:Property",
+      "name": "Computational Input Specification",
+      "description": "Specification of the kinds of input information from which a computational capability produces its results.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@type": "rdf:Property",
+      "name": "Computational Result Specification",
+      "description": "Specification of the kinds of information a computational capability can produce.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@type": "rdf:Property",
+      "name": "Evidence of Realization",
+      "description": "Documentation substantiating actual computational realization of the specified informational transformation.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/inclusion",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:knowledgeBasis",
+      "@type": "rdf:Property",
+      "name": "Knowledge Basis",
+      "description": "Documentation of knowledge underlying production or interpretation of computational results.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/inclusion",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:typologicalClassification",
+      "@type": "rdf:Property",
+      "name": "Typological Classification",
+      "description": "Assignment of a computational capability to applicable C3Atlas typological categories.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "rdf:Property",
+      "name": "Curatorial Level",
+      "description": "Designation of the extent of curatorial development of a Capability Record, or the curatorial level addressed by a template version.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:recordStatus",
+      "@type": "rdf:Property",
+      "name": "Record Status",
+      "description": "Administrative status of a Capability Record, not the status of the capability or its implementations.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:authoringGuidance",
+      "@type": "rdf:Property",
+      "name": "Authoring Guidance",
+      "description": "Instructions concerning provision or maintenance of information not fully expressed by structural constraints.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:examples",
+      "@type": "rdf:Property",
+      "name": "Examples",
+      "description": "Illustrative textual examples of permissible information content.",
+      "isBasedOn": [
+        "https://c3atlas.org/template/basic/0.1"
+      ]
+    },
+    {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "rdf:Property",
+      "name": "Conforms to Template",
+      "description": "Identifies the particular template version to which a Capability Record conforms.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:Basic",
+      "@type": "schema:DefinedTerm",
+      "name": "Basic",
+      "description": "Curatorial level satisfying Basic information requirements without requiring refinement.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:Refined",
+      "@type": "schema:DefinedTerm",
+      "name": "Refined",
+      "description": "Curatorial level indicating that at least one Refined specification has been satisfied or an exclusive Refined element populated.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:Current",
+      "@type": "schema:DefinedTerm",
+      "name": "Current",
+      "description": "A Capability Record maintained as part of the current C3Atlas terminology.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:Archived",
+      "@type": "schema:DefinedTerm",
+      "name": "Archived",
+      "description": "A Capability Record withdrawn from the current C3Atlas terminology but preserved for historical reference.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:cardinality",
+      "@type": "rdf:Property",
+      "name": "Cardinality",
+      "description": "Specification of the permitted number of values of an information element.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/template/basic/0.3"
+      ]
+    },
+    {
+      "@id": "c3atlas:valueRequirements",
+      "@type": "rdf:Property",
+      "name": "Value Requirements",
+      "description": "Specification of the permissible information content of an information element.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/template/basic/0.3"
+      ]
+    }
+  ]
+}
