@@ -2,7 +2,25 @@
 
 **A reference atlas of clinical computational capabilities.** C3Atlas aims to give clinically meaningful computations shared names, stable codes, and explicit definitions, independent of their implementations.
 
-This repository contains a working browser prototype and the starting policy, conceptual, and architectural documents for C3Atlas. The prototype demonstrates capability discovery and links among capability definitions, source knowledge objects, and illustrative FHIR resources. Profiles, panels, graphs, and computational orders are documented proposals, not implemented application features.
+This repository brings together the browser prototype, the Starting Positions, versioned JSON-LD drafts, software tool specifications, and research outputs. The prototype demonstrates capability discovery and links among capability definitions, source knowledge objects, and illustrative FHIR resources.
+
+## Repository guide
+
+- **Project direction.** Start with the [purpose](PURPOSE.md), [value proposition](VALUE.md), and [adoption strategy](STRATEGY.md). The [Starting Positions](Positions/README.md) explain the policies and architecture summarized below.
+- **Prototype and data.** Explore the [browser application](index.html), consult the [numbering scheme](NUMBERING.md), or retrieve the [seed records](api/capabilities.json) through the [static API](api/README.md).
+- **Research.** The [Research Object series](Research/README.md) collects studies and their supporting materials.
+
+### Machine-readable definitions
+
+Three related version 0.6 development drafts describe how to represent C3Atlas content. The prototype and its static export still use the embedded seed record format.
+
+- [Vocabulary](Vocabulary/README.md) defines the terms used to describe C3Atlas entities and information artifacts. See [vocabulary.jsonld](Vocabulary/0.6/vocabulary.jsonld).
+- The [JSON-LD context](Contexts/README.md) maps compact JSON-LD names to persistent identifiers and specifies how to interpret values and references. See [context.jsonld](Contexts/0.6/context.jsonld).
+- [Capability Record templates](Templates/README.md) specify the information a Capability Record should contain. The [Basic template](Templates/Basic/0.6/template.jsonld) defines nine required and three optional elements.
+
+### Software tools
+
+The [Tools guide](Tools/README.md) covers software for working with C3Atlas artifacts. The [Template Viewer specification](Tools/template-viewer/SPECIFICATION.md) describes a planned tool for inspecting and exporting templates. The [interface guidelines](Tools/UIUX.md) and [shared resources](Tools/shared/README.md) include a [browser preview](Tools/shared/preview.html), [stylesheet](Tools/shared/c3atlas.css), [logo](Tools/shared/logo.svg), and [favicon](Tools/shared/favicon.svg).
 
 ## Prototype
 
@@ -25,13 +43,7 @@ node scripts/export-capabilities.cjs
 node scripts/export-capabilities.cjs --check
 ```
 
-The export script uses only Node.js built-in modules and preserves every record field and value.
-
-## Repository documents
-
-Project rationale, strategy, numbering, and prototype validation documents remain at the repository root.
-
-In addition, the [Positions folder](Positions/README.md) collects position documents covering starting and evolving policy, conceptual, and architectural positions. These guide C3Atlas development; they do not imply that the C3Atlas prototype implements the full architecture. 
+The [export script](scripts/export-capabilities.cjs) uses only Node.js built-in modules and preserves every record field and value.
 
 ## Run
 
@@ -73,7 +85,7 @@ Before committing, check a matching query, an empty/no-match query, record openi
 
 ## Validation
 
-Run the dependency-free FHIR generator consistency checks with Node.js:
+Run the dependency-free [FHIR generator consistency checks](tests/fhir-examples.test.cjs) with Node.js:
 
 ```sh
 node tests/fhir-examples.test.cjs
@@ -89,19 +101,19 @@ The tests check all 22 capability fragments, the two worked examples, package re
 
 ## GitHub Pages
 
-Publish the repository's **`main` branch, root directory (`/`)** through GitHub Pages. No build workflow is required; `index.html` is the entry point. Deployment configuration is managed in the repository's Pages settings.
+Publish the repository's **`main` branch, root directory (`/`)** through GitHub Pages. No build workflow is required; `index.html` is the entry point. The [CNAME file](CNAME) specifies the custom domain `c3atlas.org`.
 
 ## Position Summary
 
-The following statements summarize the principal policies and architectural commitments guiding C3Atlas development at the outset.
+These [Starting Positions](Positions/README.md) guide development. Profiles, panels, graphs, and computational orders remain proposals for future work.
 
 1. **Terminology primacy.** C3Atlas is a universal reference terminology of clinical computational capabilities, with responsibility for establishing and maintaining their authoritative identities and descriptions.
 
-2. **Capability identity.** C3Atlas identifies what can be computed from what, independently of how. Meaningful semantic differences in computational inputs, computational results, or both establish distinct capability identities.
+2. **[Capability identity](Positions/IDENTITY.md).** C3Atlas identifies what can be computed from what, independently of how. Meaningful semantic differences in computational inputs, computational results, or both establish distinct capability identities.
 
 3. **Method neutrality.** Capability identity is independent of computational methods, implementations, and their relative scientific merits. Identification and labeling do not require disclosure of proprietary computational methods.
 
-4. **Inclusion.** Capabilities must satisfy six inclusion criteria: actual computational realization, clinical relevance, knowledge basis, definitional sufficiency, significance, and distinctness. Significance derives from the potential informational value of computational results.
+4. **[Inclusion](Positions/INCLUSION.md).** Inclusion requires realization, clinical relevance, definitional sufficiency, and distinctness. Clinical relevance defines scope. Under the evaluative neutrality principle, C3Atlas identifies and documents realized clinical computational capabilities without assessing their quality, clinical utility, or value.
 
 5. **Selective curation.** C3Atlas pursues breadth through Basic Capability Records and selective depth through Refined Capability Records. Essential input and result semantics must be established before assigning a permanent identifier.
 
@@ -111,24 +123,34 @@ The following statements summarize the principal policies and architectural comm
 
 8. **Computational activity neutrality.** C3Atlas does not prescribe the extent, timing, frequency, or circumstances of clinical computation. Inclusion does not constitute scientific validation, clinical endorsement, or authorization to exercise a capability.
 
-9. **Independent utilization.** C3Atlas content should be readily obtainable, intelligible, and usable without ongoing access to C3Atlas-operated software or services. Authoritative terminology stewardship supports decentralized utilization and innovation.
+9. **[Independent utilization](Positions/INDEPENDENT.md).** C3Atlas content should be readily obtainable, intelligible, and usable without ongoing access to C3Atlas-operated software or services. Authoritative terminology stewardship supports decentralized utilization and innovation.
 
-10. **Programmatic accessibility.** C3Atlas provides machine-readable, versioned reference content, prioritizing static publication and developing additional distribution, terminology, and discovery services in response to demonstrated needs.
+10. **[Programmatic accessibility](Positions/API.md).** C3Atlas provides machine-readable, versioned reference content, prioritizing static publication and developing additional distribution, terminology, and discovery services in response to demonstrated needs.
 
-11. **Identification and labeling.** C3Atlas actively promotes standardized computational capability disclosure, particularly by cultivating purchaser demand for C3Atlas-coded capability inventories in healthcare technology RFI and RFP activities.
+11. **[Identification and labeling](Positions/LABELING.md).** C3Atlas actively promotes standardized computational capability disclosure, particularly by cultivating purchaser demand for C3Atlas-coded capability inventories in healthcare technology RFI and RFP activities.
 
-12. **Profiles.** C3Atlas supports independently maintained Product, Availability, Requirements, and Utilization Profiles. Capabilities supported, available, required, and actually exercised must remain distinguishable.
+12. **[Profiles](Positions/PROFILE.md).** C3Atlas supports independently maintained Product, Availability, Requirements, and Utilization Profiles. Capabilities supported, available, required, and actually exercised must remain distinguishable.
 
-13. **Panels.** C3Atlas Panels identify determinate collections of computational capabilities whose results are collectively needed to accomplish actual, recurring tasks. Different established collections warrant distinct Panels, subject to inclusion criteria.
+13. **[Panels](Positions/PANELS.md).** C3Atlas Panels identify determinate collections of computational capabilities whose results are collectively needed to accomplish actual, recurring tasks. Different established collections warrant distinct Panels, subject to inclusion criteria.
 
-14. **Graphs.** C3Atlas enables the discovery and investigation of computational dependencies through input–result relationships without presupposing extensive connectivity or prescribing computational workflows.
+14. **[Graphs](Positions/GRAPHS.md).** C3Atlas enables the discovery and investigation of computational dependencies through input–result relationships without presupposing extensive connectivity or prescribing computational workflows.
 
-15. **Orders of computation.** C3Atlas accommodates capabilities producing information about clinical phenomena and capabilities producing information about clinical computation itself, subject to the same inclusion policies.
+15. **[Orders of computation](Positions/ORDERS.md).** C3Atlas accommodates capabilities producing information about clinical phenomena and capabilities producing information about clinical computation itself, subject to the same inclusion policies.
 
-16. **Standards alignment.** C3Atlas leverages existing interoperability standards, particularly HL7 FHIR. A direct `computational-capability` extension carrying a C3Atlas identifier is the preferred starting mechanism for associating FHIR-represented computational results with the capabilities exercised to produce them.
+16. **[Standards alignment](Positions/HL7FHIR.md).** C3Atlas leverages existing interoperability standards, particularly HL7 FHIR. A direct `computational-capability` extension carrying a C3Atlas identifier is the preferred starting mechanism for associating FHIR-represented computational results with the capabilities exercised to produce them.
+
+17. **[Record templates](Positions/TEMPLATES.md).** Templates distinguish required and optional information so curators can create Basic Capability Records and refine selected records over time.
+
+18. **[Namespace](Positions/NAMESPACE.md).** Persistent URIs under `https://c3atlas.org/` identify entities and artifacts independently of where their files are hosted.
+
+19. **[Vocabulary](Positions/VOCABULARY.md).** A shared vocabulary defines the terms used to describe and relate C3Atlas entities. Capability codes identify the individual clinical computations.
+
+20. **[Learning Health Systems](Positions/LHS.md).** Identifying the capabilities that produced clinical information helps people trace its origins and study how computation contributes to learning and care.
+
+21. **[Software tools](Positions/TOOLS.md).** Tools help people create, curate, inspect, and independently use C3Atlas artifacts. The underlying artifacts define their meaning and information requirements.
 
 **C3Atlas should aspire to become indispensable as a reference terminology without becoming indispensable as an operational service provider.**
 
 ## Research Related to C3Atlas
 
-The Research folder in this repository contains formalized Research Objects conforming to the RO-Crate specification. Each Research Object describes and provides verifiable results for a single study. 
+The [Research collection](Research/README.md) preserves each study and its supporting materials as an RO-Crate. The first Research Object, **C3Atlas-RO-0001**, is [An Initial Analysis of Computation-related Records in LOINC](Research/RO-0001-LOINC-Computational-Content/README.md). It examines LOINC 2.83 and is a working review copy pending publication review.
