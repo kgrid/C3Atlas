@@ -142,6 +142,6 @@ The C3Atlas namespace architecture is described in [NAMESPACE.md](../Positions/N
 
 | Tool | Purpose | Development Status |
 |---|---|---|
-| [C3Atlas Template Viewer](template-viewer/SPECIFICATION.md) | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | Planned |
+| [C3Atlas Template Viewer](template-viewer/README.md) | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | 0.1.0 in local review |
 
 The collection of C3Atlas tools will expand incrementally in response to demonstrated development, curatorial, and utilization needs.

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Template Viewer · C3Atlas</title>
+<link rel="icon" type="image/svg+xml" href="{{favicon}}">
+<style>{{css}}</style>
+</head><body>
+<a class="c3-skip" href="#main">Skip to template</a>
+<header class="c3-header">
+<a class="c3-brand" href="https://c3atlas.org/" aria-label="C3Atlas home"><img class="c3-brand-mark" src="{{logo}}" alt=""><span class="c3-brand-c3">C3</span><span class="c3-brand-atlas">Atlas</span></a>
+<span class="c3-tool-name">Template Viewer</span>
+<nav class="c3-header-nav" aria-label="Resources">
+<a href="https://github.com/kgrid/C3Atlas/tree/main/Tools">Tools</a>
+<a href="https://github.com/kgrid/C3Atlas/tree/main/Tools/template-viewer">Documentation</a>
+<a id="viewer" href="template-viewer.html" download="template-viewer.html" data-icon="download">Download Viewer</a>
+</nav></header>
+<div class="bar"><div class="wrap controls">
+<button id="open" data-icon="folder">Open file</button>
+<input hidden type="file" id="file" accept=".json,.jsonld,application/ld+json,application/json" aria-label="Template file">
+<button data-dialog="remote" data-icon="link">Load URL</button>
+<button data-dialog="support" data-icon="layers">Supporting files</button>
+<button id="reset" data-icon="book" title="Restore the bundled Basic template, vocabulary, and context">Bundled template</button>
+</div></div>
+<main id="main" class="wrap" tabindex="-1">
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="warning" class="c3-status c3-status--warning" hidden></div>
+<div id="content" hidden>
+<div class="headline"><div>
+<div class="c3-eyebrow" id="edition"></div>
+<h1 id="title"></h1>
+<div class="stats" id="stats"></div>
+</div><button id="export" class="c3-button c3-button--primary" data-icon="download">Export Markdown</button></div>
+<details id="meta"><summary>Template details</summary><div class="body"></div></details>
+<div class="tabs">
+<button aria-pressed="true" id="render" data-icon="layout">Template</button>
+<button aria-pressed="false" id="json" data-icon="code">JSON-LD</button>
+<button id="toggle" data-icon="expand">Expand all</button>
+</div>
+<section id="groups" aria-label="Information elements"></section>
+<section id="source" hidden aria-label="Original JSON-LD">
+<div class="c3-actions"><button id="copy" class="c3-button">Copy source</button><button id="save" class="c3-button">Download JSON-LD</button></div>
+<pre tabindex="0" id="raw"></pre></section>
+</div>
+</main>
+<footer class="c3-footer"><div class="wrap">
+<span><a href="https://knowledge-systems.lab.medicine.umich.edu/">Knowledge Systems Lab</a> · University of Michigan</span>
+<span id="release"></span><a href="https://github.com/kgrid/C3Atlas">Repository</a><button data-dialog="licenses">Licenses</button>
+</div></footer>
+<dialog aria-label="Load template from URL" id="remote" class="c3-dialog"><form>
+<h2>Load template from URL</h2>
+<p class="c3-muted">Requires a network connection and a server that allows browser access. You can also download a template and open it locally.</p>
+<label class="c3-field">Template URL<input type="url" id="url" required placeholder="https://" class="c3-input"></label>
+<button type="button" id="published">Use the repository’s Basic 0.6 URL</button>
+<div class="c3-actions"><button class="c3-button c3-button--primary">Load template</button><button type="button" class="cancel">Cancel</button></div>
+</form></dialog>
+<dialog class="c3-dialog" aria-label="Supporting files" id="support"><form>
+<h2>Supporting files</h2>
+<p class="c3-muted">Local files stay in this browser session. A context file resolves the specified reference. Inline contexts always apply directly. Select files before opening a template that needs them.</p>
+<div id="resources"></div>
+<label class="c3-field">Vocabulary file<input id="vocab" type="file" class="c3-input"></label>
+<label class="c3-field">Context file<input id="context" type="file" class="c3-input"></label>
+<label class="c3-field">Context reference in the template<input id="uri" type="url" required class="c3-input"></label>
+<div class="c3-actions"><button class="c3-button c3-button--primary">Apply files</button><button type="button" class="cancel">Cancel</button></div>
+</form></dialog>
+<dialog aria-label="Software licenses" id="licenses" class="c3-dialog"><h2>Software licenses</h2><button class="cancel">Close</button><pre>{{notices}}</pre></dialog>
+<script>{{js}}</script>
+</body></html>

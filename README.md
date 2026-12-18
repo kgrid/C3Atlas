@@ -20,7 +20,7 @@ Three related version 0.6 development drafts describe how to represent C3Atlas c
 
 ### Software tools
 
-The [Tools guide](Tools/README.md) covers software for working with C3Atlas artifacts. The [Template Viewer specification](Tools/template-viewer/SPECIFICATION.md) describes a planned tool for inspecting and exporting templates. The [interface guidelines](Tools/UIUX.md) and [shared resources](Tools/shared/README.md) include a [browser preview](Tools/shared/preview.html), [stylesheet](Tools/shared/c3atlas.css), [logo](Tools/shared/logo.svg), and [favicon](Tools/shared/favicon.svg).
+The [Tools guide](Tools/README.md) covers software for working with C3Atlas artifacts. The [Template Viewer](Tools/template-viewer/README.md) is a browser application for inspecting templates and exporting Markdown. Its first version is in local review. The [interface guidelines](Tools/UIUX.md) and [shared resources](Tools/shared/README.md) include a [browser preview](Tools/shared/preview.html), [stylesheet](Tools/shared/c3atlas.css), [logo](Tools/shared/logo.svg), and [favicon](Tools/shared/favicon.svg).
 
 ## Prototype
 

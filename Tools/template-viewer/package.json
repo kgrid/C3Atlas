@@ -1,0 +1,19 @@
+{
+  "name": "c3atlas-template-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "test": "npm run build && node tests/browser.mjs"
+  },
+  "dependencies": {
+    "jsonld": "9.0.0"
+  },
+  "devDependencies": {
+    "@types/jsonld": "1.5.15",
+    "esbuild": "0.28.2",
+    "jsdom": "26.1.0",
+    "typescript": "5.9.3"
+  }
+}
