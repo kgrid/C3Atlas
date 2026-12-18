@@ -1,0 +1,277 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  },
+  "@id": "https://c3atlas.org/template/basic/0.6",
+  "@type": "c3atlas:TemplateVersion",
+  "name": "C3Atlas Basic Capability Record Template",
+  "version": "0.6",
+  "description": "Experimental Basic template containing all twelve established information elements. Cardinality uses 1 (exactly one), 0..1 (optional single), 1..* (one or more), or 0..* (zero or more). Counts refer to information values (list entries for CIS and CRS), not RDF triples. Nonempty intelligible text is required wherever a text value is supplied. Two explicitly identified groups distinguish specifications for computational capabilities from specifications for Capability Records; each group has an about relationship to the applicable class. Representation metadata (@id, @type, about and conformsToTemplate) connects distinct resources and is not additional substantive authoring content. Capability and record IRIs are derived from the same canonical code. A Basic Capability Record must satisfy the inclusion policy; structural conformance alone does not establish eligibility. Individual information element specifications retain their identifiers and documentation relationships without a separate C3Atlas class declaration.",
+  "isBasedOn": [
+    "https://c3atlas.org/position/templates",
+    "https://c3atlas.org/position/identity",
+    "https://c3atlas.org/position/inclusion",
+    "https://c3atlas.org/position/namespace"
+  ],
+  "curatorialLevel": "c3atlas:Basic",
+  "hasPart": [
+    {
+      "@id": "https://c3atlas.org/template/basic/0.6#capabilityElements",
+      "@type": "schema:CreativeWork",
+      "name": "Computational Capability information elements",
+      "about": "c3atlas:ComputationalCapability",
+      "hasPart": [
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityIdentifier",
+          "name": "Capability Identifier",
+          "description": "Assigned canonical C3Atlas code.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Derive capability and record IRIs from the assigned code; never reassign it.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/numbering",
+            "https://c3atlas.org/position/namespace",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "schema:identifier",
+          "cardinality": "1",
+          "valueRequirements": "Nonempty intelligible text. The canonical code MUST satisfy NUMBERING.md version 1.1, including format, numeric range, check digit, uniqueness, and assignment under C3Atlas authority."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityName",
+          "name": "Capability Name",
+          "description": "Human-understandable name of the capability.",
+          "authoringGuidance": "Provided by the author or curator. Accurately characterize the capability; be reasonably understandable to a general adult audience and consistent with the CIS and CRS.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "schema:name",
+          "cardinality": "1",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityDefinition",
+          "name": "Capability Definition",
+          "description": "Additional description of the informational transformation.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:capabilityDefinition",
+          "cardinality": "0..1",
+          "valueRequirements": "Nonempty intelligible text.",
+          "authoringGuidance": "Provided by the author or curator."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#cis",
+          "name": "Computational Input Specification (CIS)",
+          "description": "List of kinds of computational input information.",
+          "authoringGuidance": "Provided by the author or curator. Describe each input in intelligible text; cryptic descriptions are prohibited. Together with the CRS, establish distinct capability identity. Describe information, not software parameters. External terminology tagging may be addressed separately; do not introduce C3Atlas domain definitions.",
+          "examples": [
+            "Patient age",
+            "Patient sex",
+            "Serum creatinine concentration"
+          ],
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:computationalInputSpecification",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#crs",
+          "name": "Computational Result Specification (CRS)",
+          "description": "List of kinds of computational result information.",
+          "authoringGuidance": "Provided by the author or curator. Describe each result in intelligible text; cryptic descriptions are prohibited. Together with the CIS, establish distinct capability identity. Do not include software execution status as a clinical result.",
+          "examples": [
+            "Estimated glomerular filtration rate indexed to a body surface area of 1.73 square meters"
+          ],
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:computationalResultSpecification",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        }
+      ]
+    },
+    {
+      "@id": "https://c3atlas.org/template/basic/0.6#recordElements",
+      "@type": "schema:CreativeWork",
+      "name": "Capability Record information elements",
+      "about": "c3atlas:CapabilityRecord",
+      "hasPart": [
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#evidenceOfRealization",
+          "name": "Evidence of Realization",
+          "description": "Credible documentation of actual computational realization.",
+          "authoringGuidance": "Provided by the author or curator. A single credible reference, brief narrative account, or both is sufficient. Electronic resolvability is not required. Do not infer scientific validity or current availability. Historical realization dates may be included when known and relevant.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "c3atlas:evidenceOfRealization",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#knowledgeBasis",
+          "name": "Knowledge Basis",
+          "description": "Documentation of knowledge underlying the computation or interpretation of results.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "c3atlas:knowledgeBasis",
+          "cardinality": "0..*",
+          "valueRequirements": "Nonempty intelligible text.",
+          "authoringGuidance": "Provided by the author or curator."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#typologicalClassification",
+          "name": "Typological Classification",
+          "description": "Applicable C3Atlas classification.",
+          "authoringGuidance": "Provided by the author or curator. May be assigned or revised after inclusion.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "c3atlas:typologicalClassification",
+          "cardinality": "0..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#curatorialLevel",
+          "name": "Curatorial Level",
+          "description": "Extent of curatorial development.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Basic for a record conforming to this Basic template; refinement is governed by TEMPLATES.md.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "c3atlas:curatorialLevel",
+          "cardinality": "1",
+          "valueRequirements": "An identified C3Atlas vocabulary value. Permitted values: c3atlas:Basic."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#recordStatus",
+          "name": "Record Status",
+          "description": "Administrative status of the Capability Record.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Does not characterize implementation availability, clinical use, or capability quality.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/namespace"
+          ],
+          "about": "c3atlas:recordStatus",
+          "cardinality": "1",
+          "valueRequirements": "An identified C3Atlas vocabulary value. Permitted values: c3atlas:Current or c3atlas:Archived."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#dateCreated",
+          "name": "Date and Time Created",
+          "description": "When the Capability Record was first established.",
+          "authoringGuidance": "Automatically generated or maintained by the system. Automatically assigned once; preserve through subsequent modifications.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "schema:dateCreated",
+          "cardinality": "1",
+          "valueRequirements": "Date and time (xsd:dateTime). ISO 8601 timestamp in UTC."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#dateModified",
+          "name": "Date and Time Last Modified",
+          "description": "When record information content was last changed.",
+          "authoringGuidance": "Automatically generated or maintained by the system. Automatically update only upon information content changes; not routine release publication or reserialization.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "schema:dateModified",
+          "cardinality": "1",
+          "valueRequirements": "Date and time (xsd:dateTime). ISO 8601 timestamp in UTC; not earlier than creation."
+        }
+      ]
+    }
+  ],
+  "exampleOfWork": {
+    "@id": "https://c3atlas.org/template/basic",
+    "@type": "c3atlas:CapabilityRecordTemplate",
+    "name": "C3Atlas Basic Capability Record Template"
+  }
+}
