@@ -16,6 +16,10 @@ The [Software Tools position](../Positions/TOOLS.md) establishes the principles 
 
 User-facing C3Atlas tools should run in ordinary web browsers wherever practicable, without requiring users to install software, configure local development environments, or use command-line interfaces.
 
+### Standalone applications
+
+Each tool provides its own navigation and can be used independently. The [standalone application principle](../Positions/TOOLS.md#23-standalone-application-principle) guides initial tool design. This directory lists available tools for discovery outside the applications.
+
 ### Independent Utilization
 
 C3Atlas tools utilize the same authoritative, independently accessible information artifacts available to other parties.

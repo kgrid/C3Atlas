@@ -1,6 +1,6 @@
 # C3Atlas Template Viewer
 
-Version 0.1.0 · [Open viewer](https://c3atlas.org/Tools/template-viewer/template-viewer.html) · [Specification 0.4](SPECIFICATION.md)
+Version 0.1.0 · [Open viewer](https://c3atlas.org/Tools/template-viewer/template-viewer.html) · [Specification 0.5](SPECIFICATION.md)
 
 The viewer opens a Capability Record template, shows its information requirements, and exports a Markdown derivative. It runs in the browser. It does not edit templates, author records, or determine substantive conformance.
 

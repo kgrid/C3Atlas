@@ -1,6 +1,6 @@
 # C3Atlas Template Viewer — Specification
 
-**Specification Version:** 0.4
+**Specification Version:** 0.5
 
 ## 1. Purpose
 
@@ -154,6 +154,8 @@ The interface must:
 The user interface should remain focused on the substantive information contained in C3Atlas templates rather than unnecessary visual or technical complexity.
 
 ### 5.3 Common C3Atlas User Interface and User Experience Requirements
+
+The viewer follows the [standalone application principle](../../Positions/TOOLS.md#23-standalone-application-principle). Its header offers viewer documentation and, when hosted, **Download Viewer**. Semantic and documentation references remain available as described in Section 4.4.
 
 The Template Viewer must conform to the [C3Atlas User Interface and User Experience Specification](../UIUX.md).
 

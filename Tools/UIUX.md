@@ -34,7 +34,7 @@ Technical implementation details should not unnecessarily intrude upon the user 
 
 ### 4.1 Logo and Wordmark
 
-All C3Atlas tools must use the established C3Atlas logo and wordmark.
+All C3Atlas tools must display the established C3Atlas logo and wordmark as noninteractive branding. Neither should be a link, a control, or a keyboard focus target.
 
 The logo, including its layered atlas imagery, must be maintained as a shared graphical asset. Individual tools must not independently recreate, recolor, or redesign it.
 
@@ -89,7 +89,6 @@ Each C3Atlas tool must provide a recognizable C3Atlas application header contain
 
 - The common C3Atlas logo and wordmark.
 - The name of the individual tool.
-- A readily accessible means of returning to the main C3Atlas website.
 
 Application headers should share common styling and branding while accommodating tool-specific navigation and controls.
 
@@ -97,7 +96,7 @@ Application headers should share common styling and branding while accommodating
 
 C3Atlas tools must provide clear and predictable navigation.
 
-Users should be able to move between a tool, the main C3Atlas website, and the C3Atlas tools directory without having to understand the underlying repository or deployment structure.
+Under the [standalone application principle](../Positions/TOOLS.md#23-standalone-application-principle), navigation initially stays within the current tool. Omit application navigation links to the prototype, the tools directory, and other tools. Users may follow optional references to documentation, source code, and supporting information.
 
 Navigation should make the user's current application and location apparent.
 
@@ -127,7 +126,7 @@ Individual tools may employ different information presentation structures approp
 
 C3Atlas tools should maintain consistent institutional attribution and footer styling.
 
-Where appropriate, the footer should provide access to the C3Atlas website, source repository, tool documentation, and software version information.
+Where appropriate, the footer should identify the software version and provide access to the source repository, tool documentation, and applicable third-party notices.
 
 Institutional identity and attribution must remain consistent with the main C3Atlas website.
 
@@ -145,7 +144,7 @@ Commonly used functions should not be unnecessarily concealed within menus or co
 
 Comparable actions should have comparable names, visual treatments, and interaction behaviors across C3Atlas tools.
 
-These include loading information artifacts, inspecting source representations, downloading files, following documentation references, and returning to the main C3Atlas website.
+These include loading information artifacts, inspecting source representations, downloading files, and following documentation references.
 
 Consistency does not require identical implementations of functionally different interactions.
 

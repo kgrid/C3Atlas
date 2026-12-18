@@ -30,6 +30,14 @@ try {
       w.URL.revokeObjectURL = () => {}
     },
   })
+  const header = dom.window.document.querySelector('header')
+  assert.equal(header.querySelector('.c3-brand').textContent, 'C3Atlas')
+  assert(!header.querySelector('.c3-brand').closest('a,button'))
+  assert.deepEqual([...header.querySelectorAll('a')].map(a => a.textContent.trim()), [
+    'Documentation',
+    'Download Viewer',
+  ])
+  assert(dom.window.document.querySelector('#viewer').hidden)
   assert(!dom.window.document.querySelector('script[src],link[rel=stylesheet],img:not([src^="data:"])'))
   console.log(
     await exercise(

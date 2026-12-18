@@ -19,18 +19,17 @@ Do not maintain copies in individual tool source directories. Verify the generat
 
 ## Direct references
 
-Use the shared stylesheet and favicon in the document head; use the logo in a linked brand header. Production paths are proposed deployment paths, not currently verified deployed resources:
+Use the shared stylesheet and favicon in the document head. Display the logo and wordmark without a hyperlink. The example uses paths relative to the shared resources directory.
 
 ```html
-<link rel="stylesheet" href="/assets/c3atlas.css">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="c3atlas.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <header class="c3-header">
-  <a class="c3-brand" href="/" aria-label="C3Atlas home">
-    <img class="c3-brand-mark" src="/assets/logo.svg" alt="">
+  <span class="c3-brand">
+    <img class="c3-brand-mark" src="logo.svg" alt="">
     <span class="c3-brand-c3">C3</span><span class="c3-brand-atlas">Atlas</span>
-  </a>
+  </span>
   <span class="c3-tool-name">Tool name</span>
-  <nav class="c3-header-nav" aria-label="C3Atlas"><a href="/Tools/">Tools</a></nav>
 </header>
 ```
 

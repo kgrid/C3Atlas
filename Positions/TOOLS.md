@@ -28,7 +28,13 @@ A tool should support local use of the information artifacts it requires. When t
 
 For example, a person with a local copy of the Template Viewer and the applicable template, context, and vocabulary should be able to examine the template and export a human-readable representation while offline. Retrieving a newly published template requires access to its publication location.
 
-### 2.3 Single-file distribution principle
+### 2.3 Standalone application principle
+
+C3Atlas tools are initially developed and distributed as standalone applications. Users should be able to complete each tool’s intended tasks without opening the C3Atlas prototype or another tool.
+
+Common branding, visual conventions, and information artifacts provide consistency across applications. Integration among applications may be introduced in response to demonstrated user needs.
+
+### 2.4 Single-file distribution principle
 
 Wherever practicable, C3Atlas should distribute each browser-based tool as a single, self-contained HTML file that a person can download, retain, and open directly in a browser.
 
@@ -40,7 +46,7 @@ C3Atlas information artifacts remain independently obtainable and separately ver
 
 When single-file distribution is impracticable, the tool specification should explain the constraint and identify the additional resources users need.
 
-### 2.4 Information artifact authority principle
+### 2.5 Information artifact authority principle
 
 C3Atlas information artifacts and their governing specifications establish the meanings, relationships, and requirements that tools interpret and present.
 
@@ -48,7 +54,7 @@ Tools should distinguish information supplied by an artifact from information de
 
 For example, the Template Viewer may derive a required or optional designation from a supplied cardinality. It should display the cardinality and identify the designation as derived. If the cardinality is absent or ambiguous, the viewer should leave requiredness undetermined.
 
-### 2.5 Implementation independence principle
+### 2.6 Implementation independence principle
 
 C3Atlas tools should use the same published information artifacts and documented conventions available to independent developers. A third party should be able to interpret and use an artifact without examining C3Atlas application code or relying on unpublished knowledge.
 
@@ -56,19 +62,19 @@ Tools should accommodate compatible changes in information content without requi
 
 Consistent with the [Computational Capability Identity position](IDENTITY.md), tools that describe a capability should preserve the distinction between what can be computed from what and how a particular implementation performs the computation.
 
-### 2.6 Architectural simplicity principle
+### 2.7 Architectural simplicity principle
 
 C3Atlas should choose the simplest architecture that supports faithful interpretation, accessible interaction, and reliable operation. Additional dependencies and infrastructure should address demonstrated needs.
 
 Simplicity includes the effort required to maintain a tool and to use it independently. For example, incorporating a standards-conforming JSON-LD processor into a distributed application can simplify maintenance and improve semantic accuracy while preserving offline use.
 
-### 2.7 Independent software versioning principle
+### 2.8 Independent software versioning principle
 
 C3Atlas versions each tool independently of the information artifacts it uses and the terminology releases it supports.
 
 Each tool should display its software version and document the information models and representation conventions it supports. When a tool presents a versioned artifact, users should be able to distinguish the artifact's version from the tool's version.
 
-### 2.8 Co-evolution principle
+### 2.9 Co-evolution principle
 
 C3Atlas develops its tools and information architecture together. Practical use of a tool can reveal ambiguity, missing information, unnecessary complexity, or undocumented assumptions in an information model.
 
