@@ -54,7 +54,7 @@ Populating optional Basic information elements does not, by itself, constitute r
 
 ## Initial Basic Capability Record template
 
-The initial Basic Capability Record template comprises thirteen information elements, nine required and four optional.
+The initial Basic Capability Record template comprises thirteen information elements, nine required and three optional.
 
 | Information element | Requirement | Responsibility |
 |---|---|---|
