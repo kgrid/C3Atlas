@@ -1,0 +1,80 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  }
+}
