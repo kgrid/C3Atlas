@@ -1,6 +1,6 @@
 # C3Atlas Template Viewer — Specification
 
-**Specification Version:** 0.3
+**Specification Version:** 0.4
 
 ## 1. Purpose
 
@@ -241,7 +241,7 @@ The initial implementation is acceptable when the following criteria are satisfi
 | AC-12 | The application does not depend on unpublished C3Atlas information or independently maintained template definitions. |
 | AC-13 | The application can be deployed through the existing C3Atlas GitHub Pages environment. |
 | AC-14 | The application conforms to the common C3Atlas User Interface and User Experience Specification and utilizes the shared C3Atlas styling and branding resources. |
-| AC-15 | The hosted entry point and the downloadable `template-viewer.html` are byte-identical outputs of one build. The hosted interface provides a download control. |
+| AC-15 | The hosted viewer and its download control use the same committed `template-viewer.html`. A fresh local build matches the published file byte for byte. |
 | AC-16 | The downloaded file opens directly in an otherwise empty directory with networking disabled and no cached site resources. The shared styling, logo, favicon, and controls work without external requests. |
 | AC-17 | In that offline session, a user can select local template, context, and vocabulary files, inspect the rendered template and local definitions, copy and download the unchanged source, and export faithful Markdown. |
 | AC-18 | An unavailable remote template or documentation resource leaves the current template and local functions usable. The viewer explains network requirements and offers applicable local alternatives. |
@@ -264,16 +264,9 @@ The Template Viewer is maintained within the existing C3Atlas repository.
 | Technical name | `template-viewer` |
 | Source repository | https://github.com/kgrid/C3Atlas |
 | Repository location | `Tools/template-viewer/` |
-| Public application URL | https://c3atlas.org/tools/template-viewer/ |
-| Downloadable application | https://c3atlas.org/tools/template-viewer/template-viewer.html |
+| Public application and download URL | https://c3atlas.org/Tools/template-viewer/template-viewer.html |
 | Shared resource source location | `Tools/shared/` |
 
-The application is built and deployed through GitHub Actions and GitHub Pages in accordance with the general C3Atlas tooling and deployment arrangements.
+Build `template-viewer.html` locally from `template-viewer.template.html`, the application sources, shared resources, and versioned information artifacts. Verify reproducibility and run the tests before committing the completed HTML file alongside its sources. Keep intermediate outputs and installed dependencies out of Git.
 
-Build `template-viewer.html` once. Publish that file under its download name and copy it unchanged to `index.html` in the same public directory. Provide a **Download Viewer** control that saves the named file.
-
-Generated build products must not be committed to the source repository.
-
-Deployment must preserve the existing C3Atlas website, API, and other published information resources.
-
-The deployed application must be directly accessible through its public application URL and ready for utilization through an ordinary web browser.
+GitHub Pages serves the file directly from `main`. The **Download Viewer** control saves that same file. Reserve `index.html` for the root prototype. Publication must preserve the existing website, API, and other published resources.

@@ -1,0 +1,1624 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Template Viewer · C3Atlas</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA0MCA0MCc+PHJlY3Qgd2lkdGg9JzQwJyBoZWlnaHQ9JzQwJyByeD0nOCcgZmlsbD0nIzM1MjA0MScvPjxwYXRoIGQ9J00yMCA2IDM0IDE0IDIwIDIyIDYgMTRaJyBmaWxsPScjZDhjMWYxJy8+PHBhdGggZD0nbTYgMjEgMTQgOCAxNC04TTYgMjhsMTQgOCAxNC04JyBzdHJva2U9JyNiNjhjZGUnIHN0cm9rZS13aWR0aD0nMicgZmlsbD0nbm9uZScvPjwvc3ZnPgo=">
+<style>/* C3Atlas shared UI resources — 0.1
+   Governing specification: Tools/UIUX.md
+   Derived from effective styles in the prototype index.html (2026-12-17).
+   Public deployment: /assets/c3atlas.css
+   No application-specific layouts or workflows are imposed. */
+:root {
+  color-scheme: light;
+  --c3-header: #352041;
+  --c3-nav: #2c1939;
+  --c3-primary: #7040aa;
+  --c3-accent: #a67bce;
+  --c3-ink: #2d2438;
+  --c3-muted: #6e637a;
+  --c3-line: #e7e0ed;
+  --c3-pale: #f6f3fa;
+  --c3-white: #ffffff;
+  --c3-footer: #242424;
+  --c3-on-header: #e4d4f0;
+  --c3-primary-hover: #5e318f;
+  --c3-control-border: #8b799c;
+  --c3-focus: #7040aa;
+  --c3-error: #9c2639;
+  --c3-warning: #78520e;
+  --c3-success: #26634a;
+  --c3-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --c3-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --c3-radius: 7px;
+  --c3-gap: 16px;
+  --c3-gutter: 36px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--c3-white); color: var(--c3-ink); font: 400 16px/1.5 var(--c3-font); }
+button, input, select, textarea { font: inherit; }
+a { color: var(--c3-primary); text-underline-offset: .16em; }
+a:hover { color: var(--c3-primary-hover); }
+:focus-visible { outline: 3px solid var(--c3-focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3 { line-height: 1.25; overflow-wrap: anywhere; }
+h1 { font-size: 28px; font-weight: 550; letter-spacing: -.75px; margin: 0 0 8px; }
+h2 { font-size: 23px; font-weight: 550; letter-spacing: -.5px; margin: 0 0 12px; }
+h3 { font-size: 16px; font-weight: 650; margin: 0 0 8px; }
+p { margin: 0 0 1em; }
+code, pre, .c3-identifier { font-family: var(--c3-mono); font-variant-numeric: tabular-nums; }
+.c3-identifier { color: var(--c3-primary); font-size: .875rem; overflow-wrap: anywhere; }
+pre { padding: 16px; background: var(--c3-pale); border: 1px solid var(--c3-line); border-radius: var(--c3-radius); overflow: auto; font-size: .875rem; }
+.c3-muted { color: var(--c3-muted); font-size: .875rem; }
+.c3-eyebrow { color: #80529e; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .16em; margin: 0 0 10px; }
+.c3-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.c3-skip { position: fixed; top: 8px; left: 8px; transform: translateY(-200%); background: white; padding: 12px; z-index: 100; }
+.c3-skip:focus { transform: none; }
+/* Shared chrome. The mark is the original prototype SVG; the wordmark
+   retains the original live-text treatment, including system font. */
+.c3-header { min-height: 88px; background: var(--c3-header); color: white; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 25px; padding: 16px 32px; }
+.c3-brand { display: inline-flex; flex: 0 0 auto; align-items: center; text-decoration: none; color: white; font-size: 35px; letter-spacing: -1.6px; line-height: 1; white-space: nowrap; }
+.c3-brand:hover { color: white; text-decoration: none; }
+.c3-brand-mark { width: 39px; height: 39px; margin-right: 13px; flex-shrink: 0; }
+.c3-brand-c3 { font-weight: 800; letter-spacing: -1.8px; color: white; }
+.c3-brand-atlas { font-weight: 450; letter-spacing: -1.3px; color: var(--c3-on-header); }
+.c3-tool-name { border-left: 1px solid #ffffff26; padding-left: 25px; color: var(--c3-on-header); font-size: 16px; font-weight: 450; letter-spacing: .01em; }
+.c3-header-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 14px; }
+.c3-header a:not(.c3-brand) { color: var(--c3-on-header); }
+.c3-header :focus-visible, .c3-nav :focus-visible, .c3-footer :focus-visible { outline-color: white; }
+.c3-nav { background: var(--c3-nav); color: var(--c3-on-header); padding: 12px var(--c3-gutter); display: flex; flex-wrap: wrap; gap: 12px 20px; }
+.c3-nav a { color: var(--c3-on-header); }
+.c3-nav [aria-current="page"] { color: white; font-weight: 650; text-decoration-thickness: 2px; }
+.c3-footer { background: var(--c3-footer); color: #c7c7c7; border-top: 1px solid #3d3d3d; font-size: 13px; line-height: 1.7; padding: 14px var(--c3-gutter); }
+.c3-footer a { color: #ccc; }
+.c3-footer a:hover { color: white; }
+.c3-footer h2 { color: #f5f5f5; }
+.c3-footer h3 { color: #f1f1f1; font-size: 12px; }
+.c3-footer p:last-child { margin-bottom: 0; }
+/* Opt-in surfaces and controls; tool-specific CSS owns placement. */
+.c3-panel { border: 1px solid var(--c3-line); border-radius: var(--c3-radius); padding: 16px; min-width: 0; }
+.c3-surface { background: var(--c3-pale); }
+.c3-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.c3-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 15px; border: 1px solid var(--c3-control-border); border-radius: var(--c3-radius); background: white; color: var(--c3-primary); font-weight: 550; letter-spacing: .015em; text-decoration: none; cursor: pointer; text-align: center; }
+.c3-button:hover { background: #f6f1fa; color: var(--c3-primary-hover); }
+.c3-button--primary { background: var(--c3-primary); border-color: var(--c3-primary); color: white; padding: 11px 24px; box-shadow: 0 2px 3px #35204112; }
+.c3-button--primary:hover { background: var(--c3-primary-hover); color: white; border-color: var(--c3-primary-hover); }
+.c3-button:disabled { opacity: .55; cursor: not-allowed; }
+.c3-field { display: grid; gap: 6px; min-width: 0; }
+.c3-field label, .c3-label { font-weight: 550; font-size: 14px; }
+.c3-input { background: white; color: var(--c3-ink); border: 1px solid var(--c3-control-border); border-radius: var(--c3-radius); padding: 10px 12px; min-height: 44px; width: 100%; min-width: 0; }
+.c3-input:focus { border-color: var(--c3-primary); }
+.c3-input[aria-invalid="true"] { border-color: var(--c3-error); }
+.c3-input::file-selector-button { font: inherit; color: var(--c3-primary); background: var(--c3-pale); border: 1px solid var(--c3-control-border); border-radius: 5px; padding: 5px 10px; margin-right: 10px; cursor: pointer; }
+.c3-table-scroll { overflow-x: auto; }
+.c3-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.c3-table th { font-size: 12px; font-weight: 550; letter-spacing: .025em; color: var(--c3-muted); padding: 15px 14px; border-bottom: 2px solid #d8cfe3; }
+.c3-table td { padding: 17px 14px; border-bottom: 1px solid var(--c3-line); vertical-align: top; overflow-wrap: anywhere; }
+.c3-table tbody tr:hover { background: #faf8fd; }
+.c3-details { border: 1px solid var(--c3-line); border-radius: var(--c3-radius); padding: 0 16px; }
+.c3-details summary { cursor: pointer; padding: 15px 0; font-weight: 550; }
+.c3-details summary::marker { color: #80529e; }
+.c3-details[open] > summary { margin-bottom: 8px; border-bottom: 1px solid var(--c3-line); }
+.c3-details > :last-child:not(summary) { margin-bottom: 16px; }
+.c3-dialog { color: var(--c3-ink); border: 1px solid var(--c3-line); border-radius: var(--c3-radius); padding: 24px; max-width: min(600px, calc(100% - 32px)); }
+.c3-dialog::backdrop { background: #1a0d2b70; }
+.c3-status { border-left: 3px solid var(--c3-primary); background: var(--c3-pale); padding: 12px 16px; overflow-wrap: anywhere; }
+.c3-status--error { border-color: var(--c3-error); color: var(--c3-error); background: #fff3f4; }
+.c3-status--warning { border-color: var(--c3-warning); color: var(--c3-warning); background: #fff8e8; }
+.c3-status--success { border-color: var(--c3-success); color: var(--c3-success); background: #eff8f2; }
+.c3-status p:last-child { margin-bottom: 0; }
+@media (max-width: 900px) { :root { --c3-gutter: 24px; } }
+@media (max-width: 600px) {
+  :root { --c3-gutter: 18px; }
+  .c3-header { min-height: 74px; padding: 16px 18px; gap: 12px 15px; }
+  .c3-brand { font-size: 29px; }
+  .c3-brand-mark { width: 31px; height: 31px; margin-right: 9px; }
+  .c3-brand-c3 { letter-spacing: -1.4px; }
+  .c3-brand-atlas { letter-spacing: -1px; }
+  .c3-tool-name { border: 0; padding-left: 0; }
+  .c3-header-nav { margin-left: 0; width: 100%; }
+  h1 { font-size: 23px; } h2 { font-size: 20px; }
+  .c3-table td, .c3-table th { padding: 12px 8px; }
+}
+@media (prefers-reduced-motion: no-preference) { .c3-button, a { transition: background .12s, color .12s; } }
+@media (forced-colors: active) { .c3-button, .c3-input, .c3-panel, .c3-status { border: 1px solid CanvasText; } :focus-visible { outline-color: Highlight; } }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.wrap {
+  width: min(1120px, 100% - 2 * var(--c3-gutter));
+  margin: auto;
+}
+main.wrap {
+  flex: 1;
+  margin: 32px auto 48px;
+  overflow-wrap: anywhere;
+}
+button:not(.c3-button),
+#viewer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 550;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--c3-primary);
+  padding: 8px 0;
+}
+button:not(.c3-button):hover,
+summary:hover {
+  color: var(--c3-primary-hover);
+  text-decoration: underline;
+}
+svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.c3-header-nav {
+  gap: 24px;
+}
+.c3-header-nav a {
+  text-decoration: none;
+}
+.c3-header-nav a:hover {
+  text-decoration: underline;
+}
+#viewer {
+  color: white;
+  padding: 8px 14px;
+  border: 1px solid #ffffff65;
+  border-radius: var(--c3-radius);
+}
+#viewer:hover {
+  background: #ffffff12;
+}
+.bar,
+.groupTitle,
+.item[open] > summary,
+.item > summary:hover {
+  background: var(--c3-pale);
+}
+.bar {
+  border-bottom: 1px solid var(--c3-line);
+}
+.controls,
+.tabs,
+.stats,
+.headline,
+.c3-footer .wrap,
+.groupTitle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+.controls {
+  padding: 9px 0;
+}
+.controls button:last-child,
+.tabs button:last-child,
+.c3-footer span + span {
+  margin-left: auto;
+}
+.headline {
+  justify-content: space-between;
+}
+.headline > div {
+  flex: 1 1 480px;
+  min-width: 0;
+}
+.stats {
+  color: var(--c3-muted);
+  font-size: 14px;
+  gap: 8px 20px;
+}
+.stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.stats span + span:before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--c3-primary);
+  border-radius: 50%;
+}
+.stats .optional:before {
+  background: white;
+  border: 1px solid var(--c3-muted);
+}
+.stats .unknown:before {
+  background: var(--c3-warning);
+}
+#export {
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+}
+#meta {
+  margin: 12px 0 18px;
+  font-size: 14px;
+  color: var(--c3-primary);
+  font-weight: 550;
+}
+.tabs {
+  border-bottom: 1px solid var(--c3-line);
+  margin-bottom: 22px;
+  gap: 18px;
+}
+.tabs button[aria-pressed] {
+  color: var(--c3-muted);
+  padding: 12px 6px;
+  border-bottom: 3px solid transparent;
+}
+.tabs button[aria-pressed='true'] {
+  color: var(--c3-primary);
+  border-color: currentColor;
+}
+.group {
+  border: 1px solid var(--c3-line);
+  border-radius: 9px;
+  margin-bottom: 22px;
+}
+.group .group {
+  margin: 12px;
+}
+.groupTitle {
+  padding: 14px 20px;
+  gap: 12px;
+  border-radius: 9px 9px 0 0;
+}
+.groupTitle h2 {
+  font-size: 17px;
+  letter-spacing: -0.2px;
+  font-weight: 650;
+  margin: 0;
+  flex: 1 1 240px;
+}
+.groupTitle svg {
+  color: var(--c3-primary);
+  width: 21px;
+  height: 21px;
+}
+.groupTitle button {
+  font-size: 13px;
+}
+.columns,
+.item > summary {
+  display: grid;
+  grid-template-columns: 24px 1fr 18% 16%;
+  align-items: center;
+  padding: 0 20px;
+  border-top: 1px solid var(--c3-line);
+}
+.columns {
+  font-size: 12px;
+  color: var(--c3-muted);
+  padding-block: 9px;
+  font-weight: 550;
+}
+.item > summary {
+  min-height: 52px;
+  padding-block: 10px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.item > summary::-webkit-details-marker {
+  display: none;
+}
+.item > summary svg {
+  color: var(--c3-primary);
+}
+.item[open] > summary svg {
+  transform: rotate(90deg);
+}
+.item code {
+  font-size: 14px;
+}
+.badge {
+  justify-self: start;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #eee5fa;
+  color: #603494;
+}
+.Optional {
+  background: #f1f1f4;
+  color: #565264;
+}
+.Undetermined {
+  background: #fff5df;
+  color: var(--c3-warning);
+}
+.body {
+  font-weight: 400;
+  color: var(--c3-ink);
+  padding: 16px 44px;
+  background: #fcfbfe;
+  border-top: 1px solid var(--c3-line);
+  font-size: 14px;
+}
+dl {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 10px 18px;
+}
+dt {
+  font-weight: 600;
+}
+dd {
+  margin: 0;
+  min-width: 0;
+  white-space: pre-wrap;
+}
+dd + dd {
+  margin-top: 5px;
+}
+#notice:not(:empty),
+#warning {
+  margin-bottom: 18px;
+}
+#groups > p {
+  font-size: 13px;
+}
+dialog {
+  overflow-wrap: anywhere;
+}
+dialog .c3-field,
+dialog .c3-actions {
+  margin-top: 18px;
+}
+dialog pre {
+  white-space: pre-wrap;
+}
+#resources {
+  font-size: 13px;
+}
+.c3-footer {
+  padding-inline: 0;
+}
+.c3-footer button:not(.c3-button) {
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+}
+@media (max-width: 720px) {
+  .controls,
+  .tabs,
+  .c3-header-nav {
+    gap: 6px 14px;
+  }
+  .controls button:last-child,
+  .c3-footer span + span {
+    margin-left: 0;
+  }
+  .columns {
+    display: none;
+  }
+  .item > summary {
+    grid-template-columns: 22px 62px 1fr;
+    gap: 5px;
+    padding: 12px;
+  }
+  .item > summary span:first-of-type {
+    grid-column: 2/-1;
+  }
+  .item code {
+    grid-column: 2;
+  }
+  .body {
+    padding: 12px;
+  }
+  dl {
+    display: block;
+  }
+  dt:not(:first-child) {
+    margin-top: 12px;
+  }
+  .groupTitle {
+    padding: 12px;
+    gap: 6px;
+  }
+  .groupTitle h2 {
+    font-size: 16px;
+    flex-basis: 160px;
+  }
+  .tabs button:not(.c3-button) {
+    font-size: 13px;
+    padding-inline: 0;
+  }
+  .tabs svg {
+    display: none;
+  }
+  .stats {
+    gap: 6px 12px;
+  }
+  #viewer {
+    padding: 6px;
+  }
+  .c3-header-nav a,
+  #viewer {
+    font-size: 12px;
+  }
+}
+dd ul {
+  margin: 0;
+  padding-left: 18px;
+}
+dd summary {
+  color: var(--c3-primary);
+  margin: 6px 0;
+}
+dd dl {
+  display: block;
+  padding: 10px 12px;
+  border-left: 2px solid var(--c3-accent);
+}
+dd dl dt:not(:first-child) {
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px 12px;
+  }
+  .controls button:not(.c3-button) {
+    justify-content: flex-start;
+    font-size: 13px;
+  }
+  main.wrap {
+    margin-top: 20px;
+  }
+  .groupTitle h2 {
+    font-size: 15px;
+  }
+  .groupTitle button:not(.c3-button) {
+    font-size: 12px;
+  }
+}
+@media (min-width: 440px) and (max-width: 720px) {
+  .item > summary {
+    grid-template-columns: 20px 1fr 50px 94px;
+    gap: 4px;
+  }
+  .item > summary span:first-of-type,
+  .item code {
+    grid-column: auto;
+  }
+}
+.path {
+  text-transform: none;
+  letter-spacing: normal;
+}
+</style>
+</head><body>
+<a class="c3-skip" href="#main">Skip to template</a>
+<header class="c3-header">
+<a class="c3-brand" href="https://c3atlas.org/" aria-label="C3Atlas home"><img class="c3-brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KICA8dGl0bGU+QzNBdGxhcyBsYXllcmVkIGF0bGFzIG1hcms8L3RpdGxlPgogIDxwYXRoIGQ9Ik0yMCAzIDM2IDEyIDIwIDIxIDQgMTJaIiBmaWxsPSIjZDhjMWYxIi8+CiAgPHBhdGggZD0ibTQgMTkgMTYgOSAxNi05IiBzdHJva2U9IiNiNjhjZGUiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Im00IDI3IDE2IDkgMTYtOSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMjAgMTN2MjIiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxLjUiIG9wYWNpdHk9Ii41Ii8+Cjwvc3ZnPgo=" alt=""><span class="c3-brand-c3">C3</span><span class="c3-brand-atlas">Atlas</span></a>
+<span class="c3-tool-name">Template Viewer</span>
+<nav class="c3-header-nav" aria-label="Resources">
+<a href="https://github.com/kgrid/C3Atlas/tree/main/Tools">Tools</a>
+<a href="https://github.com/kgrid/C3Atlas/tree/main/Tools/template-viewer">Documentation</a>
+<a id="viewer" href="template-viewer.html" download="template-viewer.html" data-icon="download">Download Viewer</a>
+</nav></header>
+<div class="bar"><div class="wrap controls">
+<button id="open" data-icon="folder">Open file</button>
+<input hidden type="file" id="file" accept=".json,.jsonld,application/ld+json,application/json" aria-label="Template file">
+<button data-dialog="remote" data-icon="link">Load URL</button>
+<button data-dialog="support" data-icon="layers">Supporting files</button>
+<button id="reset" data-icon="book" title="Restore the bundled Basic template, vocabulary, and context">Bundled template</button>
+</div></div>
+<main id="main" class="wrap" tabindex="-1">
+<div id="notice" role="status" aria-live="polite"></div>
+<div id="warning" class="c3-status c3-status--warning" hidden></div>
+<div id="content" hidden>
+<div class="headline"><div>
+<div class="c3-eyebrow" id="edition"></div>
+<h1 id="title"></h1>
+<div class="stats" id="stats"></div>
+</div><button id="export" class="c3-button c3-button--primary" data-icon="download">Export Markdown</button></div>
+<details id="meta"><summary>Template details</summary><div class="body"></div></details>
+<div class="tabs">
+<button aria-pressed="true" id="render" data-icon="layout">Template</button>
+<button aria-pressed="false" id="json" data-icon="code">JSON-LD</button>
+<button id="toggle" data-icon="expand">Expand all</button>
+</div>
+<section id="groups" aria-label="Information elements"></section>
+<section id="source" hidden aria-label="Original JSON-LD">
+<div class="c3-actions"><button id="copy" class="c3-button">Copy source</button><button id="save" class="c3-button">Download JSON-LD</button></div>
+<pre tabindex="0" id="raw"></pre></section>
+</div>
+</main>
+<footer class="c3-footer"><div class="wrap">
+<span><a href="https://knowledge-systems.lab.medicine.umich.edu/">Knowledge Systems Lab</a> · University of Michigan</span>
+<span id="release"></span><a href="https://github.com/kgrid/C3Atlas">Repository</a><button data-dialog="licenses">Licenses</button>
+</div></footer>
+<dialog aria-label="Load template from URL" id="remote" class="c3-dialog"><form>
+<h2>Load template from URL</h2>
+<p class="c3-muted">Requires a network connection and a server that allows browser access. You can also download a template and open it locally.</p>
+<label class="c3-field">Template URL<input type="url" id="url" required placeholder="https://" class="c3-input"></label>
+<button type="button" id="published">Use the repository’s Basic 0.6 URL</button>
+<div class="c3-actions"><button class="c3-button c3-button--primary">Load template</button><button type="button" class="cancel">Cancel</button></div>
+</form></dialog>
+<dialog class="c3-dialog" aria-label="Supporting files" id="support"><form>
+<h2>Supporting files</h2>
+<p class="c3-muted">Local files stay in this browser session. A context file resolves the specified reference. Inline contexts always apply directly. Select files before opening a template that needs them.</p>
+<div id="resources"></div>
+<label class="c3-field">Vocabulary file<input id="vocab" type="file" class="c3-input"></label>
+<label class="c3-field">Context file<input id="context" type="file" class="c3-input"></label>
+<label class="c3-field">Context reference in the template<input id="uri" type="url" required class="c3-input"></label>
+<div class="c3-actions"><button class="c3-button c3-button--primary">Apply files</button><button type="button" class="cancel">Cancel</button></div>
+</form></dialog>
+<dialog aria-label="Software licenses" id="licenses" class="c3-dialog"><h2>Software licenses</h2><button class="cancel">Close</button><pre>rdf-canonize
+New BSD License (3-clause)
+Copyright (c) 2016-2021, Digital Bazaar, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of Digital Bazaar, Inc. nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL DIGITAL BAZAAR BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+setimmediate
+Copyright (c) 2012 Barnesandnoble.com, llc, Donavon West, and Domenic Denicola
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+
+jsonld
+You may use the jsonld.js project under the terms of the BSD License. 
+
+You are free to use this project in commercial projects as long as the 
+copyright header is left intact.
+
+If you are a commercial entity and use this set of libraries in your
+commercial software then reasonable payment to Digital Bazaar, if you can
+afford it, is not required but is expected and would be appreciated. If this
+library saves you time, then it's saving you money. The cost of developing
+JSON-LD was on the order of several months of work and tens of
+thousands of dollars. We are attempting to strike a balance between helping
+the development community while not being taken advantage of by lucrative
+commercial entities for our efforts.
+
+-------------------------------------------------------------------------------
+New BSD License (3-clause)
+Copyright (c) 2010, Digital Bazaar, Inc.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+    * Redistributions of source code must retain the above copyright
+      notice, this list of conditions and the following disclaimer.
+    * Redistributions in binary form must reproduce the above copyright
+      notice, this list of conditions and the following disclaimer in the
+      documentation and/or other materials provided with the distribution.
+    * Neither the name of Digital Bazaar, Inc. nor the
+      names of its contributors may be used to endorse or promote products
+      derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL DIGITAL BAZAAR BE LIABLE FOR ANY
+DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
+LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
+ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+yallist
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+lru-cache
+The ISC License
+
+Copyright (c) Isaac Z. Schlueter and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
+IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+
+canonicalize
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+</pre></dialog>
+<script>"use strict";(()=>{var na=Object.create;var Fn=Object.defineProperty;var ia=Object.getOwnPropertyDescriptor;var ra=Object.getOwnPropertyNames;var aa=Object.getPrototypeOf,sa=Object.prototype.hasOwnProperty;var oa=(e,t,n)=>()=>{if(n)throw n[0];try{return e&&(t=e(e=0)),t}catch(i){throw n=[i],i}};var R=(e,t)=>()=>{try{return t||e((t={exports:{}}).exports,t),t.exports}catch(n){throw t=0,n}};var la=(e,t,n,i)=>{if(t&&typeof t=="object"||typeof t=="function")for(let a of ra(t))!sa.call(e,a)&&a!==n&&Fn(e,a,{get:()=>t[a],enumerable:!(i=ia(t,a))||i.enumerable});return e};var ca=(e,t,n)=>(n=e!=null?na(aa(e)):{},la(t||!e||!e.__esModule?Fn(n,"default",{value:e,enumerable:!0}):n,e));var O,I=oa(()=>{O={version:"0.1.0",template:{path:"Templates/Basic/0.6/template.jsonld",text:`{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  },
+  "@id": "https://c3atlas.org/template/basic/0.6",
+  "@type": "c3atlas:TemplateVersion",
+  "name": "C3Atlas Basic Capability Record Template",
+  "version": "0.6",
+  "description": "Experimental Basic template containing all twelve established information elements. Cardinality uses 1 (exactly one), 0..1 (optional single), 1..* (one or more), or 0..* (zero or more). Counts refer to information values (list entries for CIS and CRS), not RDF triples. Nonempty intelligible text is required wherever a text value is supplied. Two explicitly identified groups distinguish specifications for computational capabilities from specifications for Capability Records; each group has an about relationship to the applicable class. Representation metadata (@id, @type, about and conformsToTemplate) connects distinct resources and is not additional substantive authoring content. Capability and record IRIs are derived from the same canonical code. A Basic Capability Record must satisfy the inclusion policy; structural conformance alone does not establish eligibility. Individual information element specifications retain their identifiers and documentation relationships without a separate C3Atlas class declaration.",
+  "isBasedOn": [
+    "https://c3atlas.org/position/templates",
+    "https://c3atlas.org/position/identity",
+    "https://c3atlas.org/position/inclusion",
+    "https://c3atlas.org/position/namespace"
+  ],
+  "curatorialLevel": "c3atlas:Basic",
+  "hasPart": [
+    {
+      "@id": "https://c3atlas.org/template/basic/0.6#capabilityElements",
+      "@type": "schema:CreativeWork",
+      "name": "Computational Capability information elements",
+      "about": "c3atlas:ComputationalCapability",
+      "hasPart": [
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityIdentifier",
+          "name": "Capability Identifier",
+          "description": "Assigned canonical C3Atlas code.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Derive capability and record IRIs from the assigned code; never reassign it.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/numbering",
+            "https://c3atlas.org/position/namespace",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "schema:identifier",
+          "cardinality": "1",
+          "valueRequirements": "Nonempty intelligible text. The canonical code MUST satisfy NUMBERING.md version 1.1, including format, numeric range, check digit, uniqueness, and assignment under C3Atlas authority."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityName",
+          "name": "Capability Name",
+          "description": "Human-understandable name of the capability.",
+          "authoringGuidance": "Provided by the author or curator. Accurately characterize the capability; be reasonably understandable to a general adult audience and consistent with the CIS and CRS.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "schema:name",
+          "cardinality": "1",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#capabilityDefinition",
+          "name": "Capability Definition",
+          "description": "Additional description of the informational transformation.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:capabilityDefinition",
+          "cardinality": "0..1",
+          "valueRequirements": "Nonempty intelligible text.",
+          "authoringGuidance": "Provided by the author or curator."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#cis",
+          "name": "Computational Input Specification (CIS)",
+          "description": "List of kinds of computational input information.",
+          "authoringGuidance": "Provided by the author or curator. Describe each input in intelligible text; cryptic descriptions are prohibited. Together with the CRS, establish distinct capability identity. Describe information, not software parameters. External terminology tagging may be addressed separately; do not introduce C3Atlas domain definitions.",
+          "examples": [
+            "Patient age",
+            "Patient sex",
+            "Serum creatinine concentration"
+          ],
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:computationalInputSpecification",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#crs",
+          "name": "Computational Result Specification (CRS)",
+          "description": "List of kinds of computational result information.",
+          "authoringGuidance": "Provided by the author or curator. Describe each result in intelligible text; cryptic descriptions are prohibited. Together with the CIS, establish distinct capability identity. Do not include software execution status as a clinical result.",
+          "examples": [
+            "Estimated glomerular filtration rate indexed to a body surface area of 1.73 square meters"
+          ],
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/identity"
+          ],
+          "about": "c3atlas:computationalResultSpecification",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        }
+      ]
+    },
+    {
+      "@id": "https://c3atlas.org/template/basic/0.6#recordElements",
+      "@type": "schema:CreativeWork",
+      "name": "Capability Record information elements",
+      "about": "c3atlas:CapabilityRecord",
+      "hasPart": [
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#evidenceOfRealization",
+          "name": "Evidence of Realization",
+          "description": "Credible documentation of actual computational realization.",
+          "authoringGuidance": "Provided by the author or curator. A single credible reference, brief narrative account, or both is sufficient. Electronic resolvability is not required. Do not infer scientific validity or current availability. Historical realization dates may be included when known and relevant.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "c3atlas:evidenceOfRealization",
+          "cardinality": "1..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#knowledgeBasis",
+          "name": "Knowledge Basis",
+          "description": "Documentation of knowledge underlying the computation or interpretation of results.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/inclusion"
+          ],
+          "about": "c3atlas:knowledgeBasis",
+          "cardinality": "0..*",
+          "valueRequirements": "Nonempty intelligible text.",
+          "authoringGuidance": "Provided by the author or curator."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#typologicalClassification",
+          "name": "Typological Classification",
+          "description": "Applicable C3Atlas classification.",
+          "authoringGuidance": "Provided by the author or curator. May be assigned or revised after inclusion.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "c3atlas:typologicalClassification",
+          "cardinality": "0..*",
+          "valueRequirements": "Nonempty intelligible text."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#curatorialLevel",
+          "name": "Curatorial Level",
+          "description": "Extent of curatorial development.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Basic for a record conforming to this Basic template; refinement is governed by TEMPLATES.md.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "c3atlas:curatorialLevel",
+          "cardinality": "1",
+          "valueRequirements": "An identified C3Atlas vocabulary value. Permitted values: c3atlas:Basic."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#recordStatus",
+          "name": "Record Status",
+          "description": "Administrative status of the Capability Record.",
+          "authoringGuidance": "Assigned under C3Atlas authority. Does not characterize implementation availability, clinical use, or capability quality.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates",
+            "https://c3atlas.org/position/namespace"
+          ],
+          "about": "c3atlas:recordStatus",
+          "cardinality": "1",
+          "valueRequirements": "An identified C3Atlas vocabulary value. Permitted values: c3atlas:Current or c3atlas:Archived."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#dateCreated",
+          "name": "Date and Time Created",
+          "description": "When the Capability Record was first established.",
+          "authoringGuidance": "Automatically generated or maintained by the system. Automatically assigned once; preserve through subsequent modifications.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "schema:dateCreated",
+          "cardinality": "1",
+          "valueRequirements": "Date and time (xsd:dateTime). ISO 8601 timestamp in UTC."
+        },
+        {
+          "@id": "https://c3atlas.org/template/basic/0.6#dateModified",
+          "name": "Date and Time Last Modified",
+          "description": "When record information content was last changed.",
+          "authoringGuidance": "Automatically generated or maintained by the system. Automatically update only upon information content changes; not routine release publication or reserialization.",
+          "isBasedOn": [
+            "https://c3atlas.org/position/templates"
+          ],
+          "about": "schema:dateModified",
+          "cardinality": "1",
+          "valueRequirements": "Date and time (xsd:dateTime). ISO 8601 timestamp in UTC; not earlier than creation."
+        }
+      ]
+    }
+  ],
+  "exampleOfWork": {
+    "@id": "https://c3atlas.org/template/basic",
+    "@type": "c3atlas:CapabilityRecordTemplate",
+    "name": "C3Atlas Basic Capability Record Template"
+  }
+}
+`},context:{path:"Contexts/0.6/context.jsonld",text:`{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  }
+}
+`},vocabulary:{path:"Vocabulary/0.6/vocabulary.jsonld",text:`{
+  "@context": {
+    "@version": 1.1,
+    "c3atlas": "https://c3atlas.org/vocabulary/",
+    "schema": "https://schema.org/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "description": "schema:description",
+    "identifier": "schema:identifier",
+    "version": "schema:version",
+    "dateCreated": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "dateModified": {
+      "@id": "schema:dateModified",
+      "@type": "xsd:dateTime"
+    },
+    "capabilityDefinition": "c3atlas:capabilityDefinition",
+    "knowledgeBasis": {
+      "@id": "c3atlas:knowledgeBasis",
+      "@container": "@set"
+    },
+    "typologicalClassification": {
+      "@id": "c3atlas:typologicalClassification",
+      "@container": "@set"
+    },
+    "evidenceOfRealization": {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@container": "@set"
+    },
+    "authoringGuidance": "c3atlas:authoringGuidance",
+    "examples": {
+      "@id": "c3atlas:examples",
+      "@container": "@set"
+    },
+    "cis": {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@container": "@list"
+    },
+    "crs": {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@container": "@list"
+    },
+    "curatorialLevel": {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "@id"
+    },
+    "recordStatus": {
+      "@id": "c3atlas:recordStatus",
+      "@type": "@id"
+    },
+    "conformsToTemplate": {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "@id"
+    },
+    "isBasedOn": {
+      "@id": "schema:isBasedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "hasPart": {
+      "@id": "schema:hasPart",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "about": {
+      "@id": "schema:about",
+      "@type": "@id"
+    },
+    "cardinality": "c3atlas:cardinality",
+    "valueRequirements": "c3atlas:valueRequirements",
+    "exampleOfWork": {
+      "@id": "schema:exampleOfWork",
+      "@type": "@id"
+    }
+  },
+  "@id": "https://c3atlas.org/vocabulary/",
+  "@type": "schema:DefinedTermSet",
+  "name": "C3Atlas Minimum Vocabulary",
+  "version": "0.6",
+  "description": "Experimental infrastructural vocabulary for the Basic Capability Record template. No domain terms for individual computational inputs or results are defined. schema:isBasedOn identifies documentation supporting vocabulary definitions and template requirements; draft sources indicate terms proposed during artifact development. Version 0.3 consolidates template requirements and uses Schema.org relationships for template composition and subject references. Version 0.4 removes the separate Information Element Specification class while retaining the individual specifications in templates, and revises two class definitions. Version 0.5 removes Date of Documented Realization as a separate information element. Version 0.6 replaces three specialized relationships with Schema.org properties: about, exampleOfWork, and isBasedOn.",
+  "@graph": [
+    {
+      "@id": "c3atlas:ComputationalCapability",
+      "@type": "rdfs:Class",
+      "name": "Computational Capability",
+      "description": "An ability to produce specified kinds of clinically meaningful information from specified kinds of input information, independently of the computational method employed.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity"
+      ]
+    },
+    {
+      "@id": "c3atlas:CapabilityRecord",
+      "@type": "rdfs:Class",
+      "name": "Capability Record",
+      "description": "A C3Atlas information artifact documenting an identified clinical computational capability.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:CapabilityRecordTemplate",
+      "@type": "rdfs:Class",
+      "name": "Capability Record Template",
+      "description": "A reusable specification of the information found in Capability Records.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:TemplateVersion",
+      "@type": "rdfs:Class",
+      "name": "Template Version",
+      "description": "A particular version of a Capability Record template.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/namespace",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:capabilityDefinition",
+      "@type": "rdf:Property",
+      "name": "Capability Definition",
+      "description": "A description of the informational transformation represented by a computational capability.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:computationalInputSpecification",
+      "@type": "rdf:Property",
+      "name": "Computational Input Specification",
+      "description": "Specification of the kinds of input information from which a computational capability produces its results.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:computationalResultSpecification",
+      "@type": "rdf:Property",
+      "name": "Computational Result Specification",
+      "description": "Specification of the kinds of information a computational capability can produce.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/identity",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:evidenceOfRealization",
+      "@type": "rdf:Property",
+      "name": "Evidence of Realization",
+      "description": "Documentation substantiating actual computational realization of the specified informational transformation.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/inclusion",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:knowledgeBasis",
+      "@type": "rdf:Property",
+      "name": "Knowledge Basis",
+      "description": "Documentation of knowledge underlying production or interpretation of computational results.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/inclusion",
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:typologicalClassification",
+      "@type": "rdf:Property",
+      "name": "Typological Classification",
+      "description": "Assignment of a computational capability to applicable C3Atlas typological categories.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:curatorialLevel",
+      "@type": "rdf:Property",
+      "name": "Curatorial Level",
+      "description": "Designation of the extent of curatorial development of a Capability Record, or the curatorial level addressed by a template version.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:recordStatus",
+      "@type": "rdf:Property",
+      "name": "Record Status",
+      "description": "Administrative status of a Capability Record, not the status of the capability or its implementations.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:authoringGuidance",
+      "@type": "rdf:Property",
+      "name": "Authoring Guidance",
+      "description": "Instructions concerning provision or maintenance of information not fully expressed by structural constraints.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:examples",
+      "@type": "rdf:Property",
+      "name": "Examples",
+      "description": "Illustrative textual examples of permissible information content.",
+      "isBasedOn": [
+        "https://c3atlas.org/template/basic/0.1"
+      ]
+    },
+    {
+      "@id": "c3atlas:conformsToTemplate",
+      "@type": "rdf:Property",
+      "name": "Conforms to Template",
+      "description": "Identifies the particular template version to which a Capability Record conforms.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:Basic",
+      "@type": "schema:DefinedTerm",
+      "name": "Basic",
+      "description": "Curatorial level satisfying Basic information requirements without requiring refinement.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:Refined",
+      "@type": "schema:DefinedTerm",
+      "name": "Refined",
+      "description": "Curatorial level indicating that at least one Refined specification has been satisfied or an exclusive Refined element populated.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates"
+      ]
+    },
+    {
+      "@id": "c3atlas:Current",
+      "@type": "schema:DefinedTerm",
+      "name": "Current",
+      "description": "A Capability Record maintained as part of the current C3Atlas terminology.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:Archived",
+      "@type": "schema:DefinedTerm",
+      "name": "Archived",
+      "description": "A Capability Record withdrawn from the current C3Atlas terminology but preserved for historical reference.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/position/namespace"
+      ]
+    },
+    {
+      "@id": "c3atlas:cardinality",
+      "@type": "rdf:Property",
+      "name": "Cardinality",
+      "description": "Specification of the permitted number of values of an information element.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/template/basic/0.3"
+      ]
+    },
+    {
+      "@id": "c3atlas:valueRequirements",
+      "@type": "rdf:Property",
+      "name": "Value Requirements",
+      "description": "Specification of the permissible information content of an information element.",
+      "isBasedOn": [
+        "https://c3atlas.org/position/templates",
+        "https://c3atlas.org/template/basic/0.3"
+      ]
+    }
+  ]
+}
+`}}});var bt=R((go,Pn)=>{"use strict";I();Pn.exports=class Hn{constructor(t,n=new Map,i=0){this.prefix=t,this._existing=n,this.counter=i}clone(){let{prefix:t,_existing:n,counter:i}=this;return new Hn(t,new Map(n),i)}getId(t){let n=t&&this._existing.get(t);if(n)return n;let i=this.prefix+this.counter;return this.counter++,t&&this._existing.set(t,i),i}hasId(t){return this._existing.has(t)}getOldIds(){return[...this._existing.keys()]}}});var Cn=R(Jn=>{I();(function(e,t){"use strict";if(e.setImmediate)return;var n=1,i={},a=!1,s=e.document,r;function o(v){typeof v!="function"&&(v=new Function(""+v));for(var w=new Array(arguments.length-1),b=0;b<w.length;b++)w[b]=arguments[b+1];var E={callback:v,args:w};return i[n]=E,r(n),n++}function c(v){delete i[v]}function u(v){var w=v.callback,b=v.args;switch(b.length){case 0:w();break;case 1:w(b[0]);break;case 2:w(b[0],b[1]);break;case 3:w(b[0],b[1],b[2]);break;default:w.apply(t,b);break}}function h(v){if(a)setTimeout(h,0,v);else{var w=i[v];if(w){a=!0;try{u(w)}finally{c(v),a=!1}}}}function p(){r=function(v){process.nextTick(function(){h(v)})}}function f(){if(e.postMessage&&!e.importScripts){var v=!0,w=e.onmessage;return e.onmessage=function(){v=!1},e.postMessage("","*"),e.onmessage=w,v}}function l(){var v="setImmediate$"+Math.random()+"$",w=function(b){b.source===e&&typeof b.data=="string"&&b.data.indexOf(v)===0&&h(+b.data.slice(v.length))};e.addEventListener?e.addEventListener("message",w,!1):e.attachEvent("onmessage",w),r=function(b){e.postMessage(v+b,"*")}}function d(){var v=new MessageChannel;v.port1.onmessage=function(w){var b=w.data;h(b)},r=function(w){v.port2.postMessage(w)}}function m(){var v=s.documentElement;r=function(w){var b=s.createElement("script");b.onreadystatechange=function(){h(w),b.onreadystatechange=null,v.removeChild(b),b=null},v.appendChild(b)}}function g(){r=function(v){setTimeout(h,0,v)}}var y=Object.getPrototypeOf&&Object.getPrototypeOf(e);y=y&&y.setTimeout?y:e,{}.toString.call(e.process)==="[object process]"?p():f()?l():e.MessageChannel?d():s&&"onreadystatechange"in s.createElement("script")?m():g(),y.setImmediate=o,y.clearImmediate=c})(typeof self>"u"?typeof global>"u"?Jn:global:self)});var Ut=R(wt=>{"use strict";I();Cn();wt.setImmediate=setImmediate;wt.crypto=globalThis.crypto;var Un=[];for(let e=0;e<=255;++e)Un.push(e.toString(16).padStart(2,"0"));wt.bufferToHex=function(t){let n="",i=new Uint8Array(t);for(let a=0;a<i.length;++a)n+=Un[i[a]];return n}});var Gt=R((Io,Gn)=>{"use strict";I();var{bufferToHex:ua,crypto:Vt}=Ut(),Vn=new Map([["sha256","SHA-256"],["SHA256","SHA-256"],["SHA-256","SHA-256"],["sha384","SHA-384"],["SHA384","SHA-384"],["SHA-384","SHA-384"],["sha512","SHA-512"],["SHA512","SHA-512"],["SHA-512","SHA-512"]]);Gn.exports=class{constructor(t){if(!(Vt&&Vt.subtle))throw new Error("crypto.subtle not found.");if(!Vn.has(t))throw new Error(`Unsupported algorithm "${t}".`);this.algorithm=Vn.get(t),this._content=""}update(t){this._content+=t}async digest(){let t=new TextEncoder().encode(this._content),n=await Vt.subtle.digest(this.algorithm,t);return ua(n)}}});var zt=R((Oo,zn)=>{"use strict";I();zn.exports=class{constructor(t){this.current=t.sort(),this.done=!1,this.dir=new Map;for(let n=0;n<t.length;++n)this.dir.set(t[n],!0)}hasNext(){return!this.done}next(){let{current:t,dir:n}=this,i=t.slice(),a=null,s=0,r=t.length;for(let o=0;o<r;++o){let c=t[o],u=n.get(c);(a===null||c>a)&&(u&&o>0&&c>t[o-1]||!u&&o<r-1&&c>t[o+1])&&(a=c,s=o)}if(a===null)this.done=!0;else{let o=n.get(a)?s-1:s+1;t[s]=t[o],t[o]=a;for(let c of t)c>a&&n.set(c,!n.get(c))}return i}}});var Et=R((Ro,Yn)=>{"use strict";I();var fa="http://www.w3.org/1999/02/22-rdf-syntax-ns#",$n=fa+"langString",Xn="http://www.w3.org/2001/XMLSchema#string",ge="NamedNode",Ye="BlankNode",Kn="Literal",pa="DefaultGraph",Ue={};(()=>{let t="A-Za-z\xC0-\xD6\xD8-\xF6\xF8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD"+"_",n=t+"0-9-\xB7\u0300-\u036F\u203F-\u2040",i="_:((?:["+t+"0-9])(?:(?:["+n+".])*(?:["+n+"]))?)",r='(?:<((?:[^\0- <>"{}|^`\\\\]|'+"\\\\u[0-9A-Fa-f]{4}"+"|"+"\\\\U[0-9A-Fa-f]{8}"+")*)>)",o=i,c='"([^"\\\\]*(?:\\\\.[^"\\\\]*)*)"',u="(?:\\^\\^"+r+")",p="(?:"+c+"(?:"+u+"|"+"(?:@([a-zA-Z]+(?:-[a-zA-Z0-9]+)*))"+")?)",f="[ \\t]+",l="[ \\t]*",d="(?:"+r+"|"+o+")"+f,m=r+f,g="(?:"+r+"|"+o+"|"+p+")"+l,y="(?:\\.|(?:(?:"+r+"|"+o+")"+l+"\\.))";Ue.eoln=/(?:\r\n)|(?:\n)|(?:\r)/g,Ue.empty=new RegExp("^"+l+"$"),Ue.quad=new RegExp("^"+l+d+m+g+y+l+"$")})();Yn.exports=class $t{static parse(t){let n=[],i={},a=t.split(Ue.eoln),s=0;for(let r of a){if(s++,Ue.empty.test(r))continue;let o=r.match(Ue.quad);if(o===null)throw new Error("N-Quads parse error on line "+s+".");let c={subject:null,predicate:null,object:null,graph:null};if(o[1]!==void 0?c.subject={termType:ge,value:tt(o[1])}:c.subject={termType:Ye,value:o[2]},c.predicate={termType:ge,value:tt(o[3])},o[4]!==void 0?c.object={termType:ge,value:tt(o[4])}:o[5]!==void 0?c.object={termType:Ye,value:o[5]}:(c.object={termType:Kn,value:void 0,datatype:{termType:ge}},o[7]!==void 0?c.object.datatype.value=tt(o[7]):o[8]!==void 0?(c.object.datatype.value=$n,c.object.language=o[8]):c.object.datatype.value=Xn,c.object.value=ma(o[6])),o[9]!==void 0?c.graph={termType:ge,value:tt(o[9])}:o[10]!==void 0?c.graph={termType:Ye,value:o[10]}:c.graph={termType:pa,value:""},!(c.graph.value in i))i[c.graph.value]=[c],n.push(c);else{let u=!0,h=i[c.graph.value];for(let p of h)if(ha(p,c)){u=!1;break}u&&(h.push(c),n.push(c))}}return n}static serialize(t){let n=[];for(let i of t)n.push($t.serializeQuad(i));return n.sort().join("")}static serializeQuadComponents(t,n,i,a){let s="";return t.termType===ge?s+=`<${et(t.value)}>`:s+=`_:${t.value}`,n.termType===ge?s+=` <${et(n.value)}> `:s+=` _:${n.value} `,i.termType===ge?s+=`<${et(i.value)}>`:i.termType===Ye?s+=`_:${i.value}`:(s+=`"${ga(i.value)}"`,i.datatype.value===$n?i.language&&(s+=`@${i.language}`):i.datatype.value!==Xn&&(s+=`^^<${et(i.datatype.value)}>`)),a.termType===ge?s+=` <${et(a.value)}>`:a.termType===Ye&&(s+=` _:${a.value}`),s+=` .
+`,s}static serializeQuad(t){return $t.serializeQuadComponents(t.subject,t.predicate,t.object,t.graph)}};function ha(e,t){return!(e.subject.termType===t.subject.termType&&e.object.termType===t.object.termType)||!(e.subject.value===t.subject.value&&e.predicate.value===t.predicate.value&&e.object.value===t.object.value)?!1:e.object.termType!==Kn?!0:e.object.datatype.termType===t.object.datatype.termType&&e.object.language===t.object.language&&e.object.datatype.value===t.object.datatype.value}var xt=/[\u0000-\u001F\u007F"\\]/g,me=[];for(let e=0;e<=127;++e)xt.test(String.fromCharCode(e))&&(me[e]="\\u"+e.toString(16).toUpperCase().padStart(4,"0"),xt.lastIndex=0);me["\b".codePointAt(0)]="\\b";me["	".codePointAt(0)]="\\t";me[`
+`.codePointAt(0)]="\\n";me["\f".codePointAt(0)]="\\f";me["\r".codePointAt(0)]="\\r";me['"'.codePointAt(0)]='\\"';me["\\".codePointAt(0)]="\\\\";function ga(e){return xt.test(e)?e.replace(xt,function(t){return me[t.codePointAt(0)]}):e}var Wn=/(?:\\([btnfr"'\\]))|(?:\\u([0-9A-Fa-f]{4}))|(?:\\U([0-9A-Fa-f]{8}))/g;function ma(e){return Wn.test(e)?e.replace(Wn,function(t,n,i,a){if(n)switch(n){case"b":return"\b";case"t":return"	";case"n":return`
+`;case"f":return"\f";case"r":return"\r";case'"':return'"';case"'":return"'";case"\\":return"\\"}if(i)return String.fromCharCode(parseInt(i,16));if(a)return String.fromCodePoint(parseInt(a,16))}):e}var It=/[\u0000-\u0020<>"{}|^`\\]/g,Zn=[];for(let e=0;e<=127;++e)It.test(String.fromCharCode(e))&&(Zn[e]="\\u"+e.toString(16).toUpperCase().padStart(4,"0"),It.lastIndex=0);function et(e){return It.test(e)?e.replace(It,function(t){return Zn[t.codePointAt(0)]}):e}var Qn=/(?:\\u([0-9A-Fa-f]{4}))|(?:\\U([0-9A-Fa-f]{8}))/g;function tt(e){return Qn.test(e)?e.replace(Qn,function(t,n,i){if(n)return String.fromCharCode(parseInt(n,16));if(i)return String.fromCodePoint(parseInt(i,16))}):e}});var ii=R((jo,ni)=>{"use strict";I();var ei=bt(),ya=Gt(),va=zt(),ti=Et(),{setImmediate:ba}=Ut();ni.exports=class{constructor({createMessageDigest:t=null,messageDigestAlgorithm:n="sha256",canonicalIdMap:i=new Map,maxWorkFactor:a=1,maxDeepIterations:s=-1,signal:r=null}={}){this.name="RDFC-1.0",this.blankNodeInfo=new Map,this.canonicalIssuer=new ei("c14n",i),this.createMessageDigest=t||(()=>new ya(n)),this.maxWorkFactor=a,this.maxDeepIterations=s,this.remainingDeepIterations=0,this.signal=r,this.quads=null}async main(t){this.quads=t;for(let c of t)this._addBlankNodeQuadInfo({quad:c,component:c.subject}),this._addBlankNodeQuadInfo({quad:c,component:c.object}),this._addBlankNodeQuadInfo({quad:c,component:c.graph});let n=new Map,i=[...this.blankNodeInfo.keys()],a=0;for(let c of i)++a%100===0&&await this._yield(),await this._hashAndTrackBlankNode({id:c,hashToBlankNodes:n});let s=[...n.keys()].sort(),r=[];for(let c of s){let u=n.get(c);if(u.length>1){r.push(u);continue}let h=u[0];this.canonicalIssuer.getId(h)}if(this.maxDeepIterations<0)if(this.maxWorkFactor===0)this.maxDeepIterations=0;else if(this.maxWorkFactor===1/0)this.maxDeepIterations=1/0;else{let c=r.reduce((u,h)=>u+h.length,0);this.maxDeepIterations=c**this.maxWorkFactor}this.maxDeepIterations>Number.MAX_SAFE_INTEGER&&(this.maxDeepIterations=1/0),this.remainingDeepIterations=this.maxDeepIterations;for(let c of r){let u=[];for(let h of c){if(this.canonicalIssuer.hasId(h))continue;let p=new ei("b");p.getId(h);let f=await this.hashNDegreeQuads(h,p);u.push(f)}u.sort(wa);for(let h of u){let p=h.issuer.getOldIds();for(let f of p)this.canonicalIssuer.getId(f)}}let o=[];for(let c of this.quads){let u=ti.serializeQuadComponents(this._componentWithCanonicalId(c.subject),c.predicate,this._componentWithCanonicalId(c.object),this._componentWithCanonicalId(c.graph));o.push(u)}return o.sort(),o.join("")}async hashFirstDegreeQuads(t){let n=[],i=this.blankNodeInfo.get(t),a=i.quads;for(let r of a)n.push(ti.serializeQuadComponents(this.modifyFirstDegreeComponent(t,r.subject,"subject"),r.predicate,this.modifyFirstDegreeComponent(t,r.object,"object"),this.modifyFirstDegreeComponent(t,r.graph,"graph")));n.sort();let s=this.createMessageDigest();for(let r of n)s.update(r);return i.hash=await s.digest(),i.hash}async hashRelatedBlankNode(t,n,i,a){let s=this.createMessageDigest();s.update(a),a!=="g"&&s.update(this.getRelatedPredicate(n));let r;return this.canonicalIssuer.hasId(t)?r="_:"+this.canonicalIssuer.getId(t):i.hasId(t)?r="_:"+i.getId(t):r=this.blankNodeInfo.get(t).hash,s.update(r),s.digest()}async hashNDegreeQuads(t,n){if(this.remainingDeepIterations===0)throw new Error(`Maximum deep iterations exceeded (${this.maxDeepIterations}).`);this.remainingDeepIterations--;let i=this.createMessageDigest(),a=await this.createHashToRelated(t,n),s=[...a.keys()].sort();for(let r of s){i.update(r);let o="",c,u=new va(a.get(r)),h=0;for(;u.hasNext();){let p=u.next();if(++h%3===0){if(this.signal&&this.signal.aborted)throw new Error(`Abort signal received: "${this.signal.reason}".`);await this._yield()}let f=n.clone(),l="",d=[],m=!1;for(let g of p)if(this.canonicalIssuer.hasId(g)?l+="_:"+this.canonicalIssuer.getId(g):(f.hasId(g)||d.push(g),l+="_:"+f.getId(g)),o.length!==0&&l>o){m=!0;break}if(!m){for(let g of d){let y=await this.hashNDegreeQuads(g,f);if(l+="_:"+f.getId(g),l+=`<${y.hash}>`,f=y.issuer,o.length!==0&&l>o){m=!0;break}}m||(o.length===0||l<o)&&(o=l,c=f)}}i.update(o),n=c}return{hash:await i.digest(),issuer:n}}modifyFirstDegreeComponent(t,n){return n.termType!=="BlankNode"?n:{termType:"BlankNode",value:n.value===t?"a":"z"}}getRelatedPredicate(t){return`<${t.predicate.value}>`}async createHashToRelated(t,n){let i=new Map,a=this.blankNodeInfo.get(t).quads,s=0;for(let r of a)++s%100===0&&await this._yield(),await Promise.all([this._addRelatedBlankNodeHash({quad:r,component:r.subject,position:"s",id:t,issuer:n,hashToRelated:i}),this._addRelatedBlankNodeHash({quad:r,component:r.object,position:"o",id:t,issuer:n,hashToRelated:i}),this._addRelatedBlankNodeHash({quad:r,component:r.graph,position:"g",id:t,issuer:n,hashToRelated:i})]);return i}async _hashAndTrackBlankNode({id:t,hashToBlankNodes:n}){let i=await this.hashFirstDegreeQuads(t),a=n.get(i);a?a.push(t):n.set(i,[t])}_addBlankNodeQuadInfo({quad:t,component:n}){if(n.termType!=="BlankNode")return;let i=n.value,a=this.blankNodeInfo.get(i);a?a.quads.add(t):this.blankNodeInfo.set(i,{quads:new Set([t]),hash:null})}async _addRelatedBlankNodeHash({quad:t,component:n,position:i,id:a,issuer:s,hashToRelated:r}){if(!(n.termType==="BlankNode"&&n.value!==a))return;let o=n.value,c=await this.hashRelatedBlankNode(o,t,s,i),u=r.get(c);u?u.push(o):r.set(c,[o])}_componentWithCanonicalId(t){return t.termType==="BlankNode"&&!t.value.startsWith(this.canonicalIssuer.prefix)?{termType:"BlankNode",value:this.canonicalIssuer.getId(t.value)}:t}async _yield(){return new Promise(t=>ba(t))}};function wa(e,t){return e.hash<t.hash?-1:e.hash>t.hash?1:0}});var oi=R((To,si)=>{"use strict";I();var ri=bt(),xa=Gt(),Ia=zt(),ai=Et();si.exports=class{constructor({createMessageDigest:t=null,messageDigestAlgorithm:n="sha256",canonicalIdMap:i=new Map,maxWorkFactor:a=1,maxDeepIterations:s=-1,timeout:r=0}={}){this.name="RDFC-1.0",this.blankNodeInfo=new Map,this.canonicalIssuer=new ri("c14n",i),this.createMessageDigest=t||(()=>new xa(n)),this.maxWorkFactor=a,this.maxDeepIterations=s,this.remainingDeepIterations=0,this.timeout=r,r>0&&(this.startTime=Date.now()),this.quads=null}main(t){this.quads=t;for(let o of t)this._addBlankNodeQuadInfo({quad:o,component:o.subject}),this._addBlankNodeQuadInfo({quad:o,component:o.object}),this._addBlankNodeQuadInfo({quad:o,component:o.graph});let n=new Map,i=[...this.blankNodeInfo.keys()];for(let o of i)this._hashAndTrackBlankNode({id:o,hashToBlankNodes:n});let a=[...n.keys()].sort(),s=[];for(let o of a){let c=n.get(o);if(c.length>1){s.push(c);continue}let u=c[0];this.canonicalIssuer.getId(u)}if(this.maxDeepIterations<0)if(this.maxWorkFactor===0)this.maxDeepIterations=0;else if(this.maxWorkFactor===1/0)this.maxDeepIterations=1/0;else{let o=s.reduce((c,u)=>c+u.length,0);this.maxDeepIterations=o**this.maxWorkFactor}this.maxDeepIterations>Number.MAX_SAFE_INTEGER&&(this.maxDeepIterations=1/0),this.remainingDeepIterations=this.maxDeepIterations;for(let o of s){let c=[];for(let u of o){if(this.canonicalIssuer.hasId(u))continue;let h=new ri("b");h.getId(u);let p=this.hashNDegreeQuads(u,h);c.push(p)}c.sort(Ea);for(let u of c){let h=u.issuer.getOldIds();for(let p of h)this.canonicalIssuer.getId(p)}}let r=[];for(let o of this.quads){let c=ai.serializeQuadComponents(this._componentWithCanonicalId(o.subject),o.predicate,this._componentWithCanonicalId(o.object),this._componentWithCanonicalId(o.graph));r.push(c)}return r.sort(),r.join("")}hashFirstDegreeQuads(t){let n=[],i=this.blankNodeInfo.get(t),a=i.quads;for(let r of a)n.push(ai.serializeQuadComponents(this.modifyFirstDegreeComponent(t,r.subject,"subject"),r.predicate,this.modifyFirstDegreeComponent(t,r.object,"object"),this.modifyFirstDegreeComponent(t,r.graph,"graph")));n.sort();let s=this.createMessageDigest();for(let r of n)s.update(r);return i.hash=s.digest(),i.hash}hashRelatedBlankNode(t,n,i,a){let s=this.createMessageDigest();s.update(a),a!=="g"&&s.update(this.getRelatedPredicate(n));let r;return this.canonicalIssuer.hasId(t)?r="_:"+this.canonicalIssuer.getId(t):i.hasId(t)?r="_:"+i.getId(t):r=this.blankNodeInfo.get(t).hash,s.update(r),s.digest()}hashNDegreeQuads(t,n){if(this.remainingDeepIterations===0)throw new Error(`Maximum deep iterations exceeded (${this.maxDeepIterations}).`);this.remainingDeepIterations--;let i=this.createMessageDigest(),a=this.createHashToRelated(t,n),s=[...a.keys()].sort();for(let r of s){i.update(r);let o="",c,u=new Ia(a.get(r)),h=0;for(;u.hasNext();){let p=u.next();if(++h%3===0&&this.timeout>0&&Date.now()-this.startTime>this.timeout)throw new Error("Canonize timeout.");let f=n.clone(),l="",d=[],m=!1;for(let g of p)if(this.canonicalIssuer.hasId(g)?l+="_:"+this.canonicalIssuer.getId(g):(f.hasId(g)||d.push(g),l+="_:"+f.getId(g)),o.length!==0&&l>o){m=!0;break}if(!m){for(let g of d){let y=this.hashNDegreeQuads(g,f);if(l+="_:"+f.getId(g),l+=`<${y.hash}>`,f=y.issuer,o.length!==0&&l>o){m=!0;break}}m||(o.length===0||l<o)&&(o=l,c=f)}}i.update(o),n=c}return{hash:i.digest(),issuer:n}}modifyFirstDegreeComponent(t,n){return n.termType!=="BlankNode"?n:{termType:"BlankNode",value:n.value===t?"a":"z"}}getRelatedPredicate(t){return`<${t.predicate.value}>`}createHashToRelated(t,n){let i=new Map,a=this.blankNodeInfo.get(t).quads;for(let s of a)this._addRelatedBlankNodeHash({quad:s,component:s.subject,position:"s",id:t,issuer:n,hashToRelated:i}),this._addRelatedBlankNodeHash({quad:s,component:s.object,position:"o",id:t,issuer:n,hashToRelated:i}),this._addRelatedBlankNodeHash({quad:s,component:s.graph,position:"g",id:t,issuer:n,hashToRelated:i});return i}_hashAndTrackBlankNode({id:t,hashToBlankNodes:n}){let i=this.hashFirstDegreeQuads(t),a=n.get(i);a?a.push(t):n.set(i,[t])}_addBlankNodeQuadInfo({quad:t,component:n}){if(n.termType!=="BlankNode")return;let i=n.value,a=this.blankNodeInfo.get(i);a?a.quads.add(t):this.blankNodeInfo.set(i,{quads:new Set([t]),hash:null})}_addRelatedBlankNodeHash({quad:t,component:n,position:i,id:a,issuer:s,hashToRelated:r}){if(!(n.termType==="BlankNode"&&n.value!==a))return;let o=n.value,c=this.hashRelatedBlankNode(o,t,s,i),u=r.get(c);u?u.push(o):r.set(c,[o])}_componentWithCanonicalId(t){return t.termType==="BlankNode"&&!t.value.startsWith(this.canonicalIssuer.prefix)?{termType:"BlankNode",value:this.canonicalIssuer.getId(t.value)}:t}};function Ea(e,t){return e.hash<t.hash?-1:e.hash>t.hash?1:0}});var pi=R(Ve=>{"use strict";I();var li=ii(),ci=oi();function di(e,t){if(t.inputFormat){if(t.inputFormat==="application/n-quads"){if(typeof e!="string")throw new Error("N-Quads input must be a string.");return Ve.NQuads.parse(e)}throw new Error(`Unknown canonicalization input format: "${t.inputFormat}".`)}return e}function ui(e){if(e.format&&e.format!=="application/n-quads")throw new Error(`Unknown canonicalization output format: "${e.format}".`)}function fi(){globalThis.RDF_CANONIZE_TRACE_URDNA2015&&console.trace("[rdf-canonize] URDNA2015 is deprecated, use RDFC-1.0")}Ve.NQuads=Et();Ve.IdentifierIssuer=bt();Ve.canonize=async function(e,t={}){let n=di(e,t);if(ui(t),!("algorithm"in t))throw new Error("No RDF Dataset Canonicalization algorithm specified.");if(t.algorithm==="RDFC-1.0")return new li(t).main(n);if(t.algorithm==="URDNA2015"&&!t.rejectURDNA2015)return fi(),new li(t).main(n);throw new Error("Invalid RDF Dataset Canonicalization algorithm: "+t.algorithm)};Ve._canonizeSync=function(e,t={}){let n=di(e,t);if(ui(t),!("algorithm"in t))throw new Error("No RDF Dataset Canonicalization algorithm specified.");if(t.algorithm==="RDFC-1.0")return new ci(t).main(n);if(t.algorithm==="URDNA2015"&&!t.rejectURDNA2015)return fi(),new ci(t).main(n);throw new Error("Invalid RDF Dataset Canonicalization algorithm: "+t.algorithm)}});var St=R((Bo,hi)=>{I();hi.exports=pi()});var z=R((Ho,gi)=>{"use strict";I();var ee={};gi.exports=ee;ee.isArray=Array.isArray;ee.isBoolean=e=>typeof e=="boolean"||Object.prototype.toString.call(e)==="[object Boolean]";ee.isDouble=e=>ee.isNumber(e)&&(String(e).indexOf(".")!==-1||Math.abs(e)>=1e21);ee.isEmptyObject=e=>ee.isObject(e)&&Object.keys(e).length===0;ee.isNumber=e=>typeof e=="number"||Object.prototype.toString.call(e)==="[object Number]";ee.isNumeric=e=>!isNaN(parseFloat(e))&&isFinite(e);ee.isObject=e=>Object.prototype.toString.call(e)==="[object Object]";ee.isString=e=>typeof e=="string"||Object.prototype.toString.call(e)==="[object String]";ee.isUndefined=e=>typeof e>"u"});var de=R((Jo,mi)=>{"use strict";I();var Te=z(),ye={};mi.exports=ye;ye.isSubject=e=>Te.isObject(e)&&!("@value"in e||"@set"in e||"@list"in e)?Object.keys(e).length>1||!("@id"in e):!1;ye.isSubjectReference=e=>Te.isObject(e)&&Object.keys(e).length===1&&"@id"in e;ye.isValue=e=>Te.isObject(e)&&"@value"in e;ye.isList=e=>Te.isObject(e)&&"@list"in e;ye.isGraph=e=>Te.isObject(e)&&"@graph"in e&&Object.keys(e).filter(t=>t!=="@id"&&t!=="@index").length===1;ye.isSimpleGraph=e=>ye.isGraph(e)&&!("@id"in e);ye.isBlankNode=e=>{if(Te.isObject(e)){if("@id"in e){let t=e["@id"];return!Te.isString(t)||t.indexOf("_:")===0}return Object.keys(e).length===0||!("@value"in e||"@set"in e||"@list"in e)}return!1}});var X=R((Vo,yi)=>{"use strict";I();yi.exports=class extends Error{constructor(t="An unspecified JSON-LD error occurred.",n="jsonld.Error",i={}){super(t),this.name=n,this.message=t,this.details=i}}});var W=R((zo,wi)=>{"use strict";I();var nt=de(),J=z(),bi=St().IdentifierIssuer,Sa=X(),Oa=/^[a-zA-Z]{1,8}(-[a-zA-Z0-9]{1,8})*$/,Na=/(?:<[^>]*?>|"[^"]*?"|[^,])+/g,Ra=/\s*<([^>]*?)>\s*(?:;\s*(.*))?/,Da=/(.*?)=(?:(?:"([^"]*?)")|([^"]*?))\s*(?:(?:;\s*)|$)/g,_a=/^@[a-zA-Z]+$/,vi={headers:{accept:"application/ld+json, application/json"}},j={};wi.exports=j;j.IdentifierIssuer=bi;j.REGEX_BCP47=Oa;j.REGEX_KEYWORD=_a;j.clone=function(e){if(e&&typeof e=="object"){let t;if(J.isArray(e)){t=[];for(let n=0;n<e.length;++n)t[n]=j.clone(e[n])}else if(e instanceof Map){t=new Map;for(let[n,i]of e)t.set(n,j.clone(i))}else if(e instanceof Set){t=new Set;for(let n of e)t.add(j.clone(n))}else if(J.isObject(e)){t={};for(let n in e)t[n]=j.clone(e[n])}else t=e.toString();return t}return e};j.asArray=function(e){return Array.isArray(e)?e:[e]};j.buildHeaders=(e={})=>{if(Object.keys(e).some(n=>n.toLowerCase()==="accept"))throw new RangeError('Accept header may not be specified; only "'+vi.headers.accept+'" is supported.');return Object.assign({Accept:vi.headers.accept},e)};j.parseLinkHeader=e=>{let t={},n=e.match(Na);for(let i=0;i<n.length;++i){let a=n[i].match(Ra);if(!a)continue;let s={target:a[1]},r=a[2];for(;a=Da.exec(r);)s[a[1]]=a[2]===void 0?a[3]:a[2];let o=s.rel||"";Array.isArray(t[o])?t[o].push(s):t.hasOwnProperty(o)?t[o]=[t[o],s]:t[o]=s}return t};j.validateTypeValue=(e,t)=>{if(!J.isString(e)&&!(J.isArray(e)&&e.every(n=>J.isString(n)))){if(t&&J.isObject(e))switch(Object.keys(e).length){case 0:return;case 1:if("@default"in e&&j.asArray(e["@default"]).every(n=>J.isString(n)))return}throw new Sa('Invalid JSON-LD syntax; "@type" value must a string, an array of strings, an empty object, or a default object.',"jsonld.SyntaxError",{code:"invalid type value",value:e})}};j.hasProperty=(e,t)=>{if(e.hasOwnProperty(t)){let n=e[t];return!J.isArray(n)||n.length>0}return!1};j.hasValue=(e,t,n)=>{if(j.hasProperty(e,t)){let i=e[t],a=nt.isList(i);if(J.isArray(i)||a){a&&(i=i["@list"]);for(let s=0;s<i.length;++s)if(j.compareValues(n,i[s]))return!0}else if(!J.isArray(n))return j.compareValues(n,i)}return!1};j.addValue=(e,t,n,i)=>{if(i=i||{},"propertyIsArray"in i||(i.propertyIsArray=!1),"valueIsArray"in i||(i.valueIsArray=!1),"allowDuplicate"in i||(i.allowDuplicate=!0),"prependValue"in i||(i.prependValue=!1),i.valueIsArray)e[t]=n;else if(J.isArray(n)){n.length===0&&i.propertyIsArray&&!e.hasOwnProperty(t)&&(e[t]=[]),i.prependValue&&(n=n.concat(e[t]),e[t]=[]);for(let a=0;a<n.length;++a)j.addValue(e,t,n[a],i)}else if(e.hasOwnProperty(t)){let a=!i.allowDuplicate&&j.hasValue(e,t,n);!J.isArray(e[t])&&(!a||i.propertyIsArray)&&(e[t]=[e[t]]),a||(i.prependValue?e[t].unshift(n):e[t].push(n))}else e[t]=i.propertyIsArray?[n]:n};j.getValues=(e,t)=>[].concat(e[t]||[]);j.removeProperty=(e,t)=>{delete e[t]};j.removeValue=(e,t,n,i)=>{i=i||{},"propertyIsArray"in i||(i.propertyIsArray=!1);let a=j.getValues(e,t).filter(s=>!j.compareValues(s,n));a.length===0?j.removeProperty(e,t):a.length===1&&!i.propertyIsArray?e[t]=a[0]:e[t]=a};j.relabelBlankNodes=(e,t)=>{t=t||{};let n=t.issuer||new bi("_:b");return Ot(n,e)};j.compareValues=(e,t)=>e===t||nt.isValue(e)&&nt.isValue(t)&&e["@value"]===t["@value"]&&e["@type"]===t["@type"]&&e["@language"]===t["@language"]&&e["@index"]===t["@index"]?!0:J.isObject(e)&&"@id"in e&&J.isObject(t)&&"@id"in t?e["@id"]===t["@id"]:!1;j.compareShortestLeast=(e,t)=>e.length<t.length?-1:t.length<e.length?1:e===t?0:e<t?-1:1;function Ot(e,t){if(J.isArray(t))for(let n=0;n<t.length;++n)t[n]=Ot(e,t[n]);else if(nt.isList(t))t["@list"]=Ot(e,t["@list"]);else if(J.isObject(t)){nt.isBlankNode(t)&&(t["@id"]=e.getId(t["@id"]));let n=Object.keys(t).sort();for(let i=0;i<n.length;++i){let a=n[i];a!=="@id"&&(t[a]=Ot(e,t[a]))}}return t}});var Nt=R((Xo,xi)=>{"use strict";I();var oe="http://www.w3.org/1999/02/22-rdf-syntax-ns#",it="http://www.w3.org/2001/XMLSchema#";xi.exports={LINK_HEADER_REL:"http://www.w3.org/ns/json-ld#context",LINK_HEADER_CONTEXT:"http://www.w3.org/ns/json-ld#context",RDF:oe,RDF_LIST:oe+"List",RDF_FIRST:oe+"first",RDF_REST:oe+"rest",RDF_NIL:oe+"nil",RDF_TYPE:oe+"type",RDF_PLAIN_LITERAL:oe+"PlainLiteral",RDF_XML_LITERAL:oe+"XMLLiteral",RDF_JSON_LITERAL:oe+"JSON",RDF_OBJECT:oe+"object",RDF_LANGSTRING:oe+"langString",XSD:it,XSD_BOOLEAN:it+"boolean",XSD_DOUBLE:it+"double",XSD_INTEGER:it+"integer",XSD_STRING:it+"string"}});var Xt=R((Ko,Ii)=>{"use strict";I();Ii.exports=class{constructor(){this._requests={}}wrapLoader(t){let n=this;return n._loader=t,function(){return n.add.apply(n,arguments)}}async add(t){let n=this._requests[t];if(n)return Promise.resolve(n);n=this._requests[t]=this._loader(t);try{return await n}finally{delete this._requests[t]}}}});var ve=R((Yo,Ei)=>{"use strict";I();var Rt=z(),C={};Ei.exports=C;C.parsers={simple:{keys:["href","scheme","authority","path","query","fragment"],regex:/^(?:([^:\/?#]+):)?(?:\/\/([^\/?#]*))?([^?#]*)(?:\?([^#]*))?(?:#(.*))?/},full:{keys:["href","protocol","scheme","authority","auth","user","password","hostname","port","path","directory","file","query","fragment"],regex:/^(([a-zA-Z][a-zA-Z0-9+-.]*):)?(?:\/\/((?:(([^:@]*)(?::([^:@]*))?)?@)?([^:\/?#]*)(?::(\d*))?))?(?:(((?:[^?#\/]*\/)*)([^?#]*))(?:\?([^#]*))?(?:#(.*))?)/}};C.parse=(e,t)=>{let n={},i=C.parsers[t||"full"],a=i.regex.exec(e),s=i.keys.length;for(;s--;)n[i.keys[s]]=a[s]===void 0?null:a[s];return(n.scheme==="https"&&n.port==="443"||n.scheme==="http"&&n.port==="80")&&(n.href=n.href.replace(":"+n.port,""),n.authority=n.authority.replace(":"+n.port,""),n.port=null),n.normalizedPath=C.removeDotSegments(n.path),n};C.prependBase=(e,t)=>{if(e===null||C.isAbsolute(t))return t;(!e||Rt.isString(e))&&(e=C.parse(e||""));let n=C.parse(t),i={protocol:e.protocol||""};if(n.authority!==null)i.authority=n.authority,i.path=n.path,i.query=n.query;else if(i.authority=e.authority,n.path==="")i.path=e.path,n.query!==null?i.query=n.query:i.query=e.query;else{if(n.path.indexOf("/")===0)i.path=n.path;else{let s=e.path;s=s.substr(0,s.lastIndexOf("/")+1),(s.length>0||e.authority)&&s.substr(-1)!=="/"&&(s+="/"),s+=n.path,i.path=s}i.query=n.query}n.path!==""&&(i.path=C.removeDotSegments(i.path));let a=i.protocol;return i.authority!==null&&(a+="//"+i.authority),a+=i.path,i.query!==null&&(a+="?"+i.query),n.fragment!==null&&(a+="#"+n.fragment),a===""&&(a="./"),a};C.removeBase=(e,t)=>{if(e===null)return t;(!e||Rt.isString(e))&&(e=C.parse(e||""));let n="";if(e.href!==""?n+=(e.protocol||"")+"//"+(e.authority||""):t.indexOf("//")&&(n+="//"),t.indexOf(n)!==0)return t;let i=C.parse(t.substr(n.length)),a=e.normalizedPath.split("/"),s=i.normalizedPath.split("/"),r=i.fragment||i.query?0:1;for(;a.length>0&&s.length>r&&a[0]===s[0];)a.shift(),s.shift();let o="";if(a.length>0){a.pop();for(let c=0;c<a.length;++c)o+="../"}return o+=s.join("/"),i.query!==null&&(o+="?"+i.query),i.fragment!==null&&(o+="#"+i.fragment),o===""&&(o="./"),o};C.removeDotSegments=e=>{if(e.length===0)return"";let t=e.split("/"),n=[];for(;t.length>0;){let i=t.shift(),a=t.length===0;if(i==="."){a&&n.push("");continue}if(i===".."){n.pop(),a&&n.push("");continue}n.push(i)}return e[0]==="/"&&n.length>0&&n[0]!==""&&n.unshift(""),n.length===1&&n[0]===""?"/":n.join("/")};var ja=/^([A-Za-z][A-Za-z0-9+-.]*|_):[^\s]*$/;C.isAbsolute=e=>Rt.isString(e)&&ja.test(e);C.isRelative=e=>Rt.isString(e)});var Oi=R((tl,Si)=>{"use strict";I();var{parseLinkHeader:Aa,buildHeaders:La}=W(),{LINK_HEADER_CONTEXT:Ta}=Nt(),rt=X(),ka=Xt(),{prependBase:qa}=ve(),Ma=/(^|(\r\n))link:/i;Si.exports=({secure:e,headers:t={},xhr:n}={headers:{}})=>{return t=La(t),new ka().wrapLoader(a);async function a(s){if(s.indexOf("http:")!==0&&s.indexOf("https:")!==0)throw new rt('URL could not be dereferenced; only "http" and "https" URLs are supported.',"jsonld.InvalidUrl",{code:"loading document failed",url:s});if(e&&s.indexOf("https")!==0)throw new rt(`URL could not be dereferenced; secure mode is enabled and the URL's scheme is not "https".`,"jsonld.InvalidUrl",{code:"loading document failed",url:s});let r;try{r=await Ba(n,s,t)}catch(p){throw new rt("URL could not be dereferenced, an error occurred.","jsonld.LoadDocumentError",{code:"loading document failed",url:s,cause:p})}if(r.status>=400)throw new rt("URL could not be dereferenced: "+r.statusText,"jsonld.LoadDocumentError",{code:"loading document failed",url:s,httpStatusCode:r.status});let o={contextUrl:null,documentUrl:s,document:r.response},c=null,u=r.getResponseHeader("Content-Type"),h;if(Ma.test(r.getAllResponseHeaders())&&(h=r.getResponseHeader("Link")),h&&u!=="application/ld+json"){let p=Aa(h),f=p[Ta];if(Array.isArray(f))throw new rt("URL could not be dereferenced, it has more than one associated HTTP Link Header.","jsonld.InvalidUrl",{code:"multiple context link headers",url:s});f&&(o.contextUrl=f.target),c=p.alternate,c&&c.type=="application/ld+json"&&!(u||"").match(/^application\/(\w*\+)?json$/)&&(o=await a(qa(s,c.target)))}return o}};function Ba(e,t,n){e=e||XMLHttpRequest;let i=new e;return new Promise((a,s)=>{i.onload=()=>a(i),i.onerror=r=>s(r),i.open("GET",t,!0);for(let r in n)i.setRequestHeader(r,n[r]);i.send()})}});var Ri=R((il,Ni)=>{"use strict";I();var Fa=Oi(),Wt={};Ni.exports=Wt;Wt.setupDocumentLoaders=function(e){typeof XMLHttpRequest<"u"&&(e.documentLoaders.xhr=Fa,e.useDocumentLoader("xhr"))};Wt.setupGlobals=function(e){typeof globalThis.JsonLdProcessor>"u"&&Object.defineProperty(globalThis,"JsonLdProcessor",{writable:!0,enumerable:!1,configurable:!0,value:e.JsonLdProcessor})}});var _i=R((al,Di)=>{"use strict";I();Di.exports=function(e){e.prototype[Symbol.iterator]=function*(){for(let t=this.head;t;t=t.next)yield t.value}}});var Ai=R((ol,ji)=>{"use strict";I();ji.exports=_;_.Node=ke;_.create=_;function _(e){var t=this;if(t instanceof _||(t=new _),t.tail=null,t.head=null,t.length=0,e&&typeof e.forEach=="function")e.forEach(function(a){t.push(a)});else if(arguments.length>0)for(var n=0,i=arguments.length;n<i;n++)t.push(arguments[n]);return t}_.prototype.removeNode=function(e){if(e.list!==this)throw new Error("removing node which does not belong to this list");var t=e.next,n=e.prev;return t&&(t.prev=n),n&&(n.next=t),e===this.head&&(this.head=t),e===this.tail&&(this.tail=n),e.list.length--,e.next=null,e.prev=null,e.list=null,t};_.prototype.unshiftNode=function(e){if(e!==this.head){e.list&&e.list.removeNode(e);var t=this.head;e.list=this,e.next=t,t&&(t.prev=e),this.head=e,this.tail||(this.tail=e),this.length++}};_.prototype.pushNode=function(e){if(e!==this.tail){e.list&&e.list.removeNode(e);var t=this.tail;e.list=this,e.prev=t,t&&(t.next=e),this.tail=e,this.head||(this.head=e),this.length++}};_.prototype.push=function(){for(var e=0,t=arguments.length;e<t;e++)Pa(this,arguments[e]);return this.length};_.prototype.unshift=function(){for(var e=0,t=arguments.length;e<t;e++)Ja(this,arguments[e]);return this.length};_.prototype.pop=function(){if(this.tail){var e=this.tail.value;return this.tail=this.tail.prev,this.tail?this.tail.next=null:this.head=null,this.length--,e}};_.prototype.shift=function(){if(this.head){var e=this.head.value;return this.head=this.head.next,this.head?this.head.prev=null:this.tail=null,this.length--,e}};_.prototype.forEach=function(e,t){t=t||this;for(var n=this.head,i=0;n!==null;i++)e.call(t,n.value,i,this),n=n.next};_.prototype.forEachReverse=function(e,t){t=t||this;for(var n=this.tail,i=this.length-1;n!==null;i--)e.call(t,n.value,i,this),n=n.prev};_.prototype.get=function(e){for(var t=0,n=this.head;n!==null&&t<e;t++)n=n.next;if(t===e&&n!==null)return n.value};_.prototype.getReverse=function(e){for(var t=0,n=this.tail;n!==null&&t<e;t++)n=n.prev;if(t===e&&n!==null)return n.value};_.prototype.map=function(e,t){t=t||this;for(var n=new _,i=this.head;i!==null;)n.push(e.call(t,i.value,this)),i=i.next;return n};_.prototype.mapReverse=function(e,t){t=t||this;for(var n=new _,i=this.tail;i!==null;)n.push(e.call(t,i.value,this)),i=i.prev;return n};_.prototype.reduce=function(e,t){var n,i=this.head;if(arguments.length>1)n=t;else if(this.head)i=this.head.next,n=this.head.value;else throw new TypeError("Reduce of empty list with no initial value");for(var a=0;i!==null;a++)n=e(n,i.value,a),i=i.next;return n};_.prototype.reduceReverse=function(e,t){var n,i=this.tail;if(arguments.length>1)n=t;else if(this.tail)i=this.tail.prev,n=this.tail.value;else throw new TypeError("Reduce of empty list with no initial value");for(var a=this.length-1;i!==null;a--)n=e(n,i.value,a),i=i.prev;return n};_.prototype.toArray=function(){for(var e=new Array(this.length),t=0,n=this.head;n!==null;t++)e[t]=n.value,n=n.next;return e};_.prototype.toArrayReverse=function(){for(var e=new Array(this.length),t=0,n=this.tail;n!==null;t++)e[t]=n.value,n=n.prev;return e};_.prototype.slice=function(e,t){t=t||this.length,t<0&&(t+=this.length),e=e||0,e<0&&(e+=this.length);var n=new _;if(t<e||t<0)return n;e<0&&(e=0),t>this.length&&(t=this.length);for(var i=0,a=this.head;a!==null&&i<e;i++)a=a.next;for(;a!==null&&i<t;i++,a=a.next)n.push(a.value);return n};_.prototype.sliceReverse=function(e,t){t=t||this.length,t<0&&(t+=this.length),e=e||0,e<0&&(e+=this.length);var n=new _;if(t<e||t<0)return n;e<0&&(e=0),t>this.length&&(t=this.length);for(var i=this.length,a=this.tail;a!==null&&i>t;i--)a=a.prev;for(;a!==null&&i>e;i--,a=a.prev)n.push(a.value);return n};_.prototype.splice=function(e,t,...n){e>this.length&&(e=this.length-1),e<0&&(e=this.length+e);for(var i=0,a=this.head;a!==null&&i<e;i++)a=a.next;for(var s=[],i=0;a&&i<t;i++)s.push(a.value),a=this.removeNode(a);a===null&&(a=this.tail),a!==this.head&&a!==this.tail&&(a=a.prev);for(var i=0;i<n.length;i++)a=Ha(this,a,n[i]);return s};_.prototype.reverse=function(){for(var e=this.head,t=this.tail,n=e;n!==null;n=n.prev){var i=n.prev;n.prev=n.next,n.next=i}return this.head=t,this.tail=e,this};function Ha(e,t,n){var i=t===e.head?new ke(n,null,t,e):new ke(n,t,t.next,e);return i.next===null&&(e.tail=i),i.prev===null&&(e.head=i),e.length++,i}function Pa(e,t){e.tail=new ke(t,e.tail,null,e),e.head||(e.head=e.tail),e.length++}function Ja(e,t){e.head=new ke(t,null,e.head,e),e.tail||(e.tail=e.head),e.length++}function ke(e,t,n,i){if(!(this instanceof ke))return new ke(e,t,n,i);this.list=i,this.value=e,t?(t.next=this,this.prev=t):this.prev=null,n?(n.prev=this,this.next=n):this.next=null}try{_i()(_)}catch{}});var en=R((cl,qi)=>{"use strict";I();var Ca=Ai(),qe=Symbol("max"),we=Symbol("length"),Ge=Symbol("lengthCalculator"),st=Symbol("allowStale"),Me=Symbol("maxAge"),be=Symbol("dispose"),Li=Symbol("noDisposeOnSet"),H=Symbol("lruList"),le=Symbol("cache"),ki=Symbol("updateAgeOnGet"),Qt=()=>1,Zt=class{constructor(t){if(typeof t=="number"&&(t={max:t}),t||(t={}),t.max&&(typeof t.max!="number"||t.max<0))throw new TypeError("max must be a non-negative number");let n=this[qe]=t.max||1/0,i=t.length||Qt;if(this[Ge]=typeof i!="function"?Qt:i,this[st]=t.stale||!1,t.maxAge&&typeof t.maxAge!="number")throw new TypeError("maxAge must be a number");this[Me]=t.maxAge||0,this[be]=t.dispose,this[Li]=t.noDisposeOnSet||!1,this[ki]=t.updateAgeOnGet||!1,this.reset()}set max(t){if(typeof t!="number"||t<0)throw new TypeError("max must be a non-negative number");this[qe]=t||1/0,at(this)}get max(){return this[qe]}set allowStale(t){this[st]=!!t}get allowStale(){return this[st]}set maxAge(t){if(typeof t!="number")throw new TypeError("maxAge must be a non-negative number");this[Me]=t,at(this)}get maxAge(){return this[Me]}set lengthCalculator(t){typeof t!="function"&&(t=Qt),t!==this[Ge]&&(this[Ge]=t,this[we]=0,this[H].forEach(n=>{n.length=this[Ge](n.value,n.key),this[we]+=n.length})),at(this)}get lengthCalculator(){return this[Ge]}get length(){return this[we]}get itemCount(){return this[H].length}rforEach(t,n){n=n||this;for(let i=this[H].tail;i!==null;){let a=i.prev;Ti(this,t,i,n),i=a}}forEach(t,n){n=n||this;for(let i=this[H].head;i!==null;){let a=i.next;Ti(this,t,i,n),i=a}}keys(){return this[H].toArray().map(t=>t.key)}values(){return this[H].toArray().map(t=>t.value)}reset(){this[be]&&this[H]&&this[H].length&&this[H].forEach(t=>this[be](t.key,t.value)),this[le]=new Map,this[H]=new Ca,this[we]=0}dump(){return this[H].map(t=>Dt(this,t)?!1:{k:t.key,v:t.value,e:t.now+(t.maxAge||0)}).toArray().filter(t=>t)}dumpLru(){return this[H]}set(t,n,i){if(i=i||this[Me],i&&typeof i!="number")throw new TypeError("maxAge must be a number");let a=i?Date.now():0,s=this[Ge](n,t);if(this[le].has(t)){if(s>this[qe])return ze(this,this[le].get(t)),!1;let c=this[le].get(t).value;return this[be]&&(this[Li]||this[be](t,c.value)),c.now=a,c.maxAge=i,c.value=n,this[we]+=s-c.length,c.length=s,this.get(t),at(this),!0}let r=new Yt(t,n,s,a,i);return r.length>this[qe]?(this[be]&&this[be](t,n),!1):(this[we]+=r.length,this[H].unshift(r),this[le].set(t,this[H].head),at(this),!0)}has(t){if(!this[le].has(t))return!1;let n=this[le].get(t).value;return!Dt(this,n)}get(t){return Kt(this,t,!0)}peek(t){return Kt(this,t,!1)}pop(){let t=this[H].tail;return t?(ze(this,t),t.value):null}del(t){ze(this,this[le].get(t))}load(t){this.reset();let n=Date.now();for(let i=t.length-1;i>=0;i--){let a=t[i],s=a.e||0;if(s===0)this.set(a.k,a.v);else{let r=s-n;r>0&&this.set(a.k,a.v,r)}}}prune(){this[le].forEach((t,n)=>Kt(this,n,!1))}},Kt=(e,t,n)=>{let i=e[le].get(t);if(i){let a=i.value;if(Dt(e,a)){if(ze(e,i),!e[st])return}else n&&(e[ki]&&(i.value.now=Date.now()),e[H].unshiftNode(i));return a.value}},Dt=(e,t)=>{if(!t||!t.maxAge&&!e[Me])return!1;let n=Date.now()-t.now;return t.maxAge?n>t.maxAge:e[Me]&&n>e[Me]},at=e=>{if(e[we]>e[qe])for(let t=e[H].tail;e[we]>e[qe]&&t!==null;){let n=t.prev;ze(e,t),t=n}},ze=(e,t)=>{if(t){let n=t.value;e[be]&&e[be](n.key,n.value),e[we]-=n.length,e[le].delete(n.key),e[H].removeNode(t)}},Yt=class{constructor(t,n,i,a,s){this.key=t,this.value=n,this.length=i,this.now=a,this.maxAge=s||0}},Ti=(e,t,n,i)=>{let a=n.value;Dt(e,a)&&(ze(e,n),e[st]||(a=void 0)),a&&t.call(i,a.value,a.key,e)};qi.exports=Zt});var Bi=R((fl,Mi)=>{"use strict";I();var Ua=en(),Va=10;Mi.exports=class{constructor({document:t}){this.document=t,this.cache=new Ua({max:Va})}getProcessed(t){return this.cache.get(t)}setProcessed(t,n){this.cache.set(t,n)}}});var Ji=R((gl,Pi)=>{"use strict";I();var{isArray:tn,isObject:lt,isString:_t}=z(),{asArray:Ga}=W(),{prependBase:nn}=ve(),ot=X(),Fi=Bi(),Hi=10;Pi.exports=class{constructor({sharedCache:t}){this.perOpCache=new Map,this.sharedCache=t}async resolve({activeCtx:t,context:n,documentLoader:i,base:a,cycles:s=new Set}){n&&lt(n)&&n["@context"]&&(n=n["@context"]),n=Ga(n);let r=[];for(let o of n){if(_t(o)){let h=this._get(o);h||(h=await this._resolveRemoteContext({activeCtx:t,url:o,documentLoader:i,base:a,cycles:s})),tn(h)?r.push(...h):r.push(h);continue}if(o===null){r.push(new Fi({document:null}));continue}lt(o)||za(n);let c=JSON.stringify(o),u=this._get(c);u||(u=new Fi({document:o}),this._cacheResolvedContext({key:c,resolved:u,tag:"static"})),r.push(u)}return r}_get(t){let n=this.perOpCache.get(t);if(!n){let i=this.sharedCache.get(t);i&&(n=i.get("static"),n&&this.perOpCache.set(t,n))}return n}_cacheResolvedContext({key:t,resolved:n,tag:i}){if(this.perOpCache.set(t,n),i!==void 0){let a=this.sharedCache.get(t);a||(a=new Map,this.sharedCache.set(t,a)),a.set(i,n)}return n}async _resolveRemoteContext({activeCtx:t,url:n,documentLoader:i,base:a,cycles:s}){n=nn(a,n);let{context:r,remoteDoc:o}=await this._fetchContext({activeCtx:t,url:n,documentLoader:i,cycles:s});a=o.documentUrl||n,rn({context:r,base:a});let c=await this.resolve({activeCtx:t,context:r,documentLoader:i,base:a,cycles:s});return this._cacheResolvedContext({key:n,resolved:c,tag:o.tag}),c}async _fetchContext({activeCtx:t,url:n,documentLoader:i,cycles:a}){if(a.size>Hi)throw new ot("Maximum number of @context URLs exceeded.","jsonld.ContextUrlError",{code:t.processingMode==="json-ld-1.0"?"loading remote context failed":"context overflow",max:Hi});if(a.has(n))throw new ot("Cyclical @context URLs detected.","jsonld.ContextUrlError",{code:t.processingMode==="json-ld-1.0"?"recursive context inclusion":"context overflow",url:n});a.add(n);let s,r;try{r=await i(n),s=r.document||null,_t(s)&&(s=JSON.parse(s))}catch(o){throw new ot(`Dereferencing a URL did not result in a valid JSON-LD object. Possible causes are an inaccessible URL perhaps due to a same-origin policy (ensure the server uses CORS if you are using client-side JavaScript), too many redirects, a non-JSON response, or more than one HTTP Link Header was provided for a remote context. URL: "${n}".`,"jsonld.InvalidUrl",{code:"loading remote context failed",url:n,cause:o})}if(!lt(s))throw new ot(`Dereferencing a URL did not result in a JSON object. The response was valid JSON, but it was not a JSON object. URL: "${n}".`,"jsonld.InvalidUrl",{code:"invalid remote context",url:n});return"@context"in s?s={"@context":s["@context"]}:s={"@context":{}},r.contextUrl&&(tn(s["@context"])||(s["@context"]=[s["@context"]]),s["@context"].push(r.contextUrl)),{context:s,remoteDoc:r}}};function za(e){throw new ot("Invalid JSON-LD syntax; @context must be an object.","jsonld.SyntaxError",{code:"invalid local context",context:e})}function rn({context:e,base:t}){if(!e)return;let n=e["@context"];if(_t(n)){e["@context"]=nn(t,n);return}if(tn(n)){for(let i=0;i<n.length;++i){let a=n[i];if(_t(a)){n[i]=nn(t,a);continue}lt(a)&&rn({context:{"@context":a},base:t})}return}if(lt(n))for(let i in n)rn({context:n[i],base:t})}});var Ui=R((yl,Ci)=>{"use strict";I();Ci.exports=St().NQuads});var $e=R((bl,zi)=>{"use strict";I();var an=X(),{isArray:$a}=z(),{asArray:Vi}=W(),Q={};zi.exports=Q;Q.defaultEventHandler=null;Q.setupEventHandler=({options:e={}})=>{let t=[].concat(e.safe?Q.safeEventHandler:[],e.eventHandler?Vi(e.eventHandler):[],Q.defaultEventHandler?Q.defaultEventHandler:[]);return t.length===0?null:t};Q.handleEvent=({event:e,options:t})=>{Gi({event:e,handlers:t.eventHandler})};function Gi({event:e,handlers:t}){let n=!0;for(let i=0;n&&i<t.length;++i){n=!1;let a=t[i];if($a(a))n=Gi({event:e,handlers:a});else if(typeof a=="function")a({event:e,next:()=>{n=!0}});else if(typeof a=="object")e.code in a?a[e.code]({event:e,next:()=>{n=!0}}):n=!0;else throw new an("Invalid event handler.","jsonld.InvalidEventHandler",{event:e})}return n}var Xa=new Set(["empty object","free-floating scalar","invalid @language value","invalid property","null @id value","null @value value","object with only @id","object with only @language","object with only @list","object with only @value","relative @id reference","relative @type reference","relative @vocab reference","reserved @id value","reserved @reverse value","reserved term","blank node predicate","relative graph reference","relative object reference","relative predicate reference","relative subject reference","rdfDirection not set"]);Q.safeEventHandler=function({event:t,next:n}){if(t.level==="warning"&&Xa.has(t.code))throw new an("Safe mode validation error.","jsonld.ValidationError",{event:t});n()};Q.logEventHandler=function({event:t,next:n}){console.log(`EVENT: ${t.message}`,{event:t}),n()};Q.logWarningEventHandler=function({event:t,next:n}){t.level==="warning"&&console.warn(`WARNING: ${t.message}`,{event:t}),n()};Q.unhandledEventHandler=function({event:t}){throw new an("No handler for event.","jsonld.UnhandledEvent",{event:t})};Q.setDefaultEventHandler=function({eventHandler:e}={}){Q.defaultEventHandler=e?Vi(e):null}});var Ne=R((xl,Qi)=>{"use strict";I();var $i=W(),S=X(),{isArray:Xi,isObject:Oe,isString:$,isUndefined:Wa}=z(),{isAbsolute:Be,isRelative:Qa,prependBase:ct}=ve(),{handleEvent:We}=$e(),{REGEX_BCP47:Ka,REGEX_KEYWORD:At,asArray:Wi,compareShortestLeast:Za}=W(),jt=new Map,Ya=1e4,k={};Qi.exports=k;k.process=async({activeCtx:e,localCtx:t,options:n,propagate:i=!0,overrideProtected:a=!1,cycles:s=new Set})=>{if(Oe(t)&&"@context"in t&&Xi(t["@context"])&&(t=t["@context"]),Wi(t).length===0)return e;let o=[],c=[({event:f,next:l})=>{o.push(f),l()}];n.eventHandler&&c.push(n.eventHandler);let u=n;n={...n,eventHandler:c};let h=await n.contextResolver.resolve({activeCtx:e,context:t,documentLoader:n.documentLoader,base:n.base});Oe(h[0].document)&&typeof h[0].document["@propagate"]=="boolean"&&(i=h[0].document["@propagate"]);let p=e;!i&&!p.previousContext&&(p=p.clone(),p.previousContext=e);for(let f of h){let{document:l}=f;if(e=p,l===null){if(!a&&Object.keys(e.protected).length!==0)throw new S("Tried to nullify a context with protected terms outside of a term definition.","jsonld.SyntaxError",{code:"invalid context nullification"});p=e=k.getInitialContext(n).clone();continue}let d=f.getProcessed(e);if(d){if(u.eventHandler)for(let g of d.events)We({event:g,options:u});p=e=d.context;continue}if(Oe(l)&&"@context"in l&&(l=l["@context"]),!Oe(l))throw new S("Invalid JSON-LD syntax; @context must be an object.","jsonld.SyntaxError",{code:"invalid local context",context:l});p=p.clone();let m=new Map;if("@version"in l){if(l["@version"]!==1.1)throw new S("Unsupported JSON-LD version: "+l["@version"],"jsonld.UnsupportedVersion",{code:"invalid @version value",context:l});if(e.processingMode&&e.processingMode==="json-ld-1.0")throw new S("@version: "+l["@version"]+" not compatible with "+e.processingMode,"jsonld.ProcessingModeConflict",{code:"processing mode conflict",context:l});p.processingMode="json-ld-1.1",p["@version"]=l["@version"],m.set("@version",!0)}if(p.processingMode=p.processingMode||e.processingMode,"@base"in l){let g=l["@base"];if(!(g===null||Be(g)))if(Qa(g))g=ct(p["@base"],g);else throw new S('Invalid JSON-LD syntax; the value of "@base" in a @context must be an absolute IRI, a relative IRI, or null.',"jsonld.SyntaxError",{code:"invalid base IRI",context:l});p["@base"]=g,m.set("@base",!0)}if("@vocab"in l){let g=l["@vocab"];if(g===null)delete p["@vocab"];else if($(g)){if(!Be(g)&&k.processingMode(p,1))throw new S('Invalid JSON-LD syntax; the value of "@vocab" in a @context must be an absolute IRI.',"jsonld.SyntaxError",{code:"invalid vocab mapping",context:l});{let y=Xe(p,g,{vocab:!0,base:!0},void 0,void 0,n);Be(y)||n.eventHandler&&We({event:{type:["JsonLdEvent"],code:"relative @vocab reference",level:"warning",message:"Relative @vocab reference found.",details:{vocab:y}},options:n}),p["@vocab"]=y}}else throw new S('Invalid JSON-LD syntax; the value of "@vocab" in a @context must be a string or null.',"jsonld.SyntaxError",{code:"invalid vocab mapping",context:l});m.set("@vocab",!0)}if("@language"in l){let g=l["@language"];if(g===null)delete p["@language"];else if($(g))g.match(Ka)||n.eventHandler&&We({event:{type:["JsonLdEvent"],code:"invalid @language value",level:"warning",message:"@language value must be valid BCP47.",details:{language:g}},options:n}),p["@language"]=g.toLowerCase();else throw new S('Invalid JSON-LD syntax; the value of "@language" in a @context must be a string or null.',"jsonld.SyntaxError",{code:"invalid default language",context:l});m.set("@language",!0)}if("@direction"in l){let g=l["@direction"];if(e.processingMode==="json-ld-1.0")throw new S("Invalid JSON-LD syntax; @direction not compatible with "+e.processingMode,"jsonld.SyntaxError",{code:"invalid context member",context:l});if(g===null)delete p["@direction"];else{if(g!=="ltr"&&g!=="rtl")throw new S('Invalid JSON-LD syntax; the value of "@direction" in a @context must be null, "ltr", or "rtl".',"jsonld.SyntaxError",{code:"invalid base direction",context:l});p["@direction"]=g}m.set("@direction",!0)}if("@propagate"in l){let g=l["@propagate"];if(e.processingMode==="json-ld-1.0")throw new S("Invalid JSON-LD syntax; @propagate not compatible with "+e.processingMode,"jsonld.SyntaxError",{code:"invalid context entry",context:l});if(typeof g!="boolean")throw new S("Invalid JSON-LD syntax; @propagate value must be a boolean.","jsonld.SyntaxError",{code:"invalid @propagate value",context:t});m.set("@propagate",!0)}if("@import"in l){let g=l["@import"];if(e.processingMode==="json-ld-1.0")throw new S("Invalid JSON-LD syntax; @import not compatible with "+e.processingMode,"jsonld.SyntaxError",{code:"invalid context entry",context:l});if(!$(g))throw new S("Invalid JSON-LD syntax; @import must be a string.","jsonld.SyntaxError",{code:"invalid @import value",context:t});let y=await n.contextResolver.resolve({activeCtx:e,context:g,documentLoader:n.documentLoader,base:n.base});if(y.length!==1)throw new S("Invalid JSON-LD syntax; @import must reference a single context.","jsonld.SyntaxError",{code:"invalid remote context",context:t});let v=y[0].getProcessed(e);if(v)l=v;else{let w=y[0].document;if("@import"in w)throw new S("Invalid JSON-LD syntax: imported context must not include @import.","jsonld.SyntaxError",{code:"invalid context entry",context:t});for(let b in w)l.hasOwnProperty(b)||(l[b]=w[b]);y[0].setProcessed(e,l)}m.set("@import",!0)}m.set("@protected",l["@protected"]||!1);for(let g in l)if(k.createTermDefinition({activeCtx:p,localCtx:l,term:g,defined:m,options:n,overrideProtected:a}),Oe(l[g])&&"@context"in l[g]){let y=l[g]["@context"],v=!0;if($(y)){let w=ct(n.base,y);s.has(w)?v=!1:s.add(w)}if(v)try{await k.process({activeCtx:p.clone(),localCtx:l[g]["@context"],overrideProtected:!0,options:n,cycles:s})}catch{throw new S("Invalid JSON-LD syntax; invalid scoped context.","jsonld.SyntaxError",{code:"invalid scoped context",context:l[g]["@context"],term:g})}}f.setProcessed(e,{context:p,events:o})}return p};k.createTermDefinition=({activeCtx:e,localCtx:t,term:n,defined:i,options:a,overrideProtected:s=!1})=>{if(i.has(n)){if(i.get(n))return;throw new S("Cyclical context definition detected.","jsonld.CyclicalContext",{code:"cyclic IRI mapping",context:t,term:n})}i.set(n,!1);let r;if(t.hasOwnProperty(n)&&(r=t[n]),n==="@type"&&Oe(r)&&(r["@container"]||"@set")==="@set"&&k.processingMode(e,1.1)){let l=["@container","@id","@protected"],d=Object.keys(r);if(d.length===0||d.some(m=>!l.includes(m)))throw new S("Invalid JSON-LD syntax; keywords cannot be overridden.","jsonld.SyntaxError",{code:"keyword redefinition",context:t,term:n})}else{if(k.isKeyword(n))throw new S("Invalid JSON-LD syntax; keywords cannot be overridden.","jsonld.SyntaxError",{code:"keyword redefinition",context:t,term:n});if(n.match(At)){a.eventHandler&&We({event:{type:["JsonLdEvent"],code:"reserved term",level:"warning",message:'Terms beginning with "@" are reserved for future use and dropped.',details:{term:n}},options:a});return}else if(n==="")throw new S("Invalid JSON-LD syntax; a term cannot be an empty string.","jsonld.SyntaxError",{code:"invalid term definition",context:t})}let o=e.mappings.get(n);e.mappings.has(n)&&e.mappings.delete(n);let c=!1;if(($(r)||r===null)&&(c=!0,r={"@id":r}),!Oe(r))throw new S("Invalid JSON-LD syntax; @context term values must be strings or objects.","jsonld.SyntaxError",{code:"invalid term definition",context:t});let u={};e.mappings.set(n,u),u.reverse=!1;let h=["@container","@id","@language","@reverse","@type"];k.processingMode(e,1.1)&&h.push("@context","@direction","@index","@nest","@prefix","@protected");for(let l in r)if(!h.includes(l))throw new S("Invalid JSON-LD syntax; a term definition must not contain "+l,"jsonld.SyntaxError",{code:"invalid term definition",context:t});let p=n.indexOf(":");if(u._termHasColon=p>0,"@reverse"in r){if("@id"in r)throw new S("Invalid JSON-LD syntax; a @reverse term definition must not contain @id.","jsonld.SyntaxError",{code:"invalid reverse property",context:t});if("@nest"in r)throw new S("Invalid JSON-LD syntax; a @reverse term definition must not contain @nest.","jsonld.SyntaxError",{code:"invalid reverse property",context:t});let l=r["@reverse"];if(!$(l))throw new S("Invalid JSON-LD syntax; a @context @reverse value must be a string.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t});if(l.match(At)){a.eventHandler&&We({event:{type:["JsonLdEvent"],code:"reserved @reverse value",level:"warning",message:'@reverse values beginning with "@" are reserved for future use and dropped.',details:{reverse:l}},options:a}),o?e.mappings.set(n,o):e.mappings.delete(n);return}let d=Xe(e,l,{vocab:!0,base:!1},t,i,a);if(!Be(d))throw new S("Invalid JSON-LD syntax; a @context @reverse value must be an absolute IRI or a blank node identifier.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t});u["@id"]=d,u.reverse=!0}else if("@id"in r){let l=r["@id"];if(l&&!$(l))throw new S("Invalid JSON-LD syntax; a @context @id value must be an array of strings or a string.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t});if(l===null)u["@id"]=null;else if(!k.isKeyword(l)&&l.match(At)){a.eventHandler&&We({event:{type:["JsonLdEvent"],code:"reserved @id value",level:"warning",message:'@id values beginning with "@" are reserved for future use and dropped.',details:{id:l}},options:a}),o?e.mappings.set(n,o):e.mappings.delete(n);return}else if(l!==n){if(l=Xe(e,l,{vocab:!0,base:!1},t,i,a),!Be(l)&&!k.isKeyword(l))throw new S("Invalid JSON-LD syntax; a @context @id value must be an absolute IRI, a blank node identifier, or a keyword.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t});if(n.match(/(?::[^:])|\//)){let d=new Map(i).set(n,!0);if(Xe(e,n,{vocab:!0,base:!1},t,d,a)!==l)throw new S("Invalid JSON-LD syntax; term in form of IRI must expand to definition.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t})}u["@id"]=l,u._prefix=c&&!u._termHasColon&&l.match(/[:\/\?#\[\]@]$/)!==null}}if(!("@id"in u))if(u._termHasColon){let l=n.substr(0,p);if(t.hasOwnProperty(l)&&k.createTermDefinition({activeCtx:e,localCtx:t,term:l,defined:i,options:a}),e.mappings.has(l)){let d=n.substr(p+1);u["@id"]=e.mappings.get(l)["@id"]+d}else u["@id"]=n}else if(n==="@type")u["@id"]=n;else{if(!("@vocab"in e))throw new S("Invalid JSON-LD syntax; @context terms must define an @id.","jsonld.SyntaxError",{code:"invalid IRI mapping",context:t,term:n});u["@id"]=e["@vocab"]+n}if((r["@protected"]===!0||i.get("@protected")===!0&&r["@protected"]!==!1)&&(e.protected[n]=!0,u.protected=!0),i.set(n,!0),"@type"in r){let l=r["@type"];if(!$(l))throw new S("Invalid JSON-LD syntax; an @context @type value must be a string.","jsonld.SyntaxError",{code:"invalid type mapping",context:t});if(l==="@json"||l==="@none"){if(k.processingMode(e,1))throw new S(`Invalid JSON-LD syntax; an @context @type value must not be "${l}" in JSON-LD 1.0 mode.`,"jsonld.SyntaxError",{code:"invalid type mapping",context:t})}else if(l!=="@id"&&l!=="@vocab"){if(l=Xe(e,l,{vocab:!0,base:!1},t,i,a),!Be(l))throw new S("Invalid JSON-LD syntax; an @context @type value must be an absolute IRI.","jsonld.SyntaxError",{code:"invalid type mapping",context:t});if(l.indexOf("_:")===0)throw new S("Invalid JSON-LD syntax; an @context @type value must be an IRI, not a blank node identifier.","jsonld.SyntaxError",{code:"invalid type mapping",context:t})}u["@type"]=l}if("@container"in r){let l=$(r["@container"])?[r["@container"]]:r["@container"]||[],d=["@list","@set","@index","@language"],m=!0,g=l.includes("@set");if(k.processingMode(e,1.1)){if(d.push("@graph","@id","@type"),l.includes("@list")){if(l.length!==1)throw new S("Invalid JSON-LD syntax; @context @container with @list must have no other values","jsonld.SyntaxError",{code:"invalid container mapping",context:t})}else if(l.includes("@graph")){if(l.some(y=>y!=="@graph"&&y!=="@id"&&y!=="@index"&&y!=="@set"))throw new S("Invalid JSON-LD syntax; @context @container with @graph must have no other values other than @id, @index, and @set","jsonld.SyntaxError",{code:"invalid container mapping",context:t})}else m&=l.length<=(g?2:1);if(l.includes("@type")&&(u["@type"]=u["@type"]||"@id",!["@id","@vocab"].includes(u["@type"])))throw new S("Invalid JSON-LD syntax; container: @type requires @type to be @id or @vocab.","jsonld.SyntaxError",{code:"invalid type mapping",context:t})}else m&=!Xi(r["@container"]),m&=l.length<=1;if(m&=l.every(y=>d.includes(y)),m&=!(g&&l.includes("@list")),!m)throw new S("Invalid JSON-LD syntax; @context @container value must be one of the following: "+d.join(", "),"jsonld.SyntaxError",{code:"invalid container mapping",context:t});if(u.reverse&&!l.every(y=>["@index","@set"].includes(y)))throw new S("Invalid JSON-LD syntax; @context @container value for a @reverse type definition must be @index or @set.","jsonld.SyntaxError",{code:"invalid reverse property",context:t});u["@container"]=l}if("@index"in r){if(!("@container"in r)||!u["@container"].includes("@index"))throw new S(`Invalid JSON-LD syntax; @index without @index in @container: "${r["@index"]}" on term "${n}".`,"jsonld.SyntaxError",{code:"invalid term definition",context:t});if(!$(r["@index"])||r["@index"].indexOf("@")===0)throw new S(`Invalid JSON-LD syntax; @index must expand to an IRI: "${r["@index"]}" on term "${n}".`,"jsonld.SyntaxError",{code:"invalid term definition",context:t});u["@index"]=r["@index"]}if("@context"in r&&(u["@context"]=r["@context"]),"@language"in r&&!("@type"in r)){let l=r["@language"];if(l!==null&&!$(l))throw new S("Invalid JSON-LD syntax; @context @language value must be a string or null.","jsonld.SyntaxError",{code:"invalid language mapping",context:t});l!==null&&(l=l.toLowerCase()),u["@language"]=l}if("@prefix"in r){if(n.match(/:|\//))throw new S("Invalid JSON-LD syntax; @context @prefix used on a compact IRI term","jsonld.SyntaxError",{code:"invalid term definition",context:t});if(k.isKeyword(u["@id"]))throw new S("Invalid JSON-LD syntax; keywords may not be used as prefixes","jsonld.SyntaxError",{code:"invalid term definition",context:t});if(typeof r["@prefix"]=="boolean")u._prefix=r["@prefix"]===!0;else throw new S("Invalid JSON-LD syntax; @context value for @prefix must be boolean","jsonld.SyntaxError",{code:"invalid @prefix value",context:t})}if("@direction"in r){let l=r["@direction"];if(l!==null&&l!=="ltr"&&l!=="rtl")throw new S('Invalid JSON-LD syntax; @direction value must be null, "ltr", or "rtl".',"jsonld.SyntaxError",{code:"invalid base direction",context:t});u["@direction"]=l}if("@nest"in r){let l=r["@nest"];if(!$(l)||l!=="@nest"&&l.indexOf("@")===0)throw new S("Invalid JSON-LD syntax; @context @nest value must be a string which is not a keyword other than @nest.","jsonld.SyntaxError",{code:"invalid @nest value",context:t});u["@nest"]=l}let f=u["@id"];if(f==="@context"||f==="@preserve")throw new S("Invalid JSON-LD syntax; @context and @preserve cannot be aliased.","jsonld.SyntaxError",{code:"invalid keyword alias",context:t});if(o&&o.protected&&!s&&(e.protected[n]=!0,u.protected=!0,!sn(o,u)))throw new S("Invalid JSON-LD syntax; tried to redefine a protected term.","jsonld.SyntaxError",{code:"protected term redefinition",context:t,term:n})};k.expandIri=(e,t,n,i)=>Xe(e,t,n,void 0,void 0,i);function Xe(e,t,n,i,a,s){if(t===null||!$(t)||k.isKeyword(t))return t;if(t.match(At))return null;if(i&&i.hasOwnProperty(t)&&a.get(t)!==!0&&k.createTermDefinition({activeCtx:e,localCtx:i,term:t,defined:a,options:s}),n=n||{},n.vocab){let o=e.mappings.get(t);if(o===null)return null;if(Oe(o)&&"@id"in o)return o["@id"]}let r=t.indexOf(":");if(r>0){let o=t.substr(0,r),c=t.substr(r+1);if(o==="_"||c.indexOf("//")===0)return t;i&&i.hasOwnProperty(o)&&k.createTermDefinition({activeCtx:e,localCtx:i,term:o,defined:a,options:s});let u=e.mappings.get(o);if(u&&u._prefix)return u["@id"]+c;if(Be(t))return t}if(n.vocab&&"@vocab"in e)t=e["@vocab"]+t;else if(n.base){let o,c;"@base"in e?e["@base"]?(c=ct(s.base,e["@base"]),o=ct(c,t)):(c=e["@base"],o=t):(c=s.base,o=ct(s.base,t)),t=o}return t}k.getInitialContext=e=>{let t=JSON.stringify({processingMode:e.processingMode}),n=jt.get(t);if(n)return n;let i={processingMode:e.processingMode,mappings:new Map,inverse:null,getInverse:a,clone:o,revertToPreviousContext:c,protected:{}};return jt.size===Ya&&jt.clear(),jt.set(t,i),i;function a(){let u=this;if(u.inverse)return u.inverse;let h=u.inverse={},p=u.fastCurieMap={},f={},l=(u["@language"]||"@none").toLowerCase(),d=u["@direction"],m=u.mappings,g=[...m.keys()].sort(Za);for(let y of g){let v=m.get(y);if(v===null)continue;let w=v["@container"]||"@none";if(w=[].concat(w).sort().join(""),v["@id"]===null)continue;let b=Wi(v["@id"]);for(let E of b){let x=h[E],M=k.isKeyword(E);if(x)!M&&!v._termHasColon&&f[E].push(y);else if(h[E]=x={},!M&&!v._termHasColon){f[E]=[y];let A={iri:E,terms:f[E]};E[0]in p?p[E[0]].push(A):p[E[0]]=[A]}if(x[w]||(x[w]={"@language":{},"@type":{},"@any":{}}),x=x[w],r(y,x["@any"],"@none"),v.reverse)r(y,x["@type"],"@reverse");else if(v["@type"]==="@none")r(y,x["@any"],"@none"),r(y,x["@language"],"@none"),r(y,x["@type"],"@none");else if("@type"in v)r(y,x["@type"],v["@type"]);else if("@language"in v&&"@direction"in v){let A=v["@language"],B=v["@direction"];A&&B?r(y,x["@language"],`${A}_${B}`.toLowerCase()):A?r(y,x["@language"],A.toLowerCase()):B?r(y,x["@language"],`_${B}`):r(y,x["@language"],"@null")}else"@language"in v?r(y,x["@language"],(v["@language"]||"@null").toLowerCase()):"@direction"in v?v["@direction"]?r(y,x["@language"],`_${v["@direction"]}`):r(y,x["@language"],"@none"):d?(r(y,x["@language"],`_${d}`),r(y,x["@language"],"@none"),r(y,x["@type"],"@none")):(r(y,x["@language"],l),r(y,x["@language"],"@none"),r(y,x["@type"],"@none"))}}for(let y in p)s(p,y,1);return h}function s(u,h,p){let f=u[h],l=u[h]={},d,m;for(let g of f)d=g.iri,p>=d.length?m="":m=d[p],m in l?l[m].push(g):l[m]=[g];for(let g in l)g!==""&&s(l,g,p+1)}function r(u,h,p){h.hasOwnProperty(p)||(h[p]=u)}function o(){let u={};return u.mappings=$i.clone(this.mappings),u.clone=this.clone,u.inverse=null,u.getInverse=this.getInverse,u.protected=$i.clone(this.protected),this.previousContext&&(u.previousContext=this.previousContext.clone()),u.revertToPreviousContext=this.revertToPreviousContext,"@base"in this&&(u["@base"]=this["@base"]),"@language"in this&&(u["@language"]=this["@language"]),"@vocab"in this&&(u["@vocab"]=this["@vocab"]),u}function c(){return this.previousContext?this.previousContext.clone():this}};k.getContextValue=(e,t,n)=>{if(t===null)return n==="@context"?void 0:null;if(e.mappings.has(t)){let i=e.mappings.get(t);if(Wa(n))return i;if(i.hasOwnProperty(n))return i[n]}if(n==="@language"&&n in e||n==="@direction"&&n in e)return e[n];if(n!=="@context")return null};k.processingMode=(e,t)=>t.toString()>="1.1"?!e.processingMode||e.processingMode>="json-ld-"+t.toString():e.processingMode==="json-ld-1.0";k.isKeyword=e=>{if(!$(e)||e[0]!=="@")return!1;switch(e){case"@base":case"@container":case"@context":case"@default":case"@direction":case"@embed":case"@explicit":case"@graph":case"@id":case"@included":case"@index":case"@json":case"@language":case"@list":case"@nest":case"@none":case"@omitDefault":case"@prefix":case"@preserve":case"@protected":case"@requireAll":case"@reverse":case"@set":case"@type":case"@value":case"@version":case"@vocab":return!0}return!1};function sn(e,t){if(!(e&&typeof e=="object")||!(t&&typeof t=="object"))return e===t;let n=Array.isArray(e);if(n!==Array.isArray(t))return!1;if(n){if(e.length!==t.length)return!1;for(let s=0;s<e.length;++s)if(!sn(e[s],t[s]))return!1;return!0}let i=Object.keys(e),a=Object.keys(t);if(i.length!==a.length)return!1;for(let s in e){let r=e[s],o=t[s];if(s==="@container"&&Array.isArray(r)&&Array.isArray(o)&&(r=r.slice().sort(),o=o.slice().sort()),!sn(r,o))return!1}return!0}});var nr=R((El,tr)=>{"use strict";I();var q=X(),{isArray:ie,isObject:te,isEmptyObject:cn,isString:U,isUndefined:kt}=z(),{isList:on,isValue:dn,isGraph:es,isSubject:ts}=de(),{expandIri:F,getContextValue:Z,isKeyword:un,process:dt,processingMode:Lt}=Ne(),{isAbsolute:Tt}=ve(),{REGEX_BCP47:Ki,REGEX_KEYWORD:ns,addValue:K,asArray:ce,getValues:is,validateTypeValue:rs}=W(),{handleEvent:ne}=$e(),Re={};tr.exports=Re;Re.expand=async({activeCtx:e,activeProperty:t=null,element:n,options:i={},insideList:a=!1,insideIndex:s=!1,typeScopedContext:r=null})=>{if(n==null)return null;if(t==="@default"&&(i=Object.assign({},i,{isFrame:!1})),!ie(n)&&!te(n))return!a&&(t===null||F(e,t,{vocab:!0},i)==="@graph")?(i.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"free-floating scalar",level:"warning",message:"Dropping free-floating scalar not in a list.",details:{value:n}},options:i}),null):er({activeCtx:e,activeProperty:t,value:n,options:i});if(ie(n)){let d=[],m=Z(e,t,"@container")||[];a=a||m.includes("@list");for(let g=0;g<n.length;++g){let y=await Re.expand({activeCtx:e,activeProperty:t,element:n[g],options:i,insideIndex:s,typeScopedContext:r});a&&ie(y)&&(y={"@list":y}),y!==null&&(ie(y)?d=d.concat(y):d.push(y))}return d}let o=F(e,t,{vocab:!0},i),c=Z(e,t,"@context");r=r||(e.previousContext?e:null);let u=Object.keys(n).sort(),h=!s;if(h&&r&&u.length<=2&&!u.includes("@context"))for(let d of u){let m=F(r,d,{vocab:!0},i);if(m==="@value"){h=!1,e=r;break}if(m==="@id"&&u.length===1){h=!1;break}}h&&(e=e.revertToPreviousContext()),kt(c)||(e=await dt({activeCtx:e,localCtx:c,propagate:!0,overrideProtected:!0,options:i})),"@context"in n&&(e=await dt({activeCtx:e,localCtx:n["@context"],options:i})),r=e;let p=null;for(let d of u)if(F(e,d,{vocab:!0},i)==="@type"){p=p||d;let g=n[d],y=Array.isArray(g)?g.length>1?g.slice().sort():g:[g];for(let v of y){let w=Z(r,v,"@context");kt(w)||(e=await dt({activeCtx:e,localCtx:w,options:i,propagate:!1}))}}let f={};await Yi({activeCtx:e,activeProperty:t,expandedActiveProperty:o,element:n,expandedParent:f,options:i,insideList:a,typeKey:p,typeScopedContext:r}),u=Object.keys(f);let l=u.length;if("@value"in f){if("@type"in f&&("@language"in f||"@direction"in f))throw new q('Invalid JSON-LD syntax; an element containing "@value" may not contain both "@type" and either "@language" or "@direction".',"jsonld.SyntaxError",{code:"invalid value object",element:f});let d=l-1;if("@type"in f&&(d-=1),"@index"in f&&(d-=1),"@language"in f&&(d-=1),"@direction"in f&&(d-=1),d!==0)throw new q('Invalid JSON-LD syntax; an element containing "@value" may only have an "@index" property and either "@type" or either or both "@language" or "@direction".',"jsonld.SyntaxError",{code:"invalid value object",element:f});let m=f["@value"]===null?[]:ce(f["@value"]),g=is(f,"@type");if(!(Lt(e,1.1)&&g.includes("@json")&&g.length===1))if(m.length===0)i.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"null @value value",level:"warning",message:"Dropping null @value value.",details:{value:f}},options:i}),f=null;else{if(!m.every(y=>U(y)||cn(y))&&"@language"in f)throw new q("Invalid JSON-LD syntax; only strings may be language-tagged.","jsonld.SyntaxError",{code:"invalid language-tagged value",element:f});if(!g.every(y=>Tt(y)&&!(U(y)&&y.indexOf("_:")===0)||cn(y)))throw new q('Invalid JSON-LD syntax; an element containing "@value" and "@type" must have an absolute IRI for the value of "@type".',"jsonld.SyntaxError",{code:"invalid typed value",element:f})}}else if("@type"in f&&!ie(f["@type"]))f["@type"]=[f["@type"]];else if("@set"in f||"@list"in f){if(l>1&&!(l===2&&"@index"in f))throw new q('Invalid JSON-LD syntax; if an element has the property "@set" or "@list", then it can have at most one other property that is "@index".',"jsonld.SyntaxError",{code:"invalid set or list object",element:f});"@set"in f&&(f=f["@set"],u=Object.keys(f),l=u.length)}else l===1&&"@language"in f&&(i.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"object with only @language",level:"warning",message:"Dropping object with only @language.",details:{value:f}},options:i}),f=null);return te(f)&&!i.keepFreeFloatingNodes&&!a&&(t===null||o==="@graph"||(Z(e,t,"@container")||[]).includes("@graph"))&&(f=Zi({value:f,count:l,options:i})),f};function Zi({value:e,count:t,options:n}){if(t===0||"@value"in e||"@list"in e||t===1&&"@id"in e){if(n.eventHandler){let i,a;t===0?(i="empty object",a="Dropping empty object."):"@value"in e?(i="object with only @value",a="Dropping object with only @value."):"@list"in e?(i="object with only @list",a="Dropping object with only @list."):t===1&&"@id"in e&&(i="object with only @id",a="Dropping object with only @id."),ne({event:{type:["JsonLdEvent"],code:i,level:"warning",message:a,details:{value:e}},options:n})}return null}return e}async function Yi({activeCtx:e,activeProperty:t,expandedActiveProperty:n,element:i,expandedParent:a,options:s={},insideList:r,typeKey:o,typeScopedContext:c}){let u=Object.keys(i).sort(),h=[],p,f=i[o]&&F(e,ie(i[o])?i[o][0]:i[o],{vocab:!0},{...s,typeExpansion:!0})==="@json";for(let l of u){let d=i[l],m;if(l==="@context")continue;let g=F(e,l,{vocab:!0},s);if(g===null||!(Tt(g)||un(g))){s.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"invalid property",level:"warning",message:"Dropping property that did not expand into an absolute IRI or keyword.",details:{property:l,expandedProperty:g}},options:s});continue}if(un(g)){if(n==="@reverse")throw new q("Invalid JSON-LD syntax; a keyword cannot be used as a @reverse property.","jsonld.SyntaxError",{code:"invalid reverse property map",value:d});if(g in a&&g!=="@included"&&g!=="@type")throw new q("Invalid JSON-LD syntax; colliding keywords detected.","jsonld.SyntaxError",{code:"colliding keywords",keyword:g})}if(g==="@id"){if(!U(d)){if(!s.isFrame)throw new q('Invalid JSON-LD syntax; "@id" value must a string.',"jsonld.SyntaxError",{code:"invalid @id value",value:d});if(te(d)){if(!cn(d))throw new q('Invalid JSON-LD syntax; "@id" value an empty object or array of strings, if framing',"jsonld.SyntaxError",{code:"invalid @id value",value:d})}else if(ie(d)){if(!d.every(b=>U(b)))throw new q('Invalid JSON-LD syntax; "@id" value an empty object or array of strings, if framing',"jsonld.SyntaxError",{code:"invalid @id value",value:d})}else throw new q('Invalid JSON-LD syntax; "@id" value an empty object or array of strings, if framing',"jsonld.SyntaxError",{code:"invalid @id value",value:d})}K(a,"@id",ce(d).map(b=>{if(U(b)){let E=F(e,b,{base:!0},s);return s.eventHandler&&(E===null?ne(b===null?{event:{type:["JsonLdEvent"],code:"null @id value",level:"warning",message:"Null @id found.",details:{id:b}},options:s}:{event:{type:["JsonLdEvent"],code:"reserved @id value",level:"warning",message:"Reserved @id found.",details:{id:b}},options:s}):Tt(E)||ne({event:{type:["JsonLdEvent"],code:"relative @id reference",level:"warning",message:"Relative @id reference found.",details:{id:b,expandedId:E}},options:s})),E}return b}),{propertyIsArray:s.isFrame});continue}if(g==="@type"){te(d)&&(d=Object.fromEntries(Object.entries(d).map(([b,E])=>[F(c,b,{vocab:!0}),ce(E).map(x=>F(c,x,{base:!0,vocab:!0},{...s,typeExpansion:!0}))]))),rs(d,s.isFrame),K(a,"@type",ce(d).map(b=>{if(U(b)){let E=F(c,b,{base:!0,vocab:!0},{...s,typeExpansion:!0});return E!=="@json"&&!Tt(E)&&s.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"relative @type reference",level:"warning",message:"Relative @type reference found.",details:{type:b}},options:s}),E}return b}),{propertyIsArray:!!s.isFrame});continue}if(g==="@included"&&Lt(e,1.1)){let b=ce(await Re.expand({activeCtx:e,activeProperty:t,element:d,options:s}));if(!b.every(E=>ts(E)))throw new q("Invalid JSON-LD syntax; values of @included must expand to node objects.","jsonld.SyntaxError",{code:"invalid @included value",value:d});K(a,"@included",b,{propertyIsArray:!0});continue}if(g==="@graph"&&!(te(d)||ie(d)))throw new q('Invalid JSON-LD syntax; "@graph" value must not be an object or an array.',"jsonld.SyntaxError",{code:"invalid @graph value",value:d});if(g==="@value"){p=d,f&&Lt(e,1.1)?a["@value"]=d:K(a,"@value",d,{propertyIsArray:s.isFrame});continue}if(g==="@language"){if(d===null)continue;if(!U(d)&&!s.isFrame)throw new q('Invalid JSON-LD syntax; "@language" value must be a string.',"jsonld.SyntaxError",{code:"invalid language-tagged string",value:d});d=ce(d).map(b=>U(b)?b.toLowerCase():b);for(let b of d)U(b)&&!b.match(Ki)&&s.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"invalid @language value",level:"warning",message:"@language value must be valid BCP47.",details:{language:b}},options:s});K(a,"@language",d,{propertyIsArray:s.isFrame});continue}if(g==="@direction"){if(!U(d)&&!s.isFrame)throw new q('Invalid JSON-LD syntax; "@direction" value must be a string.',"jsonld.SyntaxError",{code:"invalid base direction",value:d});d=ce(d);for(let b of d)if(U(b)&&b!=="ltr"&&b!=="rtl")throw new q('Invalid JSON-LD syntax; "@direction" must be "ltr" or "rtl".',"jsonld.SyntaxError",{code:"invalid base direction",value:d});K(a,"@direction",d,{propertyIsArray:s.isFrame});continue}if(g==="@index"){if(!U(d))throw new q('Invalid JSON-LD syntax; "@index" value must be a string.',"jsonld.SyntaxError",{code:"invalid @index value",value:d});K(a,"@index",d);continue}if(g==="@reverse"){if(!te(d))throw new q('Invalid JSON-LD syntax; "@reverse" value must be an object.',"jsonld.SyntaxError",{code:"invalid @reverse value",value:d});if(m=await Re.expand({activeCtx:e,activeProperty:"@reverse",element:d,options:s}),"@reverse"in m)for(let E in m["@reverse"])K(a,E,m["@reverse"][E],{propertyIsArray:!0});let b=a["@reverse"]||null;for(let E in m){if(E==="@reverse")continue;b===null&&(b=a["@reverse"]={}),K(b,E,[],{propertyIsArray:!0});let x=m[E];for(let M=0;M<x.length;++M){let A=x[M];if(dn(A)||on(A))throw new q('Invalid JSON-LD syntax; "@reverse" value must not be a @value or an @list.',"jsonld.SyntaxError",{code:"invalid reverse property value",value:m});K(b,E,A,{propertyIsArray:!0})}}continue}if(g==="@nest"){h.push(l);continue}let y=e,v=Z(e,l,"@context");kt(v)||(y=await dt({activeCtx:e,localCtx:v,propagate:!0,overrideProtected:!0,options:s}));let w=Z(e,l,"@container")||[];if(w.includes("@language")&&te(d)){let b=Z(y,l,"@direction");m=as(y,d,b,s)}else if(w.includes("@index")&&te(d)){let b=w.includes("@graph"),E=Z(y,l,"@index")||"@index",x=E!=="@index"&&F(e,E,{vocab:!0},s);m=await ln({activeCtx:y,options:s,activeProperty:l,value:d,asGraph:b,indexKey:E,propertyIndex:x})}else if(w.includes("@id")&&te(d)){let b=w.includes("@graph");m=await ln({activeCtx:y,options:s,activeProperty:l,value:d,asGraph:b,indexKey:"@id"})}else if(w.includes("@type")&&te(d))m=await ln({activeCtx:y.revertToPreviousContext(),options:s,activeProperty:l,value:d,asGraph:!1,indexKey:"@type"});else{let b=g==="@list";if(b||g==="@set"){let E=t;b&&n==="@graph"&&(E=null),m=await Re.expand({activeCtx:y,activeProperty:E,element:d,options:s,insideList:b})}else Z(e,l,"@type")==="@json"?m={"@type":"@json","@value":d}:m=await Re.expand({activeCtx:y,activeProperty:l,element:d,options:s,insideList:!1})}if(!(m===null&&g!=="@value")){if(g!=="@list"&&!on(m)&&w.includes("@list")&&(m={"@list":ce(m)}),w.includes("@graph")&&!w.some(b=>b==="@id"||b==="@index")){if(m=ce(m),s.isFrame||(m=m.filter(b=>{let E=Object.keys(b).length;return Zi({value:b,count:E,options:s})!==null})),m.length===0)continue;m=m.map(b=>({"@graph":ce(b)}))}if(y.mappings.has(l)&&y.mappings.get(l).reverse){let b=a["@reverse"]=a["@reverse"]||{};m=ce(m);for(let E=0;E<m.length;++E){let x=m[E];if(dn(x)||on(x))throw new q('Invalid JSON-LD syntax; "@reverse" value must not be a @value or an @list.',"jsonld.SyntaxError",{code:"invalid reverse property value",value:m});K(b,g,x,{propertyIsArray:!0})}continue}K(a,g,m,{propertyIsArray:!0})}}if("@value"in a&&!(a["@type"]==="@json"&&Lt(e,1.1))){if((te(p)||ie(p))&&!s.isFrame)throw new q('Invalid JSON-LD syntax; "@value" value must not be an object or an array.',"jsonld.SyntaxError",{code:"invalid value object value",value:p})}for(let l of h){let d=ie(i[l])?i[l]:[i[l]];for(let m of d){if(!te(m)||Object.keys(m).some(g=>F(e,g,{vocab:!0},s)==="@value"))throw new q("Invalid JSON-LD syntax; nested value must be a node object.","jsonld.SyntaxError",{code:"invalid @nest value",value:m});await Yi({activeCtx:e,activeProperty:t,expandedActiveProperty:n,element:m,expandedParent:a,options:s,insideList:r,typeScopedContext:c,typeKey:o})}}}function er({activeCtx:e,activeProperty:t,value:n,options:i}){if(n==null)return null;let a=F(e,t,{vocab:!0},i);if(a==="@id")return F(e,n,{base:!0},i);if(a==="@type")return F(e,n,{vocab:!0,base:!0},{...i,typeExpansion:!0});let s=Z(e,t,"@type");if((s==="@id"||a==="@graph")&&U(n)){let o=F(e,n,{base:!0},i);return o===null&&n.match(ns)&&i.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"reserved @id value",level:"warning",message:"Reserved @id found.",details:{id:t}},options:i}),{"@id":o}}if(s==="@vocab"&&U(n))return{"@id":F(e,n,{vocab:!0,base:!0},i)};if(un(a))return n;let r={};if(s&&!["@id","@vocab","@none"].includes(s))r["@type"]=s;else if(U(n)){let o=Z(e,t,"@language");o!==null&&(r["@language"]=o);let c=Z(e,t,"@direction");c!==null&&(r["@direction"]=c)}return["boolean","number","string"].includes(typeof n)||(n=n.toString()),r["@value"]=n,r}function as(e,t,n,i){let a=[],s=Object.keys(t).sort();for(let r of s){let o=F(e,r,{vocab:!0},i),c=t[r];ie(c)||(c=[c]);for(let u of c){if(u===null)continue;if(!U(u))throw new q("Invalid JSON-LD syntax; language map values must be strings.","jsonld.SyntaxError",{code:"invalid language map value",languageMap:t});let h={"@value":u};o!=="@none"&&(r.match(Ki)||i.eventHandler&&ne({event:{type:["JsonLdEvent"],code:"invalid @language value",level:"warning",message:"@language value must be valid BCP47.",details:{language:r}},options:i}),h["@language"]=r.toLowerCase()),n&&(h["@direction"]=n),a.push(h)}}return a}async function ln({activeCtx:e,options:t,activeProperty:n,value:i,asGraph:a,indexKey:s,propertyIndex:r}){let o=[],c=Object.keys(i).sort(),u=s==="@type";for(let h of c){if(u){let l=Z(e,h,"@context");kt(l)||(e=await dt({activeCtx:e,localCtx:l,propagate:!1,options:t}))}let p=i[h];ie(p)||(p=[p]),p=await Re.expand({activeCtx:e,activeProperty:n,element:p,options:t,insideList:!1,insideIndex:!0});let f;r?h==="@none"?f="@none":f=er({activeCtx:e,activeProperty:s,value:h,options:t}):f=F(e,h,{vocab:!0},t),s==="@id"?h=F(e,h,{base:!0},t):u&&(h=f);for(let l of p){if(a&&!es(l)&&(l={"@graph":[l]}),s==="@type")f==="@none"||(l["@type"]?l["@type"]=[h].concat(l["@type"]):l["@type"]=[h]);else{if(dn(l)&&!["@language","@type","@index"].includes(s))throw new q(`Invalid JSON-LD syntax; Attempt to add illegal key to value object: "${s}".`,"jsonld.SyntaxError",{code:"invalid value object",value:l});r?f!=="@none"&&K(l,r,f,{propertyIsArray:!0,prependValue:!0}):f!=="@none"&&!(s in l)&&(l[s]=h)}o.push(l)}}return o}});var ut=R((Ol,rr)=>{"use strict";I();var{isKeyword:ir}=Ne(),ue=de(),fn=z(),fe=W(),ss=X(),V={};rr.exports=V;V.createMergedNodeMap=(e,t)=>{t=t||{};let n=t.issuer||new fe.IdentifierIssuer("_:b"),i={"@default":{}};return V.createNodeMap(e,i,"@default",n),V.mergeNodeMaps(i)};V.createNodeMap=(e,t,n,i,a,s)=>{if(fn.isArray(e)){for(let u of e)V.createNodeMap(u,t,n,i,void 0,s);return}if(!fn.isObject(e)){s&&s.push(e);return}if(ue.isValue(e)){if("@type"in e){let u=e["@type"];u.indexOf("_:")===0&&(e["@type"]=u=i.getId(u))}s&&s.push(e);return}else if(s&&ue.isList(e)){let u=[];V.createNodeMap(e["@list"],t,n,i,a,u),s.push({"@list":u});return}if("@type"in e){let u=e["@type"];for(let h of u)h.indexOf("_:")===0&&i.getId(h)}fn.isUndefined(a)&&(a=ue.isBlankNode(e)?i.getId(e["@id"]):e["@id"]),s&&s.push({"@id":a});let r=t[n],o=r[a]=r[a]||{};o["@id"]=a;let c=Object.keys(e).sort();for(let u of c){if(u==="@id")continue;if(u==="@reverse"){let p={"@id":a},f=e["@reverse"];for(let l in f){let d=f[l];for(let m of d){let g=m["@id"];ue.isBlankNode(m)&&(g=i.getId(g)),V.createNodeMap(m,t,n,i,g),fe.addValue(r[g],l,p,{propertyIsArray:!0,allowDuplicate:!1})}}continue}if(u==="@graph"){a in t||(t[a]={}),V.createNodeMap(e[u],t,a,i);continue}if(u==="@included"){V.createNodeMap(e[u],t,n,i);continue}if(u!=="@type"&&ir(u)){if(u==="@index"&&u in o&&(e[u]!==o[u]||e[u]["@id"]!==o[u]["@id"]))throw new ss("Invalid JSON-LD syntax; conflicting @index property detected.","jsonld.SyntaxError",{code:"conflicting indexes",subject:o});o[u]=e[u];continue}let h=e[u];if(u.indexOf("_:")===0&&(u=i.getId(u)),h.length===0){fe.addValue(o,u,[],{propertyIsArray:!0});continue}for(let p of h)if(u==="@type"&&(p=p.indexOf("_:")===0?i.getId(p):p),ue.isSubject(p)||ue.isSubjectReference(p)){if("@id"in p&&!p["@id"])continue;let f=ue.isBlankNode(p)?i.getId(p["@id"]):p["@id"];fe.addValue(o,u,{"@id":f},{propertyIsArray:!0,allowDuplicate:!1}),V.createNodeMap(p,t,n,i,f)}else if(ue.isValue(p))fe.addValue(o,u,p,{propertyIsArray:!0,allowDuplicate:!1});else if(ue.isList(p)){let f=[];V.createNodeMap(p["@list"],t,n,i,a,f),p={"@list":f},fe.addValue(o,u,p,{propertyIsArray:!0,allowDuplicate:!1})}else V.createNodeMap(p,t,n,i,a),fe.addValue(o,u,p,{propertyIsArray:!0,allowDuplicate:!1})}};V.mergeNodeMapGraphs=e=>{let t={};for(let n of Object.keys(e).sort())for(let i of Object.keys(e[n]).sort()){let a=e[n][i];i in t||(t[i]={"@id":i});let s=t[i];for(let r of Object.keys(a).sort())if(ir(r)&&r!=="@type")s[r]=fe.clone(a[r]);else for(let o of a[r])fe.addValue(s,r,fe.clone(o),{propertyIsArray:!0,allowDuplicate:!1})}return t};V.mergeNodeMaps=e=>{let t=e["@default"],n=Object.keys(e).sort();for(let i of n){if(i==="@default")continue;let a=e[i],s=t[i];s?"@graph"in s||(s["@graph"]=[]):t[i]=s={"@id":i,"@graph":[]};let r=s["@graph"];for(let o of Object.keys(a).sort()){let c=a[o];ue.isSubjectReference(c)||r.push(c)}}return t}});var or=R((Rl,sr)=>{"use strict";I();var{isSubjectReference:os}=de(),{createMergedNodeMap:ls}=ut(),ar={};sr.exports=ar;ar.flatten=e=>{let t=ls(e),n=[],i=Object.keys(t).sort();for(let a=0;a<i.length;++a){let s=t[i[a]];os(s)||n.push(s)}return n}});var hr=R((_l,pr)=>{"use strict";I();var yn=X(),pn=de(),Qe=z(),{REGEX_BCP47:lr,addValue:cr}=W(),{handleEvent:dr}=$e(),{RDF_LIST:cs,RDF_FIRST:hn,RDF_REST:gn,RDF_NIL:mn,RDF_TYPE:ds,RDF_JSON_LITERAL:us,XSD_BOOLEAN:fs,XSD_DOUBLE:ps,XSD_INTEGER:hs,XSD_STRING:ur}=Nt(),fr={};pr.exports=fr;fr.fromRDF=async(e,t)=>{let{useRdfType:n=!1,useNativeTypes:i=!1,rdfDirection:a=null}=t,s={},r={"@default":s},o={};if(a){if(a==="compound-literal")throw new yn("Unsupported rdfDirection value.","jsonld.InvalidRdfDirection",{value:a});if(a!=="i18n-datatype")throw new yn("Unknown rdfDirection value.","jsonld.InvalidRdfDirection",{value:a})}for(let h of e){let p=h.graph.termType==="DefaultGraph"?"@default":h.graph.value;p in r||(r[p]={}),p!=="@default"&&!(p in s)&&(s[p]={"@id":p});let f=r[p],l=vn(h.subject),d=h.predicate.value,m=h.object;l in f||(f[l]={"@id":l});let g=f[l],y=vn(m),v=!!y;if(v&&!(y in f)&&(f[y]={"@id":y}),d===ds&&!n&&v){cr(g,"@type",y,{propertyIsArray:!0});continue}let w=gs(m,i,a,t);if(cr(g,d,w,{propertyIsArray:!0}),v)if(y===mn){let b=f[y];"usages"in b||(b.usages=[]),b.usages.push({node:g,property:d,value:w})}else y in o?o[y]=!1:o[y]={node:g,property:d,value:w}}for(let h in r){let p=r[h];if(!(mn in p))continue;let f=p[mn];if(f.usages){for(let l of f.usages){let d=l.node,m=l.property,g=l.value,y=[],v=[],w=Object.keys(d).length;for(;m===gn&&Qe.isObject(o[d["@id"]])&&Qe.isArray(d[hn])&&d[hn].length===1&&Qe.isArray(d[gn])&&d[gn].length===1&&(w===3||w===4&&Qe.isArray(d["@type"])&&d["@type"].length===1&&d["@type"][0]===cs)&&(y.push(d[hn][0]),v.push(d["@id"]),l=o[d["@id"]],d=l.node,m=l.property,g=l.value,w=Object.keys(d).length,!!pn.isBlankNode(d)););delete g["@id"],g["@list"]=y.reverse();for(let b of v)delete p[b]}delete f.usages}}let c=[],u=Object.keys(s).sort();for(let h of u){let p=s[h];if(h in r){let f=p["@graph"]=[],l=r[h],d=Object.keys(l).sort();for(let m of d){let g=l[m];pn.isSubjectReference(g)||f.push(g)}}pn.isSubjectReference(p)||c.push(p)}return c};function gs(e,t,n,i){let a=vn(e);if(a)return{"@id":a};let s={"@value":e.value};if(e.language)e.language.match(lr)||i.eventHandler&&dr({event:{type:["JsonLdEvent"],code:"invalid @language value",level:"warning",message:"@language value must be valid BCP47.",details:{language:e.language}},options:i}),s["@language"]=e.language;else{let r=e.datatype.value;if(r||(r=ur),r===us){r="@json";try{s["@value"]=JSON.parse(s["@value"])}catch(o){throw new yn("JSON literal could not be parsed.","jsonld.InvalidJsonLiteral",{code:"invalid JSON literal",value:s["@value"],cause:o})}}if(t)if(r===fs)s["@value"]==="true"||s["@value"]==="1"?s["@value"]=!0:s["@value"]==="false"||s["@value"]==="0"?s["@value"]=!1:s["@type"]=r;else if(r===hs)if(Qe.isNumeric(s["@value"])){let o=parseInt(s["@value"],10);o.toFixed(0)===s["@value"]&&(s["@value"]=o)}else s["@type"]=r;else r===ps&&Qe.isNumeric(s["@value"])?s["@value"]=parseFloat(s["@value"]):s["@type"]=r;else if(n==="i18n-datatype"&&r.startsWith("https://www.w3.org/ns/i18n#")){let[,o,c]=r.split(/[#_]/);o.length>0&&(s["@language"]=o,o.match(lr)||i.eventHandler&&dr({event:{type:["JsonLdEvent"],code:"invalid @language value",level:"warning",message:"@language value must be valid BCP47.",details:{language:o}},options:i})),s["@direction"]=c}else r!==ur&&(s["@type"]=r)}return s}function vn(e){return e.termType==="NamedNode"?e.value:e.termType==="BlankNode"?"_:"+e.value:null}});var mr=R((Al,gr)=>{"use strict";I();gr.exports=function e(t){if(typeof t=="number"&&isNaN(t))throw new Error("NaN is not allowed");if(typeof t=="number"&&!isFinite(t))throw new Error("Infinity is not allowed");return t===null||typeof t!="object"?JSON.stringify(t):t.toJSON instanceof Function?e(t.toJSON()):Array.isArray(t)?`[${t.reduce((a,s,r)=>`${a}${r===0?"":","}${e(s===void 0||typeof s=="symbol"?null:s)}`,"")}]`:`{${Object.keys(t).sort().reduce((i,a)=>{if(t[a]===void 0||typeof t[a]=="symbol")return i;let s=i.length===0?"":",";return`${i}${s}${e(a)}:${e(t[a])}`},"")}}`}});var Ir=R((Tl,xr)=>{"use strict";I();var{createNodeMap:ms}=ut(),{isKeyword:ys}=Ne(),yr=de(),vs=mr(),vr=X(),ft=z(),bs=W(),{handleEvent:Fe}=$e(),{RDF_FIRST:ws,RDF_REST:xs,RDF_NIL:Is,RDF_TYPE:Es,RDF_JSON_LITERAL:Ss,RDF_LANGSTRING:Os,XSD_BOOLEAN:Ns,XSD_DOUBLE:br,XSD_INTEGER:Rs,XSD_STRING:Ds}=Nt(),{isAbsolute:qt}=ve(),wr={};xr.exports=wr;wr.toRDF=(e,t)=>{let n=new bs.IdentifierIssuer("_:b"),i={"@default":{}};ms(e,i,"@default",n);let a=[],s=Object.keys(i).sort();for(let r of s){let o;if(r==="@default")o={termType:"DefaultGraph",value:""};else if(qt(r))o=Mt(r);else{t.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"relative graph reference",level:"warning",message:"Relative graph reference found.",details:{graph:r}},options:t});continue}_s(a,i[r],o,n,t)}return a};function _s(e,t,n,i,a){let s=Object.keys(t).sort();for(let r of s){let o=t[r],c=Object.keys(o).sort();for(let u of c){let h=o[u];if(u==="@type")u=Es;else if(ys(u))continue;for(let p of h){let f=Mt(r);if(!qt(r)){a.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"relative subject reference",level:"warning",message:"Relative subject reference found.",details:{subject:r}},options:a});continue}let l=Mt(u);if(!qt(u)){a.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"relative predicate reference",level:"warning",message:"Relative predicate reference found.",details:{predicate:u}},options:a});continue}if(l.termType==="BlankNode"&&!a.produceGeneralizedRdf){a.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"blank node predicate",level:"warning",message:"Dropping blank node predicate.",details:{property:i.getOldIds().find(m=>i.getId(m)===u)}},options:a});continue}let d=bn(p,i,e,n,a.rdfDirection,a);d&&e.push({subject:f,predicate:l,object:d,graph:n})}}}}function js(e,t,n,i,a,s){let r={termType:"NamedNode",value:ws},o={termType:"NamedNode",value:xs},c={termType:"NamedNode",value:Is},u=e.pop(),h=u?{termType:"BlankNode",value:t.getId().slice(2)}:c,p=h;for(let f of e){let l=bn(f,t,n,i,a,s),d={termType:"BlankNode",value:t.getId().slice(2)};n.push({subject:p,predicate:r,object:l,graph:i}),n.push({subject:p,predicate:o,object:d,graph:i}),p=d}if(u){let f=bn(u,t,n,i,a,s);n.push({subject:p,predicate:r,object:f,graph:i}),n.push({subject:p,predicate:o,object:c,graph:i})}return h}function bn(e,t,n,i,a,s){let r;if(yr.isValue(e)){r={termType:"Literal",value:void 0,datatype:{termType:"NamedNode"}};let o=e["@value"],c=e["@type"]||null;if(c==="@json")r.value=vs(o),r.datatype.value=Ss;else if(ft.isBoolean(o))r.value=o.toString(),r.datatype.value=c||Ns;else if(ft.isDouble(o)||c===br)ft.isDouble(o)||(o=parseFloat(o)),r.value=o.toExponential(15).replace(/(\d)0*e\+?/,"$1E"),r.datatype.value=c||br;else if(ft.isNumber(o))r.value=o.toFixed(0),r.datatype.value=c||Rs;else if("@direction"in e&&a==="i18n-datatype"){let u=(e["@language"]||"").toLowerCase(),h=e["@direction"],p=`https://www.w3.org/ns/i18n#${u}_${h}`;r.datatype.value=p,r.value=o}else{if("@direction"in e&&a==="compound-literal")throw new vr("Unsupported rdfDirection value.","jsonld.InvalidRdfDirection",{value:a});if("@direction"in e&&a)throw new vr("Unknown rdfDirection value.","jsonld.InvalidRdfDirection",{value:a});"@language"in e?("@direction"in e&&!a&&s.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"rdfDirection not set",level:"warning",message:"rdfDirection not set for @direction.",details:{object:r.value}},options:s}),r.value=o,r.datatype.value=c||Os,r.language=e["@language"]):("@direction"in e&&!a&&s.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"rdfDirection not set",level:"warning",message:"rdfDirection not set for @direction.",details:{object:r.value}},options:s}),r.value=o,r.datatype.value=c||Ds)}}else if(yr.isList(e)){let o=js(e["@list"],t,n,i,a,s);r={termType:o.termType,value:o.value}}else{let o=ft.isObject(e)?e["@id"]:e;r=Mt(o)}return r.termType==="NamedNode"&&!qt(r.value)?(s.eventHandler&&Fe({event:{type:["JsonLdEvent"],code:"relative object reference",level:"warning",message:"Relative object reference found.",details:{object:r.value}},options:s}),null):r}function Mt(e){return e.startsWith("_:")?{termType:"BlankNode",value:e.slice(2)}:{termType:"NamedNode",value:e}}});var _r=R((ql,Dr)=>{"use strict";I();var{isKeyword:wn}=Ne(),re=de(),T=z(),P=W(),Er=ve(),pt=X(),{createNodeMap:As,mergeNodeMapGraphs:Ls}=ut(),ae={};Dr.exports=ae;ae.frameMergedOrDefault=(e,t,n)=>{let i={options:n,embedded:!1,graph:"@default",graphMap:{"@default":{}},subjectStack:[],link:{},bnodeMap:{}},a=new P.IdentifierIssuer("_:b");As(e,i.graphMap,"@default",a),n.merged&&(i.graphMap["@merged"]=Ls(i.graphMap),i.graph="@merged"),i.subjects=i.graphMap[i.graph];let s=[];ae.frame(i,Object.keys(i.subjects).sort(),t,s),n.pruneBlankNodeIdentifiers&&(n.bnodesToClear=Object.keys(i.bnodeMap).filter(r=>i.bnodeMap[r].length===1));return n.link={},Ft(s,n)};ae.frame=(e,t,n,i,a=null)=>{Nr(n),n=n[0];let s=e.options,r={embed:Bt(n,s,"embed"),explicit:Bt(n,s,"explicit"),requireAll:Bt(n,s,"requireAll")};e.link.hasOwnProperty(e.graph)||(e.link[e.graph]={});let o=e.link[e.graph],c=ks(e,t,n,r),u=Object.keys(c).sort();for(let h of u){let p=c[h];if(a===null?e.uniqueEmbeds={[e.graph]:{}}:e.uniqueEmbeds[e.graph]=e.uniqueEmbeds[e.graph]||{},r.embed==="@link"&&h in o){He(i,a,o[h]);continue}let f={"@id":h};if(h.indexOf("_:")===0&&P.addValue(e.bnodeMap,h,f,{propertyIsArray:!0}),o[h]=f,(r.embed==="@first"||r.embed==="@last")&&e.is11)throw new pt("Invalid JSON-LD syntax; invalid value of @embed.","jsonld.SyntaxError",{code:"invalid @embed value",frame:n});if(!(!e.embedded&&e.uniqueEmbeds[e.graph].hasOwnProperty(h))){if(e.embedded&&(r.embed==="@never"||Ts(p,e.graph,e.subjectStack))){He(i,a,f);continue}if(e.embedded&&(r.embed=="@first"||r.embed=="@once")&&e.uniqueEmbeds[e.graph].hasOwnProperty(h)){He(i,a,f);continue}if(r.embed==="@last"&&h in e.uniqueEmbeds[e.graph]&&qs(e,h),e.uniqueEmbeds[e.graph][h]={parent:i,property:a},e.subjectStack.push({subject:p,graph:e.graph}),h in e.graphMap){let l=!1,d=null;"@graph"in n?(d=n["@graph"][0],l=!(h==="@merged"||h==="@default"),T.isObject(d)||(d={})):(l=e.graph!=="@merged",d={}),l&&ae.frame({...e,graph:h,embedded:!1},Object.keys(e.graphMap[h]).sort(),[d],f,"@graph")}"@included"in n&&ae.frame({...e,embedded:!1},t,n["@included"],f,"@included");for(let l of Object.keys(p).sort()){if(wn(l)){if(f[l]=P.clone(p[l]),l==="@type")for(let d of p["@type"])d.indexOf("_:")===0&&P.addValue(e.bnodeMap,d,f,{propertyIsArray:!0});continue}if(!(r.explicit&&!(l in n)))for(let d of p[l]){let m=l in n?n[l]:Sr(r);if(re.isList(d)){let g=n[l]&&n[l][0]&&n[l][0]["@list"]?n[l][0]["@list"]:Sr(r),y={"@list":[]};He(f,l,y);let v=d["@list"];for(let w of v)re.isSubjectReference(w)?ae.frame({...e,embedded:!0},[w["@id"]],g,y,"@list"):He(y,"@list",P.clone(w))}else re.isSubjectReference(d)?ae.frame({...e,embedded:!0},[d["@id"]],m,f,l):xn(m[0],d)&&He(f,l,P.clone(d))}}for(let l of Object.keys(n).sort()){if(l==="@type"){if(!T.isObject(n[l][0])||!("@default"in n[l][0]))continue}else if(wn(l))continue;let d=n[l][0]||{};if(!Bt(d,s,"omitDefault")&&!(l in f)){let g="@null";"@default"in d&&(g=P.clone(d["@default"])),T.isArray(g)||(g=[g]),f[l]=[{"@preserve":g}]}}for(let l of Object.keys(n["@reverse"]||{}).sort()){let d=n["@reverse"][l];for(let m of Object.keys(e.subjects))P.getValues(e.subjects[m],l).some(y=>y["@id"]===h)&&(f["@reverse"]=f["@reverse"]||{},P.addValue(f["@reverse"],l,[],{propertyIsArray:!0}),ae.frame({...e,embedded:!0},[m],d,f["@reverse"][l],a))}He(i,a,f),e.subjectStack.pop()}}};ae.cleanupNull=(e,t)=>{if(T.isArray(e))return e.map(i=>ae.cleanupNull(i,t)).filter(i=>i);if(e==="@null")return null;if(T.isObject(e)){if("@id"in e){let n=e["@id"];if(t.link.hasOwnProperty(n)){let i=t.link[n].indexOf(e);if(i!==-1)return t.link[n][i];t.link[n].push(e)}else t.link[n]=[e]}for(let n in e)e[n]=ae.cleanupNull(e[n],t)}return e};function Sr(e){let t={};for(let n in e)e[n]!==void 0&&(t["@"+n]=[e[n]]);return[t]}function Ts(e,t,n){for(let i=n.length-1;i>=0;--i){let a=n[i];if(a.graph===t&&a.subject["@id"]===e["@id"])return!0}return!1}function Bt(e,t,n){let i="@"+n,a=i in e?e[i][0]:t[n];if(n==="embed"){if(a===!0)a="@once";else if(a===!1)a="@never";else if(a!=="@always"&&a!=="@never"&&a!=="@link"&&a!=="@first"&&a!=="@last"&&a!=="@once")throw new pt("Invalid JSON-LD syntax; invalid value of @embed.","jsonld.SyntaxError",{code:"invalid @embed value",frame:e})}return a}function Nr(e){if(!T.isArray(e)||e.length!==1||!T.isObject(e[0]))throw new pt("Invalid JSON-LD syntax; a JSON-LD frame must be a single object.","jsonld.SyntaxError",{frame:e});if("@id"in e[0]){for(let t of P.asArray(e[0]["@id"]))if(!(T.isObject(t)||Er.isAbsolute(t))||T.isString(t)&&t.indexOf("_:")===0)throw new pt("Invalid JSON-LD syntax; invalid @id in frame.","jsonld.SyntaxError",{code:"invalid frame",frame:e})}if("@type"in e[0]){for(let t of P.asArray(e[0]["@type"]))if(!(T.isObject(t)||Er.isAbsolute(t)||t==="@json")||T.isString(t)&&t.indexOf("_:")===0)throw new pt("Invalid JSON-LD syntax; invalid @type in frame.","jsonld.SyntaxError",{code:"invalid frame",frame:e})}}function ks(e,t,n,i){let a={};for(let s of t){let r=e.graphMap[e.graph][s];Rr(e,r,n,i)&&(a[s]=r)}return a}function Rr(e,t,n,i){let a=!0,s=!1;for(let r in n){let o=!1,c=P.getValues(t,r),u=P.getValues(n,r).length===0;if(r==="@id"){if(T.isEmptyObject(n["@id"][0]||{})?o=!0:n["@id"].length>=0&&(o=n["@id"].includes(c[0])),!i.requireAll)return o}else if(r==="@type"){if(a=!1,u){if(c.length>0)return!1;o=!0}else if(n["@type"].length===1&&T.isEmptyObject(n["@type"][0]))o=c.length>0;else for(let h of n["@type"])T.isObject(h)&&"@default"in h?o=!0:o=o||c.some(p=>p===h);if(!i.requireAll)return o}else{if(wn(r))continue;{let h=P.getValues(n,r)[0],p=!1;if(h&&(Nr([h]),p="@default"in h),a=!1,c.length===0&&p)continue;if(c.length>0&&u)return!1;if(h===void 0){if(c.length>0)return!1;o=!0}else if(re.isList(h)){let f=h["@list"][0];if(re.isList(c[0])){let l=c[0]["@list"];re.isValue(f)?o=l.some(d=>xn(f,d)):(re.isSubject(f)||re.isSubjectReference(f))&&(o=l.some(d=>Or(e,f,d,i)))}}else re.isValue(h)?o=c.some(f=>xn(h,f)):re.isSubjectReference(h)?o=c.some(f=>Or(e,h,f,i)):T.isObject(h)?o=c.length>0:o=!1}}if(!o&&i.requireAll)return!1;s=s||o}return a||s}function qs(e,t){let n=e.uniqueEmbeds[e.graph],i=n[t],a=i.parent,s=i.property,r={"@id":t};if(T.isArray(a)){for(let c=0;c<a.length;++c)if(P.compareValues(a[c],r)){a[c]=r;break}}else{let c=T.isArray(a[s]);P.removeValue(a,s,r,{propertyIsArray:c}),P.addValue(a,s,r,{propertyIsArray:c})}let o=c=>{let u=Object.keys(n);for(let h of u)h in n&&T.isObject(n[h].parent)&&n[h].parent["@id"]===c&&(delete n[h],o(h))};o(t)}function Ft(e,t){if(T.isArray(e))return e.map(n=>Ft(n,t));if(T.isObject(e)){if("@preserve"in e)return e["@preserve"][0];if(re.isValue(e))return e;if(re.isList(e))return e["@list"]=Ft(e["@list"],t),e;if("@id"in e){let n=e["@id"];if(t.link.hasOwnProperty(n)){let i=t.link[n].indexOf(e);if(i!==-1)return t.link[n][i];t.link[n].push(e)}else t.link[n]=[e]}for(let n in e){if(n==="@id"&&t.bnodesToClear.includes(e[n])){delete e["@id"];continue}e[n]=Ft(e[n],t)}}return e}function He(e,t,n){T.isObject(e)?P.addValue(e,t,n,{propertyIsArray:!0}):e.push(n)}function Or(e,t,n,i){if(!("@id"in n))return!1;let a=e.subjects[n["@id"]];return a&&Rr(e,a,t,i)}function xn(e,t){let n=t["@value"],i=t["@type"],a=t["@language"],s=e["@value"]?T.isArray(e["@value"])?e["@value"]:[e["@value"]]:[],r=e["@type"]?T.isArray(e["@type"])?e["@type"]:[e["@type"]]:[],o=e["@language"]?T.isArray(e["@language"])?e["@language"]:[e["@language"]]:[];return s.length===0&&r.length===0&&o.length===0?!0:!(!(s.includes(n)||T.isEmptyObject(s[0]))||!(!i&&r.length===0||r.includes(i)||i&&T.isEmptyObject(r[0]))||!(!a&&o.length===0||o.includes(a)||a&&T.isEmptyObject(o[0])))}});var Fr=R((Bl,Br)=>{"use strict";I();var Nn=X(),{isArray:De,isObject:_e,isString:Tr,isUndefined:In}=z(),{isList:On,isValue:xe,isGraph:kr,isSimpleGraph:jr,isSubjectReference:En}=de(),{expandIri:qr,getContextValue:G,isKeyword:Mr,process:Sn,processingMode:Ms}=Ne(),{removeBase:Ar,prependBase:Bs}=ve(),{REGEX_KEYWORD:Fs,addValue:Y,asArray:Ht,compareShortestLeast:Hs}=W(),N={};Br.exports=N;N.compact=async({activeCtx:e,activeProperty:t=null,element:n,options:i={}})=>{if(De(n)){let s=[];for(let r=0;r<n.length;++r){let o=await N.compact({activeCtx:e,activeProperty:t,element:n[r],options:i});o!==null&&s.push(o)}return i.compactArrays&&s.length===1&&(G(e,t,"@container")||[]).length===0&&(s=s[0]),s}let a=G(e,t,"@context");if(In(a)||(e=await Sn({activeCtx:e,localCtx:a,propagate:!0,overrideProtected:!0,options:i})),_e(n)){if(i.link&&"@id"in n&&i.link.hasOwnProperty(n["@id"])){let f=i.link[n["@id"]];for(let l=0;l<f.length;++l)if(f[l].expanded===n)return f[l].compacted}if(xe(n)||En(n)){let f=N.compactValue({activeCtx:e,activeProperty:t,value:n,options:i});return i.link&&En(n)&&(i.link.hasOwnProperty(n["@id"])||(i.link[n["@id"]]=[]),i.link[n["@id"]].push({expanded:n,compacted:f})),f}if(On(n)&&(G(e,t,"@container")||[]).includes("@list"))return N.compact({activeCtx:e,activeProperty:t,element:n["@list"],options:i});let s=t==="@reverse",r={},o=e;!xe(n)&&!En(n)&&(e=e.revertToPreviousContext());let c=G(o,t,"@context");In(c)||(e=await Sn({activeCtx:e,localCtx:c,propagate:!0,overrideProtected:!0,options:i})),i.link&&"@id"in n&&(i.link.hasOwnProperty(n["@id"])||(i.link[n["@id"]]=[]),i.link[n["@id"]].push({expanded:n,compacted:r}));let u=n["@type"]||[];u.length>1&&(u=Array.from(u).sort());let h=e;for(let f of u){let l=N.compactIri({activeCtx:h,iri:f,relativeTo:{vocab:!0}}),d=G(o,l,"@context");In(d)||(e=await Sn({activeCtx:e,localCtx:d,options:i,propagate:!1}))}let p=Object.keys(n).sort();for(let f of p){let l=n[f];if(f==="@id"){let d=Ht(l).map(g=>N.compactIri({activeCtx:e,iri:g,relativeTo:{vocab:!1},base:i.base}));d.length===1&&(d=d[0]);let m=N.compactIri({activeCtx:e,iri:"@id",relativeTo:{vocab:!0}});r[m]=d;continue}if(f==="@type"){let d=Ht(l).map(w=>N.compactIri({activeCtx:o,iri:w,relativeTo:{vocab:!0}}));d.length===1&&(d=d[0]);let m=N.compactIri({activeCtx:e,iri:"@type",relativeTo:{vocab:!0}}),v=(G(e,m,"@container")||[]).includes("@set")&&Ms(e,1.1)||De(d)&&l.length===0;Y(r,m,d,{propertyIsArray:v});continue}if(f==="@reverse"){let d=await N.compact({activeCtx:e,activeProperty:"@reverse",element:l,options:i});for(let m in d)if(e.mappings.has(m)&&e.mappings.get(m).reverse){let g=d[m],v=(G(e,m,"@container")||[]).includes("@set")||!i.compactArrays;Y(r,m,g,{propertyIsArray:v}),delete d[m]}if(Object.keys(d).length>0){let m=N.compactIri({activeCtx:e,iri:f,relativeTo:{vocab:!0}});Y(r,m,d)}continue}if(f==="@preserve"){let d=await N.compact({activeCtx:e,activeProperty:t,element:l,options:i});De(d)&&d.length===0||Y(r,f,d);continue}if(f==="@index"){if((G(e,t,"@container")||[]).includes("@index"))continue;let m=N.compactIri({activeCtx:e,iri:f,relativeTo:{vocab:!0}});Y(r,m,l);continue}if(f!=="@graph"&&f!=="@list"&&f!=="@included"&&Mr(f)){let d=N.compactIri({activeCtx:e,iri:f,relativeTo:{vocab:!0}});Y(r,d,l);continue}if(!De(l))throw new Nn("JSON-LD expansion error; expanded value must be an array.","jsonld.SyntaxError");if(l.length===0){let d=N.compactIri({activeCtx:e,iri:f,value:l,relativeTo:{vocab:!0},reverse:s}),m=e.mappings.has(d)?e.mappings.get(d)["@nest"]:null,g=r;m&&(Lr(e,m,i),_e(r[m])||(r[m]={}),g=r[m]),Y(g,d,l,{propertyIsArray:!0})}for(let d of l){let m=N.compactIri({activeCtx:e,iri:f,value:d,relativeTo:{vocab:!0},reverse:s}),g=e.mappings.has(m)?e.mappings.get(m)["@nest"]:null,y=r;g&&(Lr(e,g,i),_e(r[g])||(r[g]={}),y=r[g]);let v=G(e,m,"@container")||[],w=kr(d),b=On(d),E;b?E=d["@list"]:w&&(E=d["@graph"]);let x=await N.compact({activeCtx:e,activeProperty:m,element:b||w?E:d,options:i});if(b)if(De(x)||(x=[x]),!v.includes("@list"))x={[N.compactIri({activeCtx:e,iri:"@list",relativeTo:{vocab:!0}})]:x},"@index"in d&&(x[N.compactIri({activeCtx:e,iri:"@index",relativeTo:{vocab:!0}})]=d["@index"]);else{Y(y,m,x,{valueIsArray:!0,allowDuplicate:!0});continue}if(w)if(v.includes("@graph")&&(v.includes("@id")||v.includes("@index")&&jr(d))){let M;y.hasOwnProperty(m)?M=y[m]:y[m]=M={};let A=(v.includes("@id")?d["@id"]:d["@index"])||N.compactIri({activeCtx:e,iri:"@none",relativeTo:{vocab:!0}});Y(M,A,x,{propertyIsArray:!i.compactArrays||v.includes("@set")})}else v.includes("@graph")&&jr(d)?(De(x)&&x.length>1&&(x={"@included":x}),Y(y,m,x,{propertyIsArray:!i.compactArrays||v.includes("@set")})):(De(x)&&x.length===1&&i.compactArrays&&(x=x[0]),x={[N.compactIri({activeCtx:e,iri:"@graph",relativeTo:{vocab:!0}})]:x},"@id"in d&&(x[N.compactIri({activeCtx:e,iri:"@id",relativeTo:{vocab:!0}})]=d["@id"]),"@index"in d&&(x[N.compactIri({activeCtx:e,iri:"@index",relativeTo:{vocab:!0}})]=d["@index"]),Y(y,m,x,{propertyIsArray:!i.compactArrays||v.includes("@set")}));else if(v.includes("@language")||v.includes("@index")||v.includes("@id")||v.includes("@type")){let M;y.hasOwnProperty(m)?M=y[m]:y[m]=M={};let A;if(v.includes("@language"))xe(x)&&(x=x["@value"]),A=d["@language"];else if(v.includes("@index")){let B=G(e,m,"@index")||"@index",Ce=N.compactIri({activeCtx:e,iri:B,relativeTo:{vocab:!0}});if(B==="@index")A=d["@index"],delete x[Ce];else{let vt;if([A,...vt]=Ht(x[B]||[]),!Tr(A))A=null;else switch(vt.length){case 0:delete x[B];break;case 1:x[B]=vt[0];break;default:x[B]=vt;break}}}else if(v.includes("@id")){let B=N.compactIri({activeCtx:e,iri:"@id",relativeTo:{vocab:!0}});A=x[B],delete x[B]}else if(v.includes("@type")){let B=N.compactIri({activeCtx:e,iri:"@type",relativeTo:{vocab:!0}}),Ce;switch([A,...Ce]=Ht(x[B]||[]),Ce.length){case 0:delete x[B];break;case 1:x[B]=Ce[0];break;default:x[B]=Ce;break}Object.keys(x).length===1&&"@id"in d&&(x=await N.compact({activeCtx:e,activeProperty:m,element:{"@id":d["@id"]},options:i}))}A||(A=N.compactIri({activeCtx:e,iri:"@none",relativeTo:{vocab:!0}})),Y(M,A,x,{propertyIsArray:v.includes("@set")})}else{let M=!i.compactArrays||v.includes("@set")||v.includes("@list")||De(x)&&x.length===0||f==="@list"||f==="@graph";Y(y,m,x,{propertyIsArray:M})}}}return r}return n};N.compactIri=({activeCtx:e,iri:t,value:n=null,relativeTo:i={vocab:!1},reverse:a=!1,base:s=null})=>{if(t===null)return t;e.isPropertyTermScoped&&e.previousContext&&(e=e.previousContext);let r=e.getInverse();if(Mr(t)&&t in r&&"@none"in r[t]&&"@type"in r[t]["@none"]&&"@none"in r[t]["@none"]["@type"])return r[t]["@none"]["@type"]["@none"];if(i.vocab&&t in r){let p=e["@language"]||"@none",f=[];_e(n)&&"@index"in n&&!("@graph"in n)&&f.push("@index","@index@set"),_e(n)&&"@preserve"in n&&(n=n["@preserve"][0]),kr(n)?("@index"in n&&f.push("@graph@index","@graph@index@set","@index","@index@set"),"@id"in n&&f.push("@graph@id","@graph@id@set"),f.push("@graph","@graph@set","@set"),"@index"in n||f.push("@graph@index","@graph@index@set","@index","@index@set"),"@id"in n||f.push("@graph@id","@graph@id@set")):_e(n)&&!xe(n)&&f.push("@id","@id@set","@type","@set@type");let l="@language",d="@null";if(a)l="@type",d="@reverse",f.push("@set");else if(On(n)){"@index"in n||f.push("@list");let g=n["@list"];if(g.length===0)l="@any",d="@none";else{let y=g.length===0?p:null,v=null;for(let w=0;w<g.length;++w){let b=g[w],E="@none",x="@none";if(xe(b))if("@direction"in b){let M=(b["@language"]||"").toLowerCase(),A=b["@direction"];E=`${M}_${A}`}else"@language"in b?E=b["@language"].toLowerCase():"@type"in b?x=b["@type"]:E="@null";else x="@id";if(y===null?y=E:E!==y&&xe(b)&&(y="@none"),v===null?v=x:x!==v&&(v="@none"),y==="@none"&&v==="@none")break}y=y||"@none",v=v||"@none",v!=="@none"?(l="@type",d=v):d=y}}else{if(xe(n))if("@language"in n&&!("@index"in n)){f.push("@language","@language@set"),d=n["@language"];let g=n["@direction"];g&&(d=`${d}_${g}`)}else"@direction"in n&&!("@index"in n)?d=`_${n["@direction"]}`:"@type"in n&&(l="@type",d=n["@type"]);else l="@type",d="@id";f.push("@set")}f.push("@none"),_e(n)&&!("@index"in n)&&f.push("@index","@index@set"),xe(n)&&Object.keys(n).length===1&&f.push("@language","@language@set");let m=Ps(e,t,n,f,l,d);if(m!==null)return m}if(i.vocab&&"@vocab"in e){let p=e["@vocab"];if(t.indexOf(p)===0&&t!==p){let f=t.substr(p.length);if(!e.mappings.has(f))return f}}let o=null,c=[],u=e.fastCurieMap,h=t.length-1;for(let p=0;p<h&&t[p]in u;++p)u=u[t[p]],""in u&&c.push(u[""][0]);for(let p=c.length-1;p>=0;--p){let f=c[p],l=f.terms;for(let d of l){let m=d+":"+t.substr(f.iri.length);e.mappings.get(d)._prefix&&(!e.mappings.has(m)||n===null&&e.mappings.get(m)["@id"]===t)&&(o===null||Hs(m,o)<0)&&(o=m)}}if(o!==null)return o;for(let[p,f]of e.mappings)if(f&&f._prefix&&t.startsWith(p+":"))throw new Nn(`Absolute IRI "${t}" confused with prefix "${p}".`,"jsonld.SyntaxError",{code:"IRI confused with prefix",context:e});if(!i.vocab)if("@base"in e)if(e["@base"]){let p=Ar(Bs(s,e["@base"]),t);return Fs.test(p)?`./${p}`:p}else return t;else return Ar(s,t);return t};N.compactValue=({activeCtx:e,activeProperty:t,value:n,options:i})=>{if(xe(n)){let o=G(e,t,"@type"),c=G(e,t,"@language"),u=G(e,t,"@direction"),h=G(e,t,"@container")||[],p="@index"in n&&!h.includes("@index");if(!p&&o!=="@none"&&(n["@type"]===o||"@language"in n&&n["@language"]===c&&"@direction"in n&&n["@direction"]===u||"@language"in n&&n["@language"]===c||"@direction"in n&&n["@direction"]===u))return n["@value"];let f=Object.keys(n).length,l=f===1||f===2&&"@index"in n&&!p,d="@language"in e,m=Tr(n["@value"]),g=e.mappings.has(t)&&e.mappings.get(t)["@language"]===null;if(l&&o!=="@none"&&(!d||!m||g))return n["@value"];let y={};return p&&(y[N.compactIri({activeCtx:e,iri:"@index",relativeTo:{vocab:!0}})]=n["@index"]),"@type"in n?y[N.compactIri({activeCtx:e,iri:"@type",relativeTo:{vocab:!0}})]=N.compactIri({activeCtx:e,iri:n["@type"],relativeTo:{vocab:!0}}):"@language"in n&&(y[N.compactIri({activeCtx:e,iri:"@language",relativeTo:{vocab:!0}})]=n["@language"]),"@direction"in n&&(y[N.compactIri({activeCtx:e,iri:"@direction",relativeTo:{vocab:!0}})]=n["@direction"]),y[N.compactIri({activeCtx:e,iri:"@value",relativeTo:{vocab:!0}})]=n["@value"],y}let a=qr(e,t,{vocab:!0},i),s=G(e,t,"@type"),r=N.compactIri({activeCtx:e,iri:n["@id"],relativeTo:{vocab:s==="@vocab"},base:i.base});return s==="@id"||s==="@vocab"||a==="@graph"?r:{[N.compactIri({activeCtx:e,iri:"@id",relativeTo:{vocab:!0}})]:r}};function Ps(e,t,n,i,a,s){s===null&&(s="@null");let r=[];if((s==="@id"||s==="@reverse")&&_e(n)&&"@id"in n){s==="@reverse"&&r.push("@reverse");let c=N.compactIri({activeCtx:e,iri:n["@id"],relativeTo:{vocab:!0}});e.mappings.has(c)&&e.mappings.get(c)&&e.mappings.get(c)["@id"]===n["@id"]?r.push.apply(r,["@vocab","@id"]):r.push.apply(r,["@id","@vocab"])}else{r.push(s);let c=r.find(u=>u.includes("_"));c&&r.push(c.replace(/^[^_]+_/,"_"))}r.push("@none");let o=e.inverse[t];for(let c of i){if(!(c in o))continue;let u=o[c][a];for(let h of r)if(h in u)return u[h]}return null}function Lr(e,t,n){if(qr(e,t,{vocab:!0},n)!=="@nest")throw new Nn("JSON-LD compact error; nested property must have an @nest value resolving to @nest.","jsonld.SyntaxError",{code:"invalid @nest value"})}});var Pr=R((Hl,Hr)=>{"use strict";I();Hr.exports=e=>{class t{toString(){return"[object JsonLdProcessor]"}}return Object.defineProperty(t,"prototype",{writable:!1,enumerable:!1}),Object.defineProperty(t.prototype,"constructor",{writable:!0,enumerable:!1,configurable:!0,value:t}),t.compact=function(n,i){return arguments.length<2?Promise.reject(new TypeError("Could not compact, too few arguments.")):e.compact(n,i)},t.expand=function(n){return arguments.length<1?Promise.reject(new TypeError("Could not expand, too few arguments.")):e.expand(n)},t.flatten=function(n){return arguments.length<1?Promise.reject(new TypeError("Could not flatten, too few arguments.")):e.flatten(n)},t}});var zr=R((Jl,Gr)=>{I();var Jr=St(),Cr=Ri(),Ae=W(),Ie=Ji(),Rn=Ae.IdentifierIssuer,pe=X(),Js=en(),Dn=Ui(),{expand:Cs}=nr(),{flatten:Us}=or(),{fromRDF:Vs}=hr(),{toRDF:Gs}=Ir(),{frameMergedOrDefault:zs,cleanupNull:$s}=_r(),{isArray:Ke,isObject:Pe,isString:je}=z(),{isSubjectReference:Xs}=de(),{expandIri:Ws,getInitialContext:Pt,process:Ur,processingMode:_n}=Ne(),{compact:Qs,compactIri:Ks}=Fr(),{createNodeMap:Zs,createMergedNodeMap:Ys,mergeNodeMaps:eo}=ut(),{logEventHandler:to,logWarningEventHandler:no,safeEventHandler:io,setDefaultEventHandler:ro,setupEventHandler:ao,strictEventHandler:so,unhandledEventHandler:oo}=$e(),Vr=function(e){let t={},i=new Js({max:100});e.compact=async function(s,r,o){if(arguments.length<2)throw new TypeError("Could not compact, too few arguments.");if(r===null)throw new pe("The compaction context must not be null.","jsonld.CompactError",{code:"invalid local context"});if(s===null)return null;o=a(o,{base:je(s)?s:"",compactArrays:!0,compactToRelative:!0,graph:!1,skipExpansion:!1,link:!1,issuer:new Rn("_:b"),contextResolver:new Ie({sharedCache:i})}),o.link&&(o.skipExpansion=!0),o.compactToRelative||delete o.base;let c;o.skipExpansion?c=s:c=await e.expand(s,o);let u=await e.processContext(Pt(o),r,o),h=await Qs({activeCtx:u,element:c,options:o});o.compactArrays&&!o.graph&&Ke(h)?h.length===1?h=h[0]:h.length===0&&(h={}):o.graph&&Pe(h)&&(h=[h]),Pe(r)&&"@context"in r&&(r=r["@context"]),r=Ae.clone(r),Ke(r)||(r=[r]);let p=r;r=[];for(let l=0;l<p.length;++l)(!Pe(p[l])||Object.keys(p[l]).length>0)&&r.push(p[l]);let f=r.length>0;if(r.length===1&&(r=r[0]),Ke(h)){let l=Ks({activeCtx:u,iri:"@graph",relativeTo:{vocab:!0}}),d=h;h={},f&&(h["@context"]=r),h[l]=d}else if(Pe(h)&&f){let l=h;h={"@context":r};for(let d in l)h[d]=l[d]}return h},e.expand=async function(s,r){if(arguments.length<1)throw new TypeError("Could not expand, too few arguments.");r=a(r,{keepFreeFloatingNodes:!1,contextResolver:new Ie({sharedCache:i})});let o={},c=[];if("expandContext"in r){let f=Ae.clone(r.expandContext);Pe(f)&&"@context"in f?o.expandContext=f:o.expandContext={"@context":f},c.push(o.expandContext)}let u;if(!je(s))o.input=Ae.clone(s);else{let f=await e.get(s,r);u=f.documentUrl,o.input=f.document,f.contextUrl&&(o.remoteContext={"@context":f.contextUrl},c.push(o.remoteContext))}"base"in r||(r.base=u||"");let h=Pt(r);for(let f of c)h=await Ur({activeCtx:h,localCtx:f,options:r});let p=await Cs({activeCtx:h,element:o.input,options:r});return Pe(p)&&"@graph"in p&&Object.keys(p).length===1?p=p["@graph"]:p===null&&(p=[]),Ke(p)||(p=[p]),p},e.flatten=async function(s,r,o){if(arguments.length<1)return new TypeError("Could not flatten, too few arguments.");typeof r=="function"?r=null:r=r||null,o=a(o,{base:je(s)?s:"",contextResolver:new Ie({sharedCache:i})});let c=await e.expand(s,o),u=Us(c);return r===null?u:(o.graph=!0,o.skipExpansion=!0,await e.compact(u,r,o))},e.frame=async function(s,r,o){if(arguments.length<2)throw new TypeError("Could not frame, too few arguments.");if(o=a(o,{base:je(s)?s:"",embed:"@once",explicit:!1,requireAll:!1,omitDefault:!1,bnodesToClear:[],contextResolver:new Ie({sharedCache:i})}),je(r)){let g=await e.get(r,o);if(r=g.document,g.contextUrl){let y=r["@context"];y?Ke(y)?y.push(g.contextUrl):y=[y,g.contextUrl]:y=g.contextUrl,r["@context"]=y}}let c=r?r["@context"]||{}:{},u=await e.processContext(Pt(o),c,o);o.hasOwnProperty("omitGraph")||(o.omitGraph=_n(u,1.1)),o.hasOwnProperty("pruneBlankNodeIdentifiers")||(o.pruneBlankNodeIdentifiers=_n(u,1.1));let h=await e.expand(s,o),p={...o};p.isFrame=!0,p.keepFreeFloatingNodes=!0;let f=await e.expand(r,p),l=Object.keys(r).map(g=>Ws(u,g,{vocab:!0}));p.merged=!l.includes("@graph"),p.is11=_n(u,1.1);let d=zs(h,f,p);p.graph=!o.omitGraph,p.skipExpansion=!0,p.link={},p.framing=!0;let m=await e.compact(d,c,p);return p.link={},m=$s(m,p),m},e.link=async function(s,r,o){let c={};return r&&(c["@context"]=r),c["@embed"]="@link",e.frame(s,c,o)},e.normalize=e.canonize=async function(s,r){if(arguments.length<1)throw new TypeError("Could not canonize, too few arguments.");r=a(r,{skipExpansion:!1,safe:!0,contextResolver:new Ie({sharedCache:i})});let o=Object.assign({},{algorithm:"RDFC-1.0"},r.canonizeOptions||null);if("inputFormat"in r){if(r.inputFormat!=="application/n-quads")throw new pe("Unknown canonicalization input format.","jsonld.CanonizeError");let h=Dn.parse(s);return Jr.canonize(h,o)}let c={...r};delete c.format,delete c.canonizeOptions,c.produceGeneralizedRdf=!1;let u=await e.toRDF(s,c);return Jr.canonize(u,o)},e.fromRDF=async function(s,r){if(arguments.length<1)throw new TypeError("Could not convert from RDF, too few arguments.");r=a(r,{format:je(s)?"application/n-quads":void 0});let{format:o}=r,{rdfParser:c}=r;if(o){if(c=c||t[o],!c)throw new pe("Unknown input format.","jsonld.UnknownFormat",{format:o})}else c=()=>s;let u=await c(s);return Vs(u,r)},e.toRDF=async function(s,r){if(arguments.length<1)throw new TypeError("Could not convert to RDF, too few arguments.");r=a(r,{skipExpansion:!1,contextResolver:new Ie({sharedCache:i})});let o;r.skipExpansion?o=s:o=await e.expand(s,r);let c=Gs(o,r);if(r.format){if(r.format==="application/n-quads")return Dn.serialize(c);throw new pe("Unknown output format.","jsonld.UnknownFormat",{format:r.format})}return c},e.createNodeMap=async function(s,r){if(arguments.length<1)throw new TypeError("Could not create node map, too few arguments.");r=a(r,{base:je(s)?s:"",contextResolver:new Ie({sharedCache:i})});let o=await e.expand(s,r);return Ys(o,r)},e.merge=async function(s,r,o){if(arguments.length<1)throw new TypeError("Could not merge, too few arguments.");if(!Ke(s))throw new TypeError('Could not merge, "docs" must be an array.');typeof r=="function"?r=null:r=r||null,o=a(o,{contextResolver:new Ie({sharedCache:i})});let c=await Promise.all(s.map(g=>{let y={...o};return e.expand(g,y)})),u=!0;"mergeNodes"in o&&(u=o.mergeNodes);let h=o.issuer||new Rn("_:b"),p={"@default":{}};for(let g=0;g<c.length;++g){let y=Ae.relabelBlankNodes(c[g],{issuer:new Rn("_:b"+g+"-")}),v=u||g===0?p:{"@default":{}};if(Zs(y,v,"@default",h),v!==p)for(let w in v){let b=v[w];if(!(w in p)){p[w]=b;continue}let E=p[w];for(let x in b)x in E||(E[x]=b[x])}}let f=eo(p),l=[],d=Object.keys(f).sort();for(let g=0;g<d.length;++g){let y=f[d[g]];Xs(y)||l.push(y)}return r===null?l:(o.graph=!0,o.skipExpansion=!0,await e.compact(l,r,o))},Object.defineProperty(e,"documentLoader",{get:()=>e._documentLoader,set:s=>e._documentLoader=s}),e.documentLoader=async s=>{throw new pe("Could not retrieve a JSON-LD document from the URL. URL dereferencing not implemented.","jsonld.LoadDocumentError",{code:"loading document failed",url:s})},e.get=async function(s,r){let o;typeof r.documentLoader=="function"?o=r.documentLoader:o=e.documentLoader;let c=await o(s);try{if(!c.document)throw new pe("No remote document found at the given URL.","jsonld.NullRemoteDocument");je(c.document)&&(c.document=JSON.parse(c.document))}catch(u){throw new pe("Could not retrieve a JSON-LD document from the URL.","jsonld.LoadDocumentError",{code:"loading document failed",cause:u,remoteDoc:c})}return c},e.processContext=async function(s,r,o){return o=a(o,{base:"",contextResolver:new Ie({sharedCache:i})}),r===null?Pt(o):(r=Ae.clone(r),Pe(r)&&"@context"in r||(r={"@context":r}),Ur({activeCtx:s,localCtx:r,options:o}))},e.getContextValue=Ne().getContextValue,e.documentLoaders={},e.useDocumentLoader=function(s){if(!(s in e.documentLoaders))throw new pe('Unknown document loader type: "'+s+'"',"jsonld.UnknownDocumentLoader",{type:s});e.documentLoader=e.documentLoaders[s].apply(e,Array.prototype.slice.call(arguments,1))},e.registerRDFParser=function(s,r){t[s]=r},e.unregisterRDFParser=function(s){delete t[s]},e.registerRDFParser("application/n-quads",Dn.parse),e.url=ve(),e.logEventHandler=to,e.logWarningEventHandler=no,e.safeEventHandler=io,e.setDefaultEventHandler=ro,e.strictEventHandler=so,e.unhandledEventHandler=oo,e.util=Ae,Object.assign(e,Ae),e.promises=e,e.RequestQueue=Xt(),e.JsonLdProcessor=Pr()(e),Cr.setupGlobals(e),Cr.setupDocumentLoaders(e);function a(s,{documentLoader:r=e.documentLoader,...o}){if(s&&"compactionMap"in s)throw new pe('"compactionMap" not supported.',"jsonld.OptionsError");if(s&&"expansionMap"in s)throw new pe('"expansionMap" not supported.',"jsonld.OptionsError");return Object.assign({},{documentLoader:r},o,s,{eventHandler:ao({options:s})})}return e},jn=function(){return Vr(function(){return jn()})};Vr(jn);Gr.exports=jn});I();I();var Qr=ca(zr(),1),Le="https://schema.org/",Je="https://c3atlas.org/vocabulary/";function $r(e){try{return JSON.parse(e.text.replace(/^\uFEFF/,""))}catch{throw Error(e.path+" contains invalid JSON. Check the file and try again.")}}function se(e,t){return(e[t]||[]).flatMap(n=>{let i=n["@value"]??n["@id"];return i==null?[]:[typeof i=="object"?JSON.stringify(i):String(i)]})}var ht=e=>se(e,Le+"name").join(" / "),Xr=e=>se(e,Le+"version").join(" / ");function Wr(e){let t=[];function n(i,a,s=!1){a.length&&t.push({label:i,values:a,links:s})}n("Description",se(e,Le+"description")),n("Value requirements",se(e,Je+"valueRequirements")),n("Authoring guidance",se(e,Je+"authoringGuidance")),n("Examples",se(e,Je+"examples")),n("Semantic identifier",se(e,Le+"about"),!0),n("Identifier",se(e,Le+"identifier")),e["@id"]&&n("Resource URI",[e["@id"]],!0),n("Type",e["@type"]||[],!0),n("Curatorial level",se(e,Je+"curatorialLevel"),!0);for(let i of e[Le+"exampleOfWork"]||[])ht(i)&&n("Template name",[ht(i)]),i["@id"]&&n("Template URI",[i["@id"]],!0);return n("Governing documents",se(e,Le+"isBasedOn"),!0),t}async function Kr(e,t){let n=$r(t.context);if(!n?.["@context"])throw Error("Select a JSON-LD context containing @context.");let i=[],a=async v=>{let w="",b=$r(v);try{return await Qr.default.expand(b,{base:/^https?:\/\//i.test(v.path)?v.path:"",documentLoader:async E=>{if(E!==t.contextURI)throw w=E,Error("Unavailable context");return{documentUrl:E,document:n}}})}catch{throw Error(w?"Supply a local context for "+w+" under Supporting files.":"Cannot interpret "+v.path+". Check its JSON-LD context and structure.")}},s=await a(e),r=Le+"hasPart",o=s.filter(v=>v["@type"]?.includes(Je+"TemplateVersion"));if(o.length!==1||!o[0][r]?.length)throw Error("Expected one C3Atlas TemplateVersion with information elements. Check the file and context.");let c=o[0],u=new Map(s.filter(v=>v["@id"]).map(v=>[v["@id"],v])),h=new Map,p="";try{let v=await a(t.vocabulary);for(let w of v){w["@graph"]&&(p=Xr(w));for(let b of w["@graph"]||[w])b["@id"]&&ht(b)&&h.set(b["@id"],b)}if(!h.size)throw Error("No named vocabulary terms found.")}catch(v){i.push(String(v)+" Vocabulary definitions unavailable.")}let f=[],l=new Set;function d(v){let w=u.get(v["@id"])||v;if(l.has(w))throw Error("Circular hasPart relationship. Check the template structure.");l.add(w);let b=(w[r]||[]).map(d);l.delete(w);let E=ht(w)||w["@id"]||"Name unavailable",M=se(w,Je+"cardinality").join(", "),A=["1","1..*"].includes(M)?"Required":["0..1","0..*"].includes(M)?"Optional":"Undetermined",B={name:E,fields:Wr(w),children:b,cardinality:M,requirement:A};return b.length||(f.push(B),A==="Undetermined"&&i.push(E+" \u2014 missing or unclear cardinality.")),B}let m=d(c),g=Xr(c);g||i.push("Template version unavailable.");let y=se(c,Je+"curatorialLevel")[0];return{template:m,version:g,elements:f,warnings:i,level:y,vocabularyVersion:p,term:v=>{let w=h.get(v);return w&&{name:ht(w),fields:Wr(w)}}}}function Jt(e){try{let t=new URL(e);return["https:","http:"].includes(t.protocol)?t.href:""}catch{return""}}function Zr(e){let t=a=>a.replace(/[\\`*_{}[\]()#+!|<>~&-]/g,"\\$&").replace(/\r?\n/g,`  
+`),n=["# "+t(e.template.name),"","Generated Markdown derivative of the source template. Requirement labels are derived from cardinality.","","**Template version** "+t(e.version||"Unavailable"),""];function i(a,s){s&&n.push("#".repeat(Math.min(s+1,6))+" "+t(a.name),""),a.children.length||n.push("**Cardinality** "+t(a.cardinality||"Unavailable")+" \xB7 "+a.requirement,"");for(let r of a.fields){n.push("**"+r.label+"**","");for(let o of r.values){let c=r.links&&Jt(o);n.push("- "+(c?"["+t(o)+"](<"+c+">)":t(o)))}n.push("")}a.children.forEach(r=>i(r,s+1))}return i(e.template,0),n.join(`
+`)}var Yr={context:O.context,vocabulary:O.vocabulary,contextURI:"https://c3atlas.org/context/0.6"},D=e=>document.getElementById(e),Ee=e=>D(e),mt=e=>D(e);function L(e,t="",n=""){let i=document.createElement(e);return i.textContent=t,i.className=n,i}var lo={folder:"M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8Z",download:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",link:"M10 13a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2",layers:"M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",book:"M5 19V5q0-2 2-2h12v14H7a2 2 0 0 0 0 4h12v-4M9 7h6",layout:"M3 4h18v16H3ZM3 10h18M9 10v10",code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 3l-4 18",expand:"M7 8l5-5 5 5M7 16l5 5 5-5",next:"M9 6l6 6-6 6"};function Ct(e){let t=document.createElementNS("http://www.w3.org/2000/svg","svg");return t.setAttribute("viewBox","0 0 24 24"),t.setAttribute("aria-hidden","true"),t.innerHTML='<path d="'+lo[e]+'" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>',t}for(let e of document.querySelectorAll("[data-icon]"))e.prepend(Ct(e.dataset.icon));D("release").textContent="Template Viewer v"+O.version;D("viewer").hidden=location.protocol==="file:";var he=O.template,Se=Yr,Ze;function co(e){let t=Jt(e);if(!t)return L("code",e);let n=L("a",e,"c3-identifier");return n.href=t,n.target="_blank",n.rel="noopener noreferrer",n.title="Open external reference in a new tab (network required)",n}function qn(e,t=!0){let n=L("dl");for(let i of e){let a=L("dd"),s=i.values.length>1?L("ul"):null;s&&a.append(s);for(let r of i.values){let o=s?L("li"):a;if(s&&s.append(o),!i.links)o.textContent=r;else{o.append(co(r));let c=t&&Ze.term(r);if(c){let u=L("details");u.append(L("summary",c.name+" \xB7 vocabulary definition"),qn(c.fields,!1)),o.append(u)}}}n.append(L("dt",i.label),a)}return n}function ea(e){let t=L("div","","body");if(t.append(qn(e.fields)),!e.children.length){let s=L("details","","item"),r=L("summary");return r.setAttribute("aria-label",e.name+", cardinality "+(e.cardinality||"unavailable")+", "+e.requirement),r.append(Ct("next"),L("span",e.name),L("code",e.cardinality||"\u2014"),L("span",e.requirement,"badge "+e.requirement)),s.append(r,t),s.ontoggle=uo,s}let n=L("section","","group"),i=L("div","","groupTitle"),a=L("button","Group details");if(a.setAttribute("aria-label","Group details for "+e.name),a.setAttribute("aria-expanded","false"),t.hidden=!0,a.onclick=()=>{t.hidden=!t.hidden,a.setAttribute("aria-expanded",String(!t.hidden))},i.append(Ct("layers"),L("h2",e.name),a),n.append(i,t),e.children.some(s=>!s.children.length)){let s=L("div","","columns");for(let r of["","Information element","Cardinality","Requirement"])s.append(L("span",r));n.append(s)}return n.append(...e.children.map(ea)),n}var Tn=()=>[...document.querySelectorAll(".item")],An=!1;function uo(){An||(An=!0,requestAnimationFrame(()=>{An=!1,Mn()}))}function Mn(){let e=Tn().every(t=>t.open);D("toggle").replaceChildren(Ct("expand"),e?"Collapse all":"Expand all")}D("toggle").onclick=()=>{let e=Tn().some(t=>!t.open);Tn().forEach(t=>t.open=e),Mn()};function Bn(e){D("groups").hidden=D("toggle").hidden=e,D("source").hidden=!e,D("render").setAttribute("aria-pressed",String(!e)),D("json").setAttribute("aria-pressed",String(e))}D("render").onclick=()=>Bn(!1);D("json").onclick=()=>Bn(!0);function fo(){let{template:e,version:t,elements:n,warnings:i,level:a}=Ze;D("content").hidden=!1,D("warning").hidden=!i.length,D("warning").textContent=i.join(" "),D("title").textContent=e.name,D("edition").textContent=["Version "+(t||"unavailable"),Ze.term(a)?.name||a,he===O.template?"Bundled development draft":null].filter(Boolean).join("  \xB7  "),he!==O.template&&D("edition").append(L("span"," \xB7 "+he.path,"path")),D("stats").replaceChildren(L("span",n.length+" information elements"));for(let r of["Required","Optional","Undetermined"]){let o=n.filter(c=>c.requirement===r).length;o&&D("stats").append(L("span",o+" "+r.toLowerCase(),r==="Undetermined"?"unknown":r.toLowerCase()))}let s=D("meta");s.open=!1,s.querySelector(".body").replaceChildren(qn([{label:"Source",values:[he.path]},...e.fields])),D("groups").replaceChildren(...e.children.map(ea),L("p","Requirement labels and totals are derived from cardinality. External references require network access. Rendering does not establish approval or conformance.","c3-muted")),D("raw").textContent=he.text,Mn(),Bn(!1)}function gt(e,t=!1){D("notice").className=t?"c3-status c3-status--error":"c3-muted",D("notice").textContent=e}var Ln=0;async function yt(e,t=""){let n=++Ln;gt("Loading\u2026");try{let[i,a]=await e(),s=await Kr(i,a);if(n!==Ln)return;he=i,Se=a,Ze=s,fo(),gt(t)}catch(i){n===Ln&&gt(i instanceof Error?i.message:String(i),!0)}}async function kn(e){let t=new TextDecoder("utf-8",{ignoreBOM:!0,fatal:!0}).decode(await e.arrayBuffer());return{path:e.name,text:t}}D("open").onclick=()=>Ee("file").click();D("file").onchange=()=>{let e=Ee("file").files?.[0];e&&yt(async()=>[await kn(e),Se],"Opened "+e.name),Ee("file").value=""};D("reset").onclick=()=>yt(async()=>[O.template,Yr],"Restored the bundled template and supporting files.");for(let e of document.querySelectorAll("[data-dialog]"))e.onclick=()=>{let t=mt(e.dataset.dialog);t.id==="support"&&(t.querySelector("form").reset(),Ee("uri").value=Se.contextURI,D("resources").replaceChildren(L("p","Vocabulary "+(Ze?.vocabularyVersion||"")+" \xB7 "+Se.vocabulary.path),L("p","Context \xB7 "+Se.context.path))),t.showModal()};for(let e of document.querySelectorAll(".cancel"))e.onclick=()=>e.closest("dialog").close();mt("support").onsubmit=e=>{e.preventDefault(),mt("support").close();let t=Ee("context").files?.[0],n=Ee("vocab").files?.[0],i=Ee("uri").value;yt(async()=>[he,{contextURI:i,context:t?await kn(t):Se.context,vocabulary:n?await kn(n):Se.vocabulary}],"Supporting files updated.")};D("published").onclick=()=>{Ee("url").value="https://raw.githubusercontent.com/kgrid/C3Atlas/main/"+O.template.path};mt("remote").onsubmit=e=>{e.preventDefault(),mt("remote").close();let t=Jt(Ee("url").value);yt(async()=>{if(!t)throw Error("Enter an HTTP or HTTPS URL.");try{let n=await fetch(t,{credentials:"omit",signal:AbortSignal.timeout(15e3)});if(n.ok)return[{path:n.url,text:new TextDecoder("utf-8",{ignoreBOM:!0,fatal:!0}).decode(await n.arrayBuffer())},Se]}catch{}throw Error("Unable to retrieve the template. Check the URL, connection and browser access, or use Open file.")})};function ta(e,t,n){let i=L("a");i.href=URL.createObjectURL(new Blob([t],{type:n})),i.download=e,i.click(),setTimeout(()=>URL.revokeObjectURL(i.href),3e4)}D("save").onclick=()=>ta("template.jsonld",he.text,"application/ld+json");D("export").onclick=()=>ta("template.md",Zr(Ze),"text/markdown");D("copy").onclick=async()=>{try{await navigator.clipboard.writeText(he.text),gt("Source copied.")}catch{let e=document.createRange();e.selectNodeContents(D("raw")),getSelection()?.removeAllRanges(),getSelection()?.addRange(e),gt("Source selected. Use your browser\u2019s Copy command.")}};yt(async()=>[he,Se]);})();
+/*! Bundled license information:
+
+rdf-canonize/lib/platform-browser.js:
+  (*!
+   * Copyright (c) 2023 Digital Bazaar, Inc. All rights reserved.
+   *)
+
+rdf-canonize/lib/MessageDigest-webcrypto.js:
+rdf-canonize/lib/RDFC10.js:
+rdf-canonize/lib/RDFC10Sync.js:
+  (*!
+   * Copyright (c) 2016-2023 Digital Bazaar, Inc. All rights reserved.
+   *)
+
+rdf-canonize/lib/Permuter.js:
+rdf-canonize/lib/NQuads.js:
+  (*!
+   * Copyright (c) 2016-2022 Digital Bazaar, Inc. All rights reserved.
+   *)
+
+jsonld/lib/context.js:
+  (* disallow aliasing @context and @preserve *)
+
+jsonld/lib/frame.js:
+  (* remove @preserve from results *)
+  (**
+   * Removes the @preserve keywords from expanded result of framing.
+   *
+   * @param input the framed, framed output.
+   * @param options the framing options used.
+   *
+   * @return the resulting output.
+   *)
+  (* remove @preserve *)
+
+jsonld/lib/jsonld.js:
+  (**
+   * A JavaScript implementation of the JSON-LD API.
+   *
+   * @author Dave Longley
+   *
+   * @license BSD 3-Clause License
+   * Copyright (c) 2011-2022 Digital Bazaar, Inc.
+   * All rights reserved.
+   *
+   * Redistribution and use in source and binary forms, with or without
+   * modification, are permitted provided that the following conditions are met:
+   *
+   * Redistributions of source code must retain the above copyright notice,
+   * this list of conditions and the following disclaimer.
+   *
+   * Redistributions in binary form must reproduce the above copyright
+   * notice, this list of conditions and the following disclaimer in the
+   * documentation and/or other materials provided with the distribution.
+   *
+   * Neither the name of the Digital Bazaar, Inc. nor the names of its
+   * contributors may be used to endorse or promote products derived from
+   * this software without specific prior written permission.
+   *
+   * THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS
+   * IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED
+   * TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A
+   * PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+   * HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+   * SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED
+   * TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+   * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF
+   * LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING
+   * NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
+   * SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+   *)
+*/
+</script>
+</body></html>

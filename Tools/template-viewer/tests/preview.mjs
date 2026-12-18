@@ -1,9 +1,11 @@
 // Local-only verification page. Serve only the viewer and its test fixtures.
 import { createServer } from 'node:http'
 import { readFileSync } from 'node:fs'
+const port = Number(process.env.PORT || 8375)
 const files = new Map([
-  ['/', 'dist/index.html'],
-  ['/template-viewer.html', 'dist/template-viewer.html'],
+  ['/', 'template-viewer.html'],
+  ['/template-viewer.html', 'template-viewer.html'],
+  ['/offline-test.html', 'template-viewer.html'],
   ['/exercise.mjs', 'tests/exercise.mjs'],
   ['/template.jsonld', '../../Templates/Basic/0.6/template.jsonld'],
   ['/context.jsonld', '../../Contexts/0.6/context.jsonld'],
@@ -22,7 +24,7 @@ try {
     frame.width='1200'
     frame.height='800'
     const loaded=new Promise(resolve=>frame.onload=resolve)
-    frame.src=offline?'/template-viewer.html':'/'
+    frame.src=offline?'/offline-test.html':'/template-viewer.html'
     document.body.append(frame)
     await loaded
     const w=frame.contentWindow
@@ -59,7 +61,7 @@ createServer((req, res) => {
     res.writeHead(404)
     return res.end()
   }
-  if (path === '/template-viewer.html')
+  if (path === '/offline-test.html')
     res.setHeader(
       'Content-Security-Policy',
       "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'",
@@ -73,4 +75,4 @@ createServer((req, res) => {
         : 'text/html',
   )
   res.end(readFileSync(files.get(path)))
-}).listen(8375, '127.0.0.1', () => console.log('http://127.0.0.1:8375/test'))
+}).listen(port, '127.0.0.1', () => console.log(`http://127.0.0.1:${port}/test`))

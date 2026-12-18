@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build": "tsc --noEmit && node build.mjs",
-    "test": "npm run build && node tests/browser.mjs"
+    "check": "tsc --noEmit && node build.mjs --check",
+    "test": "npm run check && node tests/browser.mjs"
   },
   "dependencies": {
     "jsonld": "9.0.0"

@@ -241,7 +241,8 @@ Tools/
 │   └── favicon.svg
 └── template-viewer/
     ├── SPECIFICATION.md
-    ├── index.html
+    ├── template-viewer.template.html
+    ├── template-viewer.html
     ├── src/
     └── styles/
 ```

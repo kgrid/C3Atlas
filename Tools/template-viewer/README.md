@@ -1,6 +1,6 @@
 # C3Atlas Template Viewer
 
-Version 0.1.0 · Local review · [Specification 0.3](SPECIFICATION.md)
+Version 0.1.0 · [Open viewer](https://c3atlas.org/Tools/template-viewer/template-viewer.html) · [Specification 0.4](SPECIFICATION.md)
 
 The viewer opens a Capability Record template, shows its information requirements, and exports a Markdown derivative. It runs in the browser. It does not edit templates, author records, or determine substantive conformance.
 
@@ -29,16 +29,17 @@ From this directory with Node.js 22 and npm, run
 
 ```sh
 npm ci
+npm run build
 npm test
 node tests/preview.mjs
 ```
 
-The test command builds both files, checks byte equality, and runs the standalone artifact in an isolated DOM with local fixtures. The preview command serves the [viewer](http://127.0.0.1:8375/) and [browser checks](http://127.0.0.1:8375/test) on loopback. The checks exercise URL loading, then repeat local operations with network connections blocked. They compare rendering and export with the source and change the context, vocabulary, version, groups, elements, cardinalities, and documentation. Download payloads are captured in memory.
+Run `npm run check` to compare the existing HTML file with a fresh in-memory build without changing it. The test command includes this check and runs the standalone artifact in an isolated DOM with local fixtures. The preview command serves the [viewer](http://127.0.0.1:8375/) and [browser checks](http://127.0.0.1:8375/test) on loopback. The checks exercise URL loading, then repeat local operations with network connections blocked. They compare rendering and export with the source and change the context, vocabulary, version, groups, elements, cardinalities, and documentation. Download payloads are captured in memory.
 
 For the native offline check, save **Download Viewer** to an empty folder. Disable network access, open the saved HTML in a fresh browser profile, and supply the three artifacts from a different folder. Verify keyboard access, styling, local vocabulary definitions, copy, source download, Markdown export, and recovery from an unavailable URL. Repeat with a compatible variation.
 
 ## Distribution
 
-`npm run build` type-checks TypeScript and bundles JavaScript, dependency licenses, [shared assets](../shared/README.md), and source artifacts into byte-identical `dist/index.html` and `dist/template-viewer.html`. The source HTML contains build placeholders. Only the built files are browser-ready. Generated files and installed dependencies are ignored by Git.
+`npm run build` type-checks TypeScript and combines [the source HTML template](template-viewer.template.html), JavaScript, dependency licenses, [shared assets](../shared/README.md), and versioned JSON-LD artifacts into [template-viewer.html](template-viewer.html). Rebuild after changes to any of these inputs.
 
-The proposed Pages destination is `/tools/template-viewer/`. Publication is a separate milestone.
+Commit the verified file alongside its sources. GitHub Pages serves it directly from `main` at the case-sensitive path `/Tools/template-viewer/template-viewer.html`. Verify the published bytes against the local build. The same file supports online use and download.

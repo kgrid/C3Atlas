@@ -30,7 +30,7 @@ Use the shared stylesheet and favicon in the document head; use the logo in a li
     <span class="c3-brand-c3">C3</span><span class="c3-brand-atlas">Atlas</span>
   </a>
   <span class="c3-tool-name">Tool name</span>
-  <nav class="c3-header-nav" aria-label="C3Atlas"><a href="/tools/">Tools</a></nav>
+  <nav class="c3-header-nav" aria-label="C3Atlas"><a href="/Tools/">Tools</a></nav>
 </header>
 ```
 

@@ -1,5 +1,5 @@
 import { build } from 'esbuild'
-import { readFileSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs'
 
 const read = (path) => readFileSync(path, 'utf8')
 const svg = (name) =>
@@ -38,6 +38,16 @@ const parts = {
   js: js.outputFiles[0].text,
   notices: notices.replaceAll('&', '&amp;').replaceAll('<', '&lt;'),
 }
-const html = read('index.html').replace(/{{(\w+)}}/g, (_, key) => parts[key])
-mkdirSync('dist', { recursive: true })
-for (const name of ['index', 'template-viewer']) writeFileSync('dist/' + name + '.html', html)
+const output = 'template-viewer.html'
+const html = read('template-viewer.template.html').replace(/{{(\w+)}}/g, (_, key) => {
+  if (!Object.hasOwn(parts, key)) throw Error('Unknown template placeholder ' + key)
+  return parts[key]
+})
+if (process.argv.includes('--check')) {
+  if (!readFileSync(output).equals(Buffer.from(html))) {
+    throw Error(output + ' is out of date. Run npm run build and commit the updated file.')
+  }
+  console.log(output + ' matches the local build.')
+} else {
+  writeFileSync(output, html)
+}

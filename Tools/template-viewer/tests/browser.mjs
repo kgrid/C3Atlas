@@ -7,12 +7,12 @@ import assert from 'node:assert/strict'
 import { exercise } from './exercise.mjs'
 
 const read = (p) => readFileSync(p, 'utf8')
-const html = read('dist/template-viewer.html')
-assert.equal(html, read('dist/index.html'))
+const html = read('template-viewer.html')
+assert(html.includes('href="template-viewer.html" download="template-viewer.html"'))
 assert(html.includes(read('../shared/c3atlas.css')))
 const dir = mkdtempSync(join(tmpdir(), 'template-test-'))
 const file = join(dir, 'template-viewer.html')
-copyFileSync('dist/template-viewer.html', file)
+copyFileSync('template-viewer.html', file)
 let dom
 try {
   dom = new JSDOM(read(file), {

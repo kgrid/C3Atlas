@@ -91,11 +91,11 @@ Stated positions retain their identities as their content evolves. Published tem
 
 ## Application access paths
 
-The `/tools/` path is reserved for public access to C3Atlas software tools.
+The case-sensitive `/Tools/` path is reserved for public access to C3Atlas software tools.
 
 Individual tools are accessible through URLs of the form:
 
-`https://c3atlas.org/tools/{tool-name}/`
+`https://c3atlas.org/Tools/{tool-name}/{tool-name}.html`
 
 Tool names within application access paths should use lowercase, hyphen-separated words.
 

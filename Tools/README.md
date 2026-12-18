@@ -22,9 +22,9 @@ C3Atlas tools utilize the same authoritative, independently accessible informati
 
 The utilization of C3Atlas information artifacts must not depend upon the availability or use of C3Atlas-developed tools.
 
-### Source–Deployment Separation
+### Source and distribution artifacts
 
-Software source code is maintained in the C3Atlas repository. Generated build products are produced during the build and deployment process and are not committed to the source repository.
+C3Atlas maintains tool source, build instructions, and completed single-file applications together. Build and verify the distributable HTML locally before committing it with its sources. Exclude installed dependencies, intermediate files, and temporary build directories.
 
 ### Single-file distribution
 
@@ -63,7 +63,7 @@ The preferred development environment for user-facing C3Atlas tools is:
 | User interface | HTML and CSS |
 | Information representation | JSON-LD |
 | Processing environment | Web browser |
-| Build and deployment automation | GitHub Actions |
+| Build and verification | Local scripts and tests |
 | Hosting | GitHub Pages |
 
 Tools should initially rely on standard browser technologies and minimize external software dependencies.
@@ -85,7 +85,8 @@ Tools/
 ├── README.md
 └── template-viewer/
     ├── README.md
-    ├── index.html
+    ├── template-viewer.template.html
+    ├── template-viewer.html
     ├── src/
     ├── styles/
     ├── tests/
@@ -106,25 +107,15 @@ Internal development, maintenance, and deployment scripts that are not intended 
 
 C3Atlas browser-based tools are deployed through the existing C3Atlas GitHub Pages site at [https://c3atlas.org/](https://c3atlas.org/).
 
-The lowercase `/tools/` public URL path is reserved for access to C3Atlas tools.
-
-The repository source location and corresponding public application location are distinct.
+GitHub Pages serves the root of `main`. Each tool uses the same case-sensitive path in the repository and on the website. The root C3Atlas prototype is the repository’s only `index.html`.
 
 | Resource | Location |
 |---|---|
-| C3Atlas source repository | https://github.com/kgrid/C3Atlas |
-| Tool source directory | `Tools/` |
-| Public tools directory | https://c3atlas.org/tools/ |
-| Individual tool source | `Tools/{tool-name}/` |
-| Individual tool access URL | `https://c3atlas.org/tools/{tool-name}/` |
+| Tool sources | `Tools/{tool-name}/` |
+| Source HTML template | `{tool-name}.template.html` |
+| Browser application and download | `https://c3atlas.org/Tools/{tool-name}/{tool-name}.html` |
 
-GitHub Actions workflows compile TypeScript, perform applicable tests, and assemble browser-ready deployment artifacts for publication through GitHub Pages.
-
-For single-file tools, publish the same build output as the application directory’s `index.html` and as the named HTML download. Verify the downloaded file in an otherwise empty directory with network access disabled.
-
-Deployment must preserve the existing C3Atlas website, prototype, API, and other published information resources.
-
-Generated JavaScript build products, temporary deployment directories, and installed software dependencies are not committed to the source repository.
+Build locally and check that the named HTML file matches a fresh build before pushing to `main`. Verify the published file against the local output and test the download offline. Preserve the existing prototype, API, and other published resources.
 
 ## Relationship to the C3Atlas Namespace
 
@@ -142,6 +133,6 @@ The C3Atlas namespace architecture is described in [NAMESPACE.md](../Positions/N
 
 | Tool | Purpose | Development Status |
 |---|---|---|
-| [C3Atlas Template Viewer](template-viewer/README.md) | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | 0.1.0 in local review |
+| [C3Atlas Template Viewer](template-viewer/README.md) | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | [Open version 0.1.0](https://c3atlas.org/Tools/template-viewer/template-viewer.html) |
 
 The collection of C3Atlas tools will expand incrementally in response to demonstrated development, curatorial, and utilization needs.
