@@ -8,6 +8,8 @@ These tools consume authoritative C3Atlas vocabulary, contexts, templates, Capab
 
 Tool development co-evolves with the C3Atlas information architecture. Practical utilization of C3Atlas information artifacts helps identify deficiencies, ambiguities, and opportunities for improvement in that architecture.
 
+The [Software Tools position](../Positions/TOOLS.md) establishes the principles for developing, distributing, and independently using C3Atlas tools.
+
 ## Tool Development Principles
 
 ### Browser First
@@ -23,6 +25,14 @@ The utilization of C3Atlas information artifacts must not depend upon the availa
 ### Source–Deployment Separation
 
 Software source code is maintained in the C3Atlas repository. Generated build products are produced during the build and deployment process and are not committed to the source repository.
+
+### Single-file distribution
+
+Wherever practicable, the build produces one self-contained HTML file named `{tool-name}.html`. It incorporates browser-ready JavaScript, runtime dependencies, styles, and graphical resources directly from their maintained sources, including the [shared UI resources](shared/README.md). Users can download the file and open it directly without installation, a companion directory, or a local server.
+
+With applicable information artifacts supplied locally, users should be able to complete local tasks offline. Tools must identify any functions requiring network access. Information artifacts retain their own versions and identities. If bundled, their sources and versions must be identified and users must be able to supply compatible alternatives.
+
+Each tool specification should define its distribution format and offline tests. If single-file distribution is impracticable, document the constraint and the additional resources needed.
 
 ### Template Generality
 
@@ -110,6 +120,8 @@ The repository source location and corresponding public application location are
 
 GitHub Actions workflows compile TypeScript, perform applicable tests, and assemble browser-ready deployment artifacts for publication through GitHub Pages.
 
+For single-file tools, publish the same build output as the application directory’s `index.html` and as the named HTML download. Verify the downloaded file in an otherwise empty directory with network access disabled.
+
 Deployment must preserve the existing C3Atlas website, prototype, API, and other published information resources.
 
 Generated JavaScript build products, temporary deployment directories, and installed software dependencies are not committed to the source repository.
@@ -130,6 +142,6 @@ The C3Atlas namespace architecture is described in [NAMESPACE.md](../Positions/N
 
 | Tool | Purpose | Development Status |
 |---|---|---|
-| C3Atlas Template Viewer | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | Planned |
+| [C3Atlas Template Viewer](template-viewer/SPECIFICATION.md) | Browser-based rendering, inspection, and export of C3Atlas Capability Record templates. | Planned |
 
 The collection of C3Atlas tools will expand incrementally in response to demonstrated development, curatorial, and utilization needs.

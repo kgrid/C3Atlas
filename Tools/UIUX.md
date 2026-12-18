@@ -219,7 +219,7 @@ These resources are maintained in:
 
 The common stylesheet should use standard CSS mechanisms, including CSS custom properties where appropriate, to establish reusable styling conventions.
 
-Individual tools must utilize the shared resources rather than independently reproduce their contents.
+Individual tools must use the centrally maintained resources in `Tools/shared/`. They may reference these files directly or incorporate them at build time. A single-file build must embed the common stylesheet, logo, and favicon from these sources so the visual identity works offline. Tool projects must not maintain separate copies of these assets by hand.
 
 Tool-specific stylesheets may supplement common styling to address application-specific requirements. They must not unnecessarily override established C3Atlas visual identity or common interaction conventions.
 
@@ -250,7 +250,7 @@ Shared styling and branding resources may be published through the common public
 
 `https://c3atlas.org/assets/`
 
-The deployment process must make the applicable shared resources available to each deployed C3Atlas application.
+The deployment process must make the applicable shared resources available to each application. Embedding them at build time satisfies this requirement without runtime requests to `/assets/`.
 
 Public asset access paths are deployment locations and do not constitute additional categories of persistent C3Atlas semantic identifiers.
 

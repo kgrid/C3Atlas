@@ -1,6 +1,6 @@
 # C3Atlas Template Viewer — Specification
 
-**Specification Version:** 0.2
+**Specification Version:** 0.3
 
 ## 1. Purpose
 
@@ -163,13 +163,21 @@ The application must utilize the centrally maintained C3Atlas styling and brandi
 - `logo.svg` — the common C3Atlas logo.
 - `favicon.svg` — the common C3Atlas browser tab icon.
 
-The application must reference the shared resources rather than independently reproduce their contents.
+The build must incorporate these resources directly from [their centrally maintained sources](../shared/README.md#single-file-builds). The application must not maintain independent copies or require runtime access to `/assets/`.
 
 Application-specific styling may supplement these shared resources where necessary to accommodate the Template Viewer's functional requirements.
 
 The Template Viewer must maintain a consistent C3Atlas visual identity and user experience without unnecessarily constraining its application-specific layout, information presentation, or workflows.
 
 The common styling conventions may be examined through the [C3Atlas shared resources preview](../shared/preview.html). The preview demonstrates the shared styling implementation but does not supersede the requirements established in UIUX.md.
+
+### 5.4 Single-file distribution and offline use
+
+In accordance with the [Software Tools position](../../Positions/TOOLS.md), each release must provide a downloadable, self-contained `template-viewer.html`. The file must include all application JavaScript, runtime dependencies, CSS, the shared logo, and the favicon. Users must be able to open it directly in a browser without installation, companion application files, a local server, or network access.
+
+Users must be able to supply a template, context, and vocabulary through local file controls. With compatible local artifacts, the viewer must support interpretation, inspection of requirements and locally available definitions, access to identifiers and documentation references, source copying and download, and Markdown export offline. Any bundled information artifacts must identify their sources and versions and allow substitution with compatible local artifacts.
+
+The interface must distinguish network-dependent operations, including fetching remote templates and opening external documentation. When a remote resource is unavailable, explain the limitation, offer local file selection where applicable, and preserve the current view and available local functions.
 
 ## 6. Architectural Boundaries
 
@@ -233,6 +241,12 @@ The initial implementation is acceptable when the following criteria are satisfi
 | AC-12 | The application does not depend on unpublished C3Atlas information or independently maintained template definitions. |
 | AC-13 | The application can be deployed through the existing C3Atlas GitHub Pages environment. |
 | AC-14 | The application conforms to the common C3Atlas User Interface and User Experience Specification and utilizes the shared C3Atlas styling and branding resources. |
+| AC-15 | The hosted entry point and the downloadable `template-viewer.html` are byte-identical outputs of one build. The hosted interface provides a download control. |
+| AC-16 | The downloaded file opens directly in an otherwise empty directory with networking disabled and no cached site resources. The shared styling, logo, favicon, and controls work without external requests. |
+| AC-17 | In that offline session, a user can select local template, context, and vocabulary files, inspect the rendered template and local definitions, copy and download the unchanged source, and export faithful Markdown. |
+| AC-18 | An unavailable remote template or documentation resource leaves the current template and local functions usable. The viewer explains network requirements and offers applicable local alternatives. |
+
+Repeat the offline test with a compatible variation supplied from a separate directory to verify that the viewer uses the selected artifacts. Compare the downloaded source byte for byte with the input and verify the rendered and exported requirements against the selected version.
 
 Testing must include direct comparison of rendered and exported representations with their authoritative source templates.
 
@@ -251,11 +265,12 @@ The Template Viewer is maintained within the existing C3Atlas repository.
 | Source repository | https://github.com/kgrid/C3Atlas |
 | Repository location | `Tools/template-viewer/` |
 | Public application URL | https://c3atlas.org/tools/template-viewer/ |
+| Downloadable application | https://c3atlas.org/tools/template-viewer/template-viewer.html |
 | Shared resource source location | `Tools/shared/` |
 
 The application is built and deployed through GitHub Actions and GitHub Pages in accordance with the general C3Atlas tooling and deployment arrangements.
 
-The deployment process must make the centrally maintained styling and branding resources available to the deployed application. The intended common public access path for these resources is `https://c3atlas.org/assets/`.
+Build `template-viewer.html` once. Publish that file under its download name and copy it unchanged to `index.html` in the same public directory. Provide a **Download Viewer** control that saves the named file.
 
 Generated build products must not be committed to the source repository.
 
