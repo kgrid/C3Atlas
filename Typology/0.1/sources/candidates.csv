@@ -1,0 +1,52 @@
+section,item,description,qualification
+"Quantities, prediction and uncertainty",Measured quantity,What value is attributed through measurement?,Exactness
+"Quantities, prediction and uncertainty",Count,How many members satisfy this definition?,Complete capture of the underlying events
+"Quantities, prediction and uncertainty",Aggregate quantity,What total or summary describes these values?,A population estimate
+"Quantities, prediction and uncertainty",Derived quantity,What quantity follows from the stated relation?,A new empirical observation
+"Quantities, prediction and uncertainty",Score,What value applies on this scale?,Equal intervals or probability
+"Quantities, prediction and uncertainty",Quantity estimate,What value is estimated for this unknown?,A future target
+"Quantities, prediction and uncertainty",Present-state prediction,What unobserved condition holds now?,Future onset
+"Quantities, prediction and uncertainty",Forecast prediction,What outcome is anticipated beyond the origin?,A point prediction only
+"Quantities, prediction and uncertainty",Probability estimate,What probability is assigned to this event?,A unique classification under A
+"Quantities, prediction and uncertainty",Predictive distribution,How is probability distributed over possible outcomes?,Uncertainty solely about the mean
+"Quantities, prediction and uncertainty",Confidence interval,What interval does this procedure give for the parameter?,A posterior probability about this realized interval
+"Quantities, prediction and uncertainty",Prediction interval,What range is offered for an unobserved outcome?,An interval for the population mean
+"Quantities, prediction and uncertainty",Significance finding,Was the prespecified statistical criterion met?,Effect magnitude or clinical importance
+"Quantities, prediction and uncertainty",Effect magnitude estimate,How large is the contrast on this scale?,Statistical significance or causation
+"Identity, findings and relations",Entity identity assertion,Which entity is meant?,May require multiple designators
+"Identity, findings and relations",Identity equivalence finding,Do the references concern one entity?,Does not require knowing its name
+"Identity, findings and relations",Assigned identifier,Which scoped designation applies?,Distinguish record and person
+"Identity, findings and relations",Presence finding,Is the phenomenon present?,Identify time and location
+"Identity, findings and relations",Occurrence finding,Did an event occur?,Establish interval
+"Identity, findings and relations",Detection finding,What did the specified process detect?,Avoid inferring absence from nondetection
+"Identity, findings and relations",Criterion satisfaction finding,Does the condition hold?,State what equality at a boundary means
+"Identity, findings and relations",Category assignment,Which class applies?,Establish scheme and whether classes overlap
+"Identity, findings and relations",Differential diagnosis,What diagnoses remain candidates?,Preserve ranking only if given
+"Identity, findings and relations",Correspondence,Which elements map to which others?,Mapping need not be identity
+"Identity, findings and relations",Similarity,How alike are these objects?,Identify features and scale
+"Identity, findings and relations",Distance,How far apart are they?,State reference and metric assumptions
+"Identity, findings and relations",Agreement,How closely do observations concur?,Correlation alone is insufficient
+"Identity, findings and relations",Statistical association,How do variables covary or depend?,Preserve scale and conditioning
+"Identity, findings and relations",Reference deviation,How far from a specified reference?,State subtraction direction
+"Identity, findings and relations",Change,What differs across two times?,Baseline need not be a counterfactual
+"Identity, findings and relations",Trajectory,How does the target vary across time?,Identify observed or projected points
+"Identity, findings and relations",Causal effect estimate,How would outcomes differ under alternatives?,Specify alternatives and target population
+"Identity, findings and relations",Causal attribution,What role did a factor play in this event?,Different from average treatment effect
+"Decisions, formal products and evaluation",Alternative set,What options exist?,Does not favor an option
+"Decisions, formal products and evaluation",Feasible set,Which satisfy constraints?,State constraints
+"Decisions, formal products and evaluation",Ranking,In what order do the objects stand?,Include ties and partial order
+"Decisions, formal products and evaluation",Priority assignment,Which deserves earlier attention?,Priority can differ from probability
+"Decisions, formal products and evaluation",Recommendation,Which course is advised?,Need not enact a choice
+"Decisions, formal products and evaluation",Decision,Which course has been selected under the model?,Identify scope of authority
+"Decisions, formal products and evaluation",Optimal solution,Which solution attains the objective?,Optimality depends on constraints
+"Decisions, formal products and evaluation",Information value,What decision improvement is expected?,Distinguish cost and gross value
+"Decisions, formal products and evaluation",Entailment finding,Does the conclusion follow?,Identify premises and logic
+"Decisions, formal products and evaluation",Procedure state,Where does the case stand?,Different from next required step
+"Decisions, formal products and evaluation",Query specification,What expression would retrieve the set?,Does not supply actual membership
+"Decisions, formal products and evaluation",Result set,Which objects are returned?,May be incomplete or ranked
+"Decisions, formal products and evaluation",Integrated interpretation,What do these results jointly indicate?,Distinguish juxtaposition
+"Decisions, formal products and evaluation",Fitted model,What relationship has been constructed?,Distinguish predictions using it
+"Decisions, formal products and evaluation",Reassessment time,When should this be revisited?,Identify the task being scheduled
+"Decisions, formal products and evaluation",Calibration characterization,How do predicted probabilities align with outcomes?,Specify evaluation sample
+"Decisions, formal products and evaluation",Instance explanation,How did this result arise?,Attribution may be only one component
+"Decisions, formal products and evaluation",Provenance account,Through which sources and transformations?,Lineage alone does not justify the claim

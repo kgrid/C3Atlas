@@ -1,0 +1,15 @@
+section,item,description,qualification
+Questions that can change the design,F01 · Probability,Single conditional event risk,Determine whether forecast and estimate are independent descriptions.
+Questions that can change the design,F02 · Epistemic characterization,Estimated change,Decide whether B adds enough information.
+Questions that can change the design,F03 · C redundancy,Count and enumeration,Compare information gained beyond A.
+Questions that can change the design,F04 · Structure,Distribution encoded as scalar or vector,Distinguish abstract meaning from representation.
+Questions that can change the design,F05 · Rider,Confidence interval versus forecast identifier,State referent and timing requirements.
+Questions that can change the design,F06 · New designation,Candidate versus committed identifier,Clarify when information establishes a relationship.
+Questions that can change the design,F07 · Logical values,Neither versus both sources of support,Test explicit evidence configurations and logic.
+Questions that can change the design,F08 · Temporal orientation,Prediction of an existing condition,Decide what belongs in the type and the CRS.
+Questions that can change the design,F09 · Granularity,"Score and grade, shared model",Test information equivalence and separate realization.
+Questions that can change the design,F10 · Parameterization,Fixed versus variable treatment horizon,Avoid both lost meaning and artificial multiplication.
+Questions that can change the design,F11 · Explanation,One forecast versus model behavior,"Test referent, fidelity and provenance."
+Questions that can change the design,F12 · Order,Computation concerning a prior result,Resolve instance-level aboutness under R5.
+Questions that can change the design,F13 · Consumer,Complete machine output versus human selection,Test capability differences versus presentation use.
+Questions that can change the design,F14 · Vocabulary,Qualified term or combination,Compare discoverability and authoring cost.
