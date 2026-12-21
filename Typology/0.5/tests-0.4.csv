@@ -1,0 +1,7 @@
+Check,When,Evidence,Disposition
+Opaque Implementation Test,Milestones 3 and 5,"CIS and CRS alone, passage supporting distinction, missing evidence",Exclude if inherently dependent on how. Preserve missing specifications separately.
+Descriptive adequacy,"A.10, milestones 3 and 5",Record realized examples left unclassified,Revisit vocabulary without grading the product.
+Plurality,Before comparison,Specify result units and reasons,"Hold proposed units fixed, record plausible alternatives."
+Comparator reversal,A.10,Exchange reference and target,Record whether meaning changes and is recoverable.
+Conversion,Identity investigation,Document practical unit commitments and conversion conditions,Compare with IDENTITY section 8.
+Abstention,12D,"Separate explicit abstention, silence and curator uncertainty",Record frequencies separately.

@@ -1,0 +1,34 @@
+ID,Candidate,Question,Essential qualification
+QF01,Presence finding,Is the phenomenon present?,"Subject, place, time."
+QF02,Occurrence finding,Did the event occur?,Observation interval.
+QF03,Membership finding,Does the entity belong to the set?,Definition of set.
+QF04,Degree of membership,To what extent does it belong?,Membership function or scale.
+QF05,Criterion satisfaction finding,Are the criteria satisfied?,"Conditions, thresholds and equality."
+QF06,Documentation presence,Is a qualifying entry present?,Source scope.
+QF07,Assertion presence,Does the source make the specified assertion?,"Polarity, time and experiencer."
+QF08,Evidence presence,Is specified evidence present?,What counts as evidence.
+QF09,Documentation conflict,Do records disagree?,Matched referents and times.
+QF10,Assertion conflict,Are opposing assertions present?,Same proposition and scope.
+QF11,Evidence conflict,Is qualifying evidence in conflict?,Applicable conflict criterion.
+QF12,Entailment finding,Does the conclusion follow?,Premises and logic.
+QF13,Information sufficiency determination,Can this information settle this question?,Specified standard of sufficiency.
+QF14,Information requirement,Which information is needed?,Decision or determination being served.
+QF15,Stopping criterion satisfaction,Can collection cease under the rule?,Specified stopping rule.
+QF16,Possibility determination,Can the matter hold?,Evidence or circumstances.
+QF17,Necessity determination,Must the matter hold?,Premises or constraints.
+QF18,Feasibility determination,Can all constraints be met?,Feasible set and tolerances.
+QF19,Ability assessment,What can this entity do?,"Actor, task and circumstances."
+QF20,Permission determination,Is the action allowed?,Governing rules and actor.
+QF21,Requirement determination,Is the action required?,Obligation and authority.
+QF22,Prohibition determination,Is the action forbidden?,Rules and applicable exceptions.
+QF23,Optionality determination,May the action be performed or omitted?,Same framework for both options.
+QF24,Applicability determination,Does the rule apply?,"Subject, scope and time."
+QF25,Eligibility determination,Does the subject meet the entry conditions?,Specified inclusion and exclusion criteria.
+QF26,Authorization status,What authorization has been granted or denied?,"Issuer, action and scope."
+QF27,Requirement satisfaction,Has the requirement been fulfilled?,Requirement and actual performance.
+QF28,Compliance finding,Does conduct conform to the applicable rule?,"Conduct, time and rule."
+QF29,Intention identification,Whose intention is expressed and what is intended?,Actor and contemplated matter.
+QF30,Goal attainment,Has the goal been achieved?,Goal and attainment criterion.
+QF31,Goal feasibility,Can this goal be achieved?,Resources and constraints.
+QF32,Necessary condition,What must hold to achieve the goal?,Goal and applicable model.
+QF33,Recommended timing,When is the action recommended?,Applicable recommendation framework.
