@@ -1,0 +1,27 @@
+section,item,description,qualification
+Questions that can change the design,F01 · Probability,Single conditional event risk,Determine whether forecast and estimate are independent descriptions.
+Questions that can change the design,F02 · Epistemic characterization,Estimated change,Decide whether B adds enough information.
+Questions that can change the design,F03 · C redundancy,Count and enumeration,Compare information gained beyond A.
+Questions that can change the design,F04 · Structure,Distribution encoded as scalar or vector,Distinguish abstract meaning from representation.
+Questions that can change the design,F05 · Rider,Confidence interval versus forecast identifier,State referent and timing requirements.
+Questions that can change the design,F06 · New designation,Candidate versus committed identifier,Clarify when information establishes a relationship.
+Questions that can change the design,F07 · Logical values,Neither versus both sources of support,Test explicit evidence configurations and logic.
+Questions that can change the design,F08 · Temporal orientation,Prediction of an existing condition,Decide what belongs in the type and the CRS.
+Questions that can change the design,F09 · Granularity,"Score and grade, shared model",Test information equivalence and separate realization.
+Questions that can change the design,F10 · Parameterization,Fixed versus variable treatment horizon,Avoid both lost meaning and artificial multiplication.
+Questions that can change the design,F11 · Explanation,One forecast versus model behavior,"Test referent, fidelity and provenance."
+Questions that can change the design,F12 · Order,Computation concerning a prior result,Resolve instance-level aboutness under R5.
+Questions that can change the design,F13 · Consumer,Complete machine output versus human selection,Test capability differences versus presentation use.
+Questions that can change the design,F14 · Vocabulary,Qualified term or combination,Compare discoverability and authoring cost.
+Open questions added in 0.2,F15 · Population,Census reused for a prediction,Where should the inference beyond observations be recorded?
+Open questions added in 0.2,F16 · Dependence,Two marginal risks,How can an agent discover which joint questions remain open?
+Open questions added in 0.2,F17 · Scope,Marginal versus conditional coverage,What belongs in a definition versus an individual CRS?
+Open questions added in 0.2,F18 · Assumption,Joint risk under independence,Does removal change meaning or only method?
+Open questions added in 0.2,F19 · Evidence,Source passage and likelihood ratio,Can users name the relationship without inferring more?
+Open questions added in 0.2,F20 · Values,Same effect and different weights,Which objectives and whose preferences are represented?
+Open questions added in 0.2,F21 · Equivalence,NNT and absolute risk reduction,Do uses justify separate identities despite convertibility?
+Open questions added in 0.2,F22 · Documentation,Unanswered request,Can ambiguity be tracked without judging intent?
+Open questions added in 0.2,F23 · Resolution,Known marginal risks,How should an identified set differ from a point estimate?
+Open questions added in 0.2,F24 · Social scope,Preference score and particular choice,Which claims travel between cases?
+Open questions added in 0.2,F25 · Structure,Assigned probability and law,Which distinctions survive independent export?
+Open questions added in 0.2,F26 · Terminology,Statistical versus personal significance,Can two readers paraphrase a type consistently?
