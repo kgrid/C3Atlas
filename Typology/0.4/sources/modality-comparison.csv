@@ -1,0 +1,11 @@
+Case,A candidate,G candidate,Contribution of F or a relation
+Earliest valid date,Temporal boundary,Date,Validity conditions constrain timing. Permission can overstate it.
+Recommended date,Recommended timing,Date,A precise A term may suffice.
+Actual date,Occurrence time,Date,A default actuality tag adds little.
+Authorization required?,Requirement determination,Boolean,The answer may be no. Required alone could misstate it.
+Authorization granted?,Authorization status,Category,An actual grant differs from general permission.
+Treatment feasible?,Feasibility determination,Boolean,Test constraints before adding Possible.
+Permitted treatments,Count,Integer,Permission qualifies the counted members.
+Required monitoring,Cost estimate,Money,The requirement attaches to monitoring.
+Admission risk,Probability,Bounded scalar,Possibility adds little.
+Proposed event in text,Classification,Category,Modality is the object of classification.

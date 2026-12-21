@@ -1,0 +1,29 @@
+ID,Part,Sections,Concept,Standing,Reason or change,Prior locator
+R4-01,A.4,12–13,Explicitness,Working definition,Replace focus on declared interpretation with how evident meaning is from the supplied information.,D14
+R4-02,A.4,12–13,Computed consequence,Working position,Anticipation by a person does not disqualify a computed consequence. Avoid assigning unstated implications.,D04
+R4-03,A.4,12–13,Entailment Finding,Retain candidate,Keep the question of following from premises distinct from the conclusion.,QF12
+R4-04,A.4,12–13,Logical Assessment of a Computational Result,Proposed rider,Withdraw ambiguous supplied answer terminology. A human conjecture falls outside this narrower name. Prefer neutral assessment.,I
+R4-05,A.5,14–15,Membership Finding and Classification,Retain both,Fixed-set membership and class assignment may answer different questions.,QF03
+R4-06,A.5,14–15,Member Enumeration,Preferred term,The specified members collectively answer which members qualify.,
+R4-07,A.5,14–15,Selection,Open placement,Filtering to one is compatible with random choice. Separate the supplied selection from how it was made.,C
+R4-08,A.5,14–15,Extent of Coverage,Open placement,"A reported fraction, a subset relation and a scope commitment play different roles.",A C CRS
+R4-09,A.5,14–15,Plurality,Working position,Preserve inherently plural single results. Separate independent informational products before classification.,
+R4-10,A.6,16–17,Relationship,Set aside as GCRT,Distinguish which relationship from what is reported about it. Test the universal relational conjecture separately.,
+R4-11,A.6,16–17,Comparator,Preserve requirement,Direction and reference role may change meaning. Placement open.,
+R4-12,A.6,16–17,Discovery and establishment,Reject forced choice,A computation can do both.,
+R4-13,A.7,18–19,Mathematical object,Working definition,Interpretation includes characterizing properties and relationships.,G
+R4-14,A.7,18–19,Abstract representation,Test,Prioritize a small mathematical inventory if practicable. Compare G1 through G4.,G
+R4-15,A.7,18–19,Implementation encoding,Exclude,Requiring access to how defeats the undertaking. Apply the Opaque Implementation Test.,G
+R4-16,A.7,18–19,Products enabling computation,Defer special type,Reuse as input alone supplies little discrimination.,
+R4-17,A.7,18–19,Scale and incompleteness,Working position,"Anticipate unforeseen realized products. Typology remains inadequate, imperfect and incomplete.",
+R4-18,A.8,20–21,Convertible results,Reconciliation open,Practical unit commitments may warrant distinct records. Compare IDENTITY section 8. Avoid automatic mergers.,Q55
+R4-19,A.8,20–21,Convertible,Proposed relationship,Assess conditions and direction after registration.,
+R4-20,A.8,20–21,Information loss,Scope limit,"No quality grading, motive inference, result clarification duty or clinical product standardization.",
+R4-21,A.9,22–24,Determinacy Finding,Retain candidate,Does a specified question admit a determinate answer under specified conditions?,
+R4-22,A.9,22–24,Information Sufficiency Finding,Retain candidate,Relate information to a specified question and conditions. Naming remains open.,QF13
+R4-23,A.9,22–24,"Impossibility, feasibility, identifiability",Preserve distinctions,Assess separate placement later. Unknown solver status cannot establish infeasibility.,QF16 QF18
+R4-24,A.9,22–24,Bounds and Identification Bounds,Editorial recommendation,Retain general candidate and specific qualification for testing.,Q37
+R4-25,A.9,22–24,Compatible Alternatives,Editorial deferral,Compare enumeration with modality before adding an independent type. Clarification requested.,
+R4-26,A.9,22–24,Discriminating Information,Editorial deferral,"Distinguish useful additional information from requirements, value and advice. Clarification requested.",QF14
+R4-27,A.9,22–24,Abstention,Accommodate realized results,"Explicit withholding, explanation, referral and silence can differ. Placement open.",U39
+R4-28,A.9,22–24,Resolution,Set aside as GCRT,Preserve as foundational to inquiry. Broad reach limits discrimination.,XIX

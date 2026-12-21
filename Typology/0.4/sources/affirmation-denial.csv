@@ -1,0 +1,5 @@
+Affirmation,Denial,What is established
+Present,Absent,Only qualifying affirmation was found.
+Absent,Present,Only qualifying denial was found.
+Present,Present,Both kinds were found. Check time and interpretation before calling it conflict.
+Absent,Absent,Neither was found within the inspected scope.

@@ -1,0 +1,78 @@
+Section,First column,Item,Comparison
+01,Section,A.4,"Question — What is expressly supplied? / Working direction — Separate meaning, logical consequence and an actually computed conclusion."
+01,Section,A.5,Question — How many results are there? / Working direction — One result can convey information about many members.
+01,Section,A.6,"Question — What does a comparison tell us? / Working direction — Identify the relationship, what is reported about it and the roles of its arguments."
+01,Section,A.7,Question — Can a curator work without access to how? / Working direction — Use input and result specifications. Test mathematical kinds separately from representations.
+01,Section,A.8,Question — Does convertibility settle identity? / Working direction — Preserve real requirements. Investigate relationships between registrations separately.
+01,Section,A.9,Question — Can a question be answered? / Working direction — A definite result can establish the limits of an answer.
+12,Specification or act,Return P(healing) = 0.15.,What the result supplies — A probability concerning the specified event. A recipient can derive 0.85.
+12,Specification or act,Return the Bernoulli law parameterized by 0.15.,What the result supplies — A specification of the full binary law. One number can convey that law.
+12,Specification or act,Compute and return P(no healing) = 0.85.,What the result supplies — A computed probability of the complementary event.
+12,Specification or act,Determine whether the complement follows from given premises.,What the result supplies — An Entailment Finding about a proposed conclusion.
+12,Specification or act,Return the steps establishing that conclusion.,What the result supplies — A derivation that may itself be a computational result.
+13,Question,What further assertion follows?,Direct answer in this example — Q(a).
+13,Question,Do the premises entail Q(a)?,"Direct answer in this example — Yes, in the specified logic."
+13,Question,Could the premises all be true together?,"Direct answer in this example — Yes, they admit a model."
+13,Question,Which assertions suffice?,Direct answer in this example — P(a) and the inclusion of P in Q.
+13,Question,How is the conclusion derived?,Direct answer in this example — Apply the inclusion to the membership assertion.
+14,Question,Does person p qualify?,Illustrative answer — Yes. / Candidate description — Membership Finding
+14,Question,Does anyone qualify?,Illustrative answer — Yes. / Candidate description — Existence Finding
+14,Question,How many qualify?,Illustrative answer — Twelve people. / Candidate description — Count
+14,Question,Which people were returned?,Illustrative answer — Five identified members. / Candidate description — Member Enumeration
+14,Question,Which one was selected?,Illustrative answer — Person p. / Candidate description — Selection
+14,Question,In what order?,Illustrative answer — A ranked list of five. / Candidate description — Ranking
+14,Question,What fraction of those qualifying was returned?,Illustrative answer — 5/12. / Candidate description — Extent of Coverage
+15,Circumstance,The capability reports “five of twelve qualifying patients were included.”,Where to look for coverage — Extent of Coverage can itself be the result under consideration for Facet A.
+15,Circumstance,A result consists of selected members of a supplied cohort.,Where to look for coverage — A subset relationship may belong in Facet C.
+15,Circumstance,The capability promises every qualifying member within an interval.,Where to look for coverage — The scope of enumeration may be stated in the result specification.
+15,Circumstance,Five identifiers appear without a total or a completeness claim.,Where to look for coverage — No fraction or exhaustiveness follows solely from the list.
+16,Question,Is any member shared?,Calculation — 60 > 0 / Result — Yes
+16,Question,How many are shared?,Calculation — Size of intersection / Result — 60
+16,Question,How much of B is covered by A?,Calculation — 60 / 100 / Result — 60%
+16,Question,How much of A is covered by B?,Calculation — 60 / 80 / Result — 75%
+16,Question,What is the Jaccard similarity?,Calculation — 60 / (80 + 100 − 60) / Result — 0.50
+16,Question,What is the Dice similarity?,Calculation — 120 / (80 + 100) / Result — About 0.667
+17,Constructed example,"A–B scores 0.96, B–C 0.95 and A–C 0.70, with a 0.90 cutoff.",What changes — A connected cluster can contain all three. Pairwise threshold satisfaction is not transitive. A cluster alone does not assert that all three edges passed.
+17,Constructed example,"Point sets {0,1} and {0,1,10}.",What changes — The largest nearest-neighbor distance from the first set to the second is 0. Reversing direction gives 9.
+17,Constructed example,"A value is 100, its baseline 160, its forecast 95 and a modeled alternative 150.","What changes — Observed minus comparator gives −60, +5 or −50. Change, forecast error and contrast with a modeled alternative ask different questions."
+18,Case,Survival curve,Distinction to recover from specifications — Values at listed times alone leave behavior between times open. A step function with specified conventions can define the entire curve [V08].
+18,Case,Dose field,Distinction to recover from specifications — A histogram can describe frequencies while different spatial arrangements share the same histogram.
+18,Case,Connectivity,"Distinction to recover from specifications — A matrix can represent a graph when nodes, directions and edge meanings are specified."
+18,Case,Model generation,"Distinction to recover from specifications — A fitted function, its coefficients under a specified model and its evaluation at one point can be different products."
+18,Case,Embedding,Distinction to recover from specifications — A specified comparison may have clinical meaning even if no coordinate independently does. The same observation applies to the “+” in an equation.
+19,Source of figures,Service example,No cancer — 91.6564 / Low grade — 6.9751 / High grade — 1.3685
+19,Source of figures,Earlier calculation using the illustrated inputs,No cancer — 85.7519 / Low grade — 9.6969 / High grade — 4.5512
+20,Constructed pair,A duration of 90 minutes and one of 1.5 hours,What can be established — The values convert exactly. Two workflows can still require different units.
+20,Constructed pair,A probability of 0.15 and 15%,What can be established — Same numerical probability under the same interpretation. Neither supplies an observed denominator.
+20,Constructed pair,Three events in 20 and 15 in 100,What can be established — Same proportion. The event counts and population sizes differ.
+20,Constructed pair,A relative risk of 0.75 and a relative risk reduction of 25%,What can be established — Each determines the other for the same event and contrast. Neither alone determines the absolute risk reduction.
+21,Question about these products,Is the rounded value recoverable from r?,"Answer — Yes, within the specified domain and convention."
+21,Question about these products,Is the exact r recoverable from 9?,Answer — No. An interval can be derived under those conditions.
+21,Question about these products,Did the service return the interval?,Answer — Only if the supplied result expressly includes it.
+21,Question about these products,Is one product preferable?,Answer — That judgment falls outside the C3Atlas undertaking.
+22,Question,What is the exact proportion?,Direct answer — The exact value remains undetermined. / Is the information sufficient? — No
+22,Question,Did more than 30% experience the event?,Direct answer — No. / Is the information sufficient? — Yes
+22,Question,Did more than 20% experience it?,Direct answer — Both answers remain possible. / Is the information sufficient? — No
+22,Question,What are the sharp lower and upper bounds?,Direct answer — 15% and 25%. / Is the information sufficient? — Yes
+23,Population,A,Helped — 30 / Harmed — 0 / Stroke under both — 70 / Neither — 900
+23,Population,B,Helped — 50 / Harmed — 20 / Stroke under both — 50 / Neither — 880
+23,Population,C,Helped — 100 / Harmed — 70 / Stroke under both — 0 / Neither — 830
+24,Direct answer in a constructed case,"A, B and C remain possible.",Distinction to preserve — Enumeration with a modal qualification
+24,Direct answer in a constructed case,A and B cannot yet be distinguished.,Distinction to preserve — Information Sufficiency Finding
+24,Direct answer in a constructed case,Finding X would distinguish A from B.,Distinction to preserve — Discriminating information
+24,Direct answer in a constructed case,X and Y together would settle all three.,Distinction to preserve — Sufficient additional information
+24,Direct answer in a constructed case,X has the greatest expected information gain.,Distinction to preserve — Comparative informational value under a model
+24,Direct answer in a constructed case,Obtain X.,Distinction to preserve — Recommendation
+25,Topic,Descriptive adequacy,Disposition and reason — Reflect what is actually computed in practice and research. Revise the typology when it fails to accommodate a realized product.
+25,Topic,Neutrality,Disposition and reason — Never grade result quality. Expressly returned assessments of quality can themselves be described.
+25,Topic,Implementation,Disposition and reason — Exclude distinctions requiring access to how. Preserve the use of optional documentary evidence.
+25,Topic,Capability identity,Disposition and reason — Later conversion links can coexist with separate registrations. Practical unit requirements remain a reconciliation issue.
+25,Topic,Scale and plurality,Disposition and reason — A single result can contain an entire collection. Avoid size limits in proposed definitions.
+25,Topic,Generality,Disposition and reason — Relationship and Resolution remain foundational. Their breadth limits their utility for differentiated retrieval.
+25,Topic,Incompleteness,"Disposition and reason — The typology will always be inadequate, imperfect and incomplete. Record unclassified cases and preserve the evidence."
+27,Material,Sections 01–11,Treatment in 0.4 — Renewed 01. Retained 02–11 with historical dates and original section numbers. Section 10 records the former schedule.
+27,Material,Parts I–XXV and Appendices A–K,Treatment in 0.4 — All 36 modules retained. Their earlier decisions and unresolved experimental-table gaps remain visible.
+27,Material,Appendix L,Treatment in 0.4 — Replaced with the continuation brief for A.10.
+27,Material,Registers,"Treatment in 0.4 — Retained 28 baseline CSVs for comparison. The new decision, roadmap and test registers govern the current phase."
+27,Material,New investigation,"Treatment in 0.4 — Six supplements and reflections, indexed in sections 12–24. Decisions, source guide and provenance follow."
+27,Material,Previously superseded material,Treatment in 0.4 — The separate history-0.2 directory is omitted. Consult the earlier edition for those files.
