@@ -6,6 +6,8 @@ As healthcare becomes increasingly dependent on computation, it needs a universa
 
 Just as LOINC provides a common terminology for what can be measured or observed in healthcare, C3Atlas provides a common terminology for what can be computed. Unlike laboratory testing, however, the production of computational results is highly distributed and does not necessarily involve their exchange between systems or organizations. The value of C3Atlas therefore extends well beyond conventional health information interoperability.
 
+Much of the power of general-purpose computation derives from its ability to operate on abstract representations of information independently of their particular meanings. This same property creates a semantic vulnerability. Computational results can be preserved, transmitted, and processed with complete numerical or logical fidelity while their clinical meaning is eroded or even lost. By providing a common reference for what was computed and from what information, C3Atlas can help preserve, transmit, standardize, and recover the meaning of computational results as they move among computational processes, information systems, and users.
+
 C3Atlas provides common reference infrastructure for three complementary constituencies: computational agents, organizations, and people.
 
 ## Value to computational agents
