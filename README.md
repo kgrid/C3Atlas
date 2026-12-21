@@ -120,7 +120,7 @@ These [Starting Positions](Positions/README.md) guide development. Profiles, pan
 
 6. **Semantic reuse.** Established biomedical terminologies and semantic relationships should be reused wherever appropriate to characterize computational inputs and results and establish commonalities among distinct capabilities.
 
-7. **Implementation independence.** C3Atlas does not develop, maintain, distribute, or operate executable implementations of clinical computational capabilities.
+7. **[Scope of undertaking](Positions/SCOPE.md).** C3Atlas identifies and characterizes realized clinical computational capabilities independently of their implementations. It assumes no general responsibility for developing capabilities or operating clinical computational services. It may develop capabilities that make substantive use of C3Atlas content as a computational resource. Citing a C3Atlas identifier alone does not qualify.
 
 8. **Computational activity neutrality.** C3Atlas does not prescribe the extent, timing, frequency, or circumstances of clinical computation. Inclusion does not constitute scientific validation, clinical endorsement, or authorization to exercise a capability.
 

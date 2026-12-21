@@ -4,10 +4,11 @@ These documents describe the initial policy, concepts, and architecture guiding 
 
 ## Document guide
 
-This folder contains **15 starting-position documents**, listed below by filename. This README is their index.
+This folder contains **16 starting-position documents**, listed below by filename. This README is their index.
 
 | File | Position | Question addressed |
 | --- | --- | --- |
+| [SCOPE.md](SCOPE.md) | Scope of undertaking | What does C3Atlas undertake to document, and when may it develop computational capabilities? |
 | [INDEPENDENT.md](INDEPENDENT.md) | Independent utilization | How can external parties obtain, interpret, and use C3Atlas content without depending on centrally operated services? |
 | [API.md](API.md) | APIs | How should programmatic access evolve from static publication to terminology and discovery services while supporting independent utilization? |
 | [IDENTITY.md](IDENTITY.md) | Computational capability identity | How do input and result semantics distinguish capabilities independently of computational methods? |
@@ -26,6 +27,7 @@ This folder contains **15 starting-position documents**, listed below by filenam
 
 ## How the positions fit together
 
+- **Setting the scope.** C3Atlas documents realized capabilities and supports their discovery and use. It may also develop capabilities that make substantive use of C3Atlas content as a computational resource.
 - **Defining a capability.** Identity distinguishes capabilities by their inputs and results. Inclusion sets the criteria for a record. Clinical relevance determines scope. C3Atlas does not assess quality, clinical utility, or value.
 - **Representing a record.** The namespace supplies persistent identifiers. The [vocabulary](../Vocabulary/README.md) defines terms, [JSON-LD contexts](../Contexts/README.md) map compact names to identifiers, and [templates](../Templates/README.md) specify required and optional information.
 - **Relating capabilities.** Profiles describe capabilities associated with an entity or context. Panels group capabilities for recurring tasks. Graphs describe dependencies. Orders distinguish computations about clinical phenomena from computations about computation itself.
