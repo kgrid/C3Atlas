@@ -1,0 +1,15 @@
+Result,Direct question,Distinction to preserve
+Sample proportion,What fraction of the observed units healed?,Target population and observation set can differ.
+Forecast,What probability is assigned to healing by week 16?,"Time, endpoint and conditioning profile matter."
+Distribution of observed values,How are observations distributed?,"Counts, weights and denominator define an empirical distribution."
+Estimated distribution,What law is estimated for the target?,An estimate of a law can differ from a distribution over its parameters.
+Posterior over a probability,How is uncertainty about the probability distributed given the information?,Different posteriors can yield the same single-event forecast.
+Confidence interval,Which limits does the procedure report for the parameter?,Preserve coverage interpretation. A prediction interval concerns an observation.
+Simulation error,How variable is the numerical approximation from finite simulation?,The numerical result is the immediate target.
+Likelihood ratio,What ratio of likelihoods does the observation yield for the stated alternatives?,A posterior probability also depends on prior information.
+Threshold finding,Does the quantity meet the specified criterion?,A category need not convey the underlying magnitude.
+P-value,How extreme is the test statistic under the specified null model and tail rule?,Neither a null probability nor an effect magnitude.
+Identification bounds,What range remains compatible with the observations and stated restrictions?,Explicit bounds differ from a curator noticing missing outcomes.
+Risk difference,What is the specified difference between risks?,The same marginal risks allow different individual benefit and harm patterns.
+Worthwhile effect,What minimum benefit is worthwhile under the stated tradeoffs?,Whose values count and which aspects of life are included?
+Recommendation,"Which course, if any, does the result favor?",A favorable comparison alone does not issue advice.

@@ -1,0 +1,131 @@
+section,item,description,qualification
+"Quantities, prediction and uncertainty",Measured quantity,What value is attributed through measurement?,Exactness
+"Quantities, prediction and uncertainty",Count,How many members satisfy this definition?,Complete capture of the underlying events
+"Quantities, prediction and uncertainty",Aggregate quantity,What total or summary describes these values?,A population estimate
+"Quantities, prediction and uncertainty",Derived quantity,What quantity follows from the stated relation?,A new empirical observation
+"Quantities, prediction and uncertainty",Score,What value applies on this scale?,Equal intervals or probability
+"Quantities, prediction and uncertainty",Quantity estimate,What value is estimated for this unknown?,A future target
+"Quantities, prediction and uncertainty",Present-state prediction,What unobserved condition holds now?,Future onset
+"Quantities, prediction and uncertainty",Forecast prediction,What outcome is anticipated beyond the origin?,A point prediction only
+"Quantities, prediction and uncertainty",Probability estimate,What probability is assigned to this event?,A unique classification under A
+"Quantities, prediction and uncertainty",Predictive distribution,How is probability distributed over possible outcomes?,Uncertainty solely about the mean
+"Quantities, prediction and uncertainty",Confidence interval,What interval does this procedure give for the parameter?,A posterior probability about this realized interval
+"Quantities, prediction and uncertainty",Prediction interval,What range is offered for an unobserved outcome?,An interval for the population mean
+"Quantities, prediction and uncertainty",Significance finding,Was the prespecified statistical criterion met?,Effect magnitude or clinical importance
+"Quantities, prediction and uncertainty",Effect magnitude estimate,How large is the contrast on this scale?,Statistical significance or causation
+"Identity, findings and relations",Entity identity assertion,Which entity is meant?,May require multiple designators
+"Identity, findings and relations",Identity equivalence finding,Do the references concern one entity?,Does not require knowing its name
+"Identity, findings and relations",Assigned identifier,Which scoped designation applies?,Distinguish record and person
+"Identity, findings and relations",Presence finding,Is the phenomenon present?,Identify time and location
+"Identity, findings and relations",Occurrence finding,Did an event occur?,Establish interval
+"Identity, findings and relations",Detection finding,What did the specified process detect?,Avoid inferring absence from nondetection
+"Identity, findings and relations",Criterion satisfaction finding,Does the condition hold?,State what equality at a boundary means
+"Identity, findings and relations",Category assignment,Which class applies?,Establish scheme and whether classes overlap
+"Identity, findings and relations",Differential diagnosis,What diagnoses remain candidates?,Preserve ranking only if given
+"Identity, findings and relations",Correspondence,Which elements map to which others?,Mapping need not be identity
+"Identity, findings and relations",Similarity,How alike are these objects?,Identify features and scale
+"Identity, findings and relations",Distance,How far apart are they?,State reference and metric assumptions
+"Identity, findings and relations",Agreement,How closely do observations concur?,Correlation alone is insufficient
+"Identity, findings and relations",Statistical association,How do variables covary or depend?,Preserve scale and conditioning
+"Identity, findings and relations",Reference deviation,How far from a specified reference?,State subtraction direction
+"Identity, findings and relations",Change,What differs across two times?,Baseline need not be a counterfactual
+"Identity, findings and relations",Trajectory,How does the target vary across time?,Identify observed or projected points
+"Identity, findings and relations",Causal effect estimate,How would outcomes differ under alternatives?,Specify alternatives and target population
+"Identity, findings and relations",Causal attribution,What role did a factor play in this event?,Different from average treatment effect
+"Decisions, formal products and evaluation",Alternative set,What options exist?,Does not favor an option
+"Decisions, formal products and evaluation",Feasible set,Which satisfy constraints?,State constraints
+"Decisions, formal products and evaluation",Ranking,In what order do the objects stand?,Include ties and partial order
+"Decisions, formal products and evaluation",Priority assignment,Which deserves earlier attention?,Priority can differ from probability
+"Decisions, formal products and evaluation",Recommendation,Which course is advised?,Need not enact a choice
+"Decisions, formal products and evaluation",Decision,Which course has been selected under the model?,Identify scope of authority
+"Decisions, formal products and evaluation",Optimal solution,Which solution attains the objective?,Optimality depends on constraints
+"Decisions, formal products and evaluation",Information value,What decision improvement is expected?,Distinguish cost and gross value
+"Decisions, formal products and evaluation",Entailment finding,Does the conclusion follow?,Identify premises and logic
+"Decisions, formal products and evaluation",Procedure state,Where does the case stand?,Different from next required step
+"Decisions, formal products and evaluation",Query specification,What expression would retrieve the set?,Does not supply actual membership
+"Decisions, formal products and evaluation",Result set,Which objects are returned?,May be incomplete or ranked
+"Decisions, formal products and evaluation",Integrated interpretation,What do these results jointly indicate?,Distinguish juxtaposition
+"Decisions, formal products and evaluation",Fitted model,What relationship has been constructed?,Distinguish predictions using it
+"Decisions, formal products and evaluation",Reassessment time,When should this be revisited?,Identify the task being scheduled
+"Decisions, formal products and evaluation",Calibration characterization,How do predicted probabilities align with outcomes?,Specify evaluation sample
+"Decisions, formal products and evaluation",Instance explanation,How did this result arise?,Attribution may be only one component
+"Decisions, formal products and evaluation",Provenance account,Through which sources and transformations?,Lineage alone does not justify the claim
+Probability and prediction,Probability,What probability is assigned under these conditions?,Provisional. A unit interval alone is insufficient.
+Probability and prediction,Conditional probability,What probability applies given this information?,Causality
+Probability and prediction,Population proportion,What fraction of this defined population qualifies?,Risk for a new case
+Probability and prediction,Population proportion estimate,What fraction is estimated for the target population?,Complete ascertainment
+Probability and prediction,Present-state probability prediction,What probability is assigned to a current state?,Future onset
+Probability and prediction,Probabilistic forecast,What probabilities apply beyond the origin?,Realized outcome
+Probability and prediction,Point prediction,What single value is offered?,Complete distribution
+Probability and prediction,Predicted category assignment,Which outcome class is predicted?,Probability band
+Probability and prediction,Probability category assignment,Which band contains the probability?,Action
+Probability and prediction,Prognostic group assignment,Which prognosis-related group applies?,Probability thresholding
+Distributional results,Frequency distribution,How many observations fall in each category?,Probability
+Distributional results,Relative frequency distribution,What proportion falls in each category?,Denominator
+Distributional results,Empirical distribution,How are observations distributed?,Extrapolation
+Distributional results,Probability distribution,How is probability allocated?,Specified encoding
+Distributional results,Distribution estimate,Which law is estimated for the target?,Exactness
+Distributional results,Sampling distribution,How does a statistic vary over samples?,Patient variability
+Distributional results,Prior distribution,Which law applies before this evidence?,Historical absence of evidence
+Distributional results,Posterior distribution,Which law applies after this evidence?,Outcome distribution
+Distributional results,Joint distribution,Which combinations have which probabilities?,Independence
+Distributional results,Marginal distribution,What law applies to this component?,Dependence structure
+Distributional results,Conditional distribution,Which law applies given these conditions?,Intervention effect
+Distributional results,Time-to-event distribution,When might the event occur?,Handling of competing events
+Distributional results,Distributional approximation,What approximation is supplied?,Complete law
+Evidence and updating,Likelihood function,How does likelihood vary with parameter values?,Posterior distribution
+Evidence and updating,Likelihood value,What likelihood applies at this value?,Probability of the hypothesis
+Evidence and updating,Relative likelihood,What fraction of the stated reference likelihood applies?,Posterior mass
+Evidence and updating,Likelihood ratio,Which observations are more probable under which of two hypotheses and by how much?,Hypothesis odds
+Evidence and updating,Diagnostic likelihood ratio,How does the finding compare across states?,Post-test probability
+Evidence and updating,Bayes factor,How do marginal likelihoods compare?,Posterior odds
+Evidence and updating,Evidence-strength characterization,Which level does this framework assign?,Universal grading
+Evidence and updating,Evidence-presence finding,Is relevant information present?,Truth
+Evidence and updating,Evidence-conflict finding,Are opposing assertions present?,Resolution
+Evidence and updating,Supporting evidence collection,Which items bear favorably on the proposition?,Sufficiency
+Evidence and updating,Evidence-gap characterization,What sought information is absent?,Intent
+Evidence and updating,Updated probability,What probability follows incorporation of evidence?,Magnitude of change
+Evidence and updating,Probability change,By how much did the probability change?,Cause
+Evidence and updating,Verbal probability characterization,Which verbal designation applies?,Numerical limits
+Evidence and updating,Confidence characterization,Whose confidence in which assessment?,Calibration
+Uncertainty and resolution,Credible interval,Which interval contains designated posterior mass?,Frequentist coverage
+Uncertainty and resolution,Prediction set,Which outcomes belong under a coverage rule?,Individual coverage
+Uncertainty and resolution,Tolerance interval,Which interval covers designated population content with stated confidence?,Parameter interval
+Uncertainty and resolution,Identification bounds,What limits follow from available information?,Sampling uncertainty
+Uncertainty and resolution,Standard error,How variable is this estimator across samples?,Individual spread
+Uncertainty and resolution,Measurement uncertainty,What dispersion attaches to the measurand?,Known error
+Uncertainty and resolution,Monte Carlo standard error,How variable is the numerical estimate over simulations?,Model validity
+Uncertainty and resolution,Numerical approximation error bound,What error limit holds for this approximation?,Clinical adequacy
+Uncertainty and resolution,Prediction instability characterization,How do predictions vary under specified changes?,Personal risk interval
+Uncertainty and resolution,Sensitivity to assumptions,What changes with assumptions?,Probability of scenarios
+Uncertainty and resolution,Uncertainty contribution,How much arises from a source?,Independence
+Uncertainty and resolution,Result correctness probability,How probable is correctness under a stated reference?,Guaranteed correctness
+Uncertainty and resolution,Evidence insufficiency finding,Does the information fail the designated test?,False proposition
+Uncertainty and resolution,Resolvability finding,Can the stated question be settled?,Practical ability to obtain data
+Uncertainty and resolution,Identifiability finding,Is the target uniquely determined?,Estimation precision
+Uncertainty and resolution,Additional information requirement,What more would permit resolution?,Availability
+Uncertainty and resolution,Infeasibility finding,Can constraints be met together?,Failure to find a solution as proof
+Uncertainty and resolution,Impossibility finding,Can this occur under the specified conditions?,Universal impossibility
+"Contrasts, thresholds and worth",Test statistic,What value does the test quantity attain?,Decision
+"Contrasts, thresholds and worth",P-value,How extreme is the statistic under the null model?,Probability of the null
+"Contrasts, thresholds and worth",Hypothesis rejection finding,Does the test direct rejection?,Clinical advice
+"Contrasts, thresholds and worth",Magnitude of Specified Contrast,How large is this comparison on this scale?,Causality
+"Contrasts, thresholds and worth",Absolute difference,How far apart are two values on the original scale?,Relative change
+"Contrasts, thresholds and worth",Relative difference,What is the difference relative to the reference?,Baseline magnitude
+"Contrasts, thresholds and worth",Standardized difference,How large relative to the specified dispersion?,Universal comparability
+"Contrasts, thresholds and worth",Risk ratio,How do risks compare multiplicatively?,Absolute reduction
+"Contrasts, thresholds and worth",Estimated causal effect,Which counterfactual contrast is estimated?,Observed individual effect
+"Contrasts, thresholds and worth",Number needed to treat,How many exposures per net event prevented on average?,Who benefits
+"Contrasts, thresholds and worth",Equivalence finding,Is equivalence within margins established?,Identical effects
+"Contrasts, thresholds and worth",Noninferiority finding,Is inferiority beyond the margin excluded?,Superiority
+"Contrasts, thresholds and worth",Importance threshold estimate,What threshold is estimated under the stated framework?,Universal importance
+"Contrasts, thresholds and worth",Clinical importance criterion satisfaction,Is this particular threshold met?,Personal value
+"Contrasts, thresholds and worth",Smallest Worthwhile Effect estimate,Which increment justifies these burdens for whom?,All life priorities
+"Contrasts, thresholds and worth",Probability of benefit,How probable is a favorable causal contrast?,Average risk reduction
+"Contrasts, thresholds and worth",Probability of harm,How probable is an adverse causal contrast?,Observed adverse event probability
+"Contrasts, thresholds and worth",Benefit-harm balance,How do specified consequences compare?,Complete coverage of consequences
+"Contrasts, thresholds and worth",Weighted net benefit,What balance follows from specified weights?,Consensus on weights
+"Contrasts, thresholds and worth",Indifference threshold,At what value are choices equally preferred?,Actual preference
+"Contrasts, thresholds and worth",Worthwhileness assessment,Do the outcomes justify the burdens for this person?,Recommendation
+"Contrasts, thresholds and worth",Goal concordance assessment,How does the undertaking align with stated goals?,Attainment
+"Contrasts, thresholds and worth",Goal attainment assessment,To what degree was the goal reached?,Causal attribution

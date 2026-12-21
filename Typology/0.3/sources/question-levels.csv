@@ -1,0 +1,6 @@
+Level,Example
+Individual exercise,What healing probability is assigned to this ulcer at this assessment?
+Capability,"Given initial area and duration, what 16-week healing probability is associated with the assigned group?"
+General result,What probability is assigned to the specified event under the stated conditions?
+Discovery,Which capabilities can supply such a probability from the observations available to me?
+Competency,Can a consumer distinguish a probability producer from a probability consumer?
