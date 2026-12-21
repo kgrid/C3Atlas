@@ -6,6 +6,8 @@ Conceptual Foundations, Scholarly Investigations, Emerging Design Principles, an
 
 Through the reflections on Part 12C.1b. Research baseline. No classification release.
 
+[Report PDF](C3Atlas-Typology-Consolidation-v0.1.pdf) · [Source documents and CSV files](sources/)
+
 ## Contents
 
 - [I · Executive findings](#i--executive-findings)

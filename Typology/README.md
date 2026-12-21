@@ -16,3 +16,10 @@ The resources in this folder document the conceptual foundations, design decisio
 ## Development Status
 
 The typology is under active development. Its terminology, definitions, and structure remain subject to refinement.
+
+## Version history
+
+| Report | Coverage | Status |
+|---|---|---|
+| [0.2](0.2/README.md) | Through Part 12C.1c.5, including five additional investigations | Current research consolidation |
+| [0.1](0.1/README.md) | Through Part 12C.1b | Historical research baseline |
