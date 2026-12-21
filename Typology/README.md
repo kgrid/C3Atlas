@@ -17,9 +17,13 @@ The resources in this folder document the conceptual foundations, design decisio
 
 The typology is under active development. Its terminology, definitions, and structure remain subject to refinement.
 
+[CHECKING.md](CHECKING.md) identifies external resources and proposes a method for testing the typology’s coverage and distinctions.
+
 ## Version history
 
 | Report | Coverage | Status |
 |---|---|---|
-| [0.2](0.2/README.md) | Through Part 12C.1c.5, including five additional investigations | Current research consolidation |
+| [0.4](0.4/README.md) | Through Part 12C.1c, Supplement A.9 and subsequent reflections | Current research consolidation |
+| [0.3](0.3/README.md) | Through Part 12C.1c.6 and Supplements A.1–A.3 | Earlier research consolidation |
+| [0.2](0.2/README.md) | Through Part 12C.1c.5, including five additional investigations | Earlier research consolidation |
 | [0.1](0.1/README.md) | Through Part 12C.1b | Historical research baseline |
