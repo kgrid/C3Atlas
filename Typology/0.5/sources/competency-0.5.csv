@@ -1,0 +1,21 @@
+ID,Question,S,O,Q,B,M,R
+CQ01,Which capabilities compute probabilities concerning future events?,S,P,D,P,S,D
+CQ02,Which capabilities compute probabilities concerning present clinical states?,S,S,D,P,S,D
+CQ03,Which provide complete predictive distributions?,S,P,D,P,P,D
+CQ04,Which compute uncertainty characterizations for estimated quantities?,S,P,P,P,S,D
+CQ05,Which establish limits on what can be determined from incomplete information?,S,P,D,P,S,D
+CQ06,Can a consumer distinguish an observed proportion from a population estimate?,S,D,D,D,S,D
+CQ07,Can a consumer distinguish a likelihood ratio from a posterior probability?,S,D,D,D,P,D
+CQ08,Can a consumer distinguish a confidence interval from a prediction interval?,S,D,D,D,S,D
+CQ09,Can a consumer distinguish statistical significance from satisfaction of a personal treatment threshold?,S,P,D,P,S,D
+CQ10,Can a consumer distinguish an average treatment effect from the probability of individual benefit?,S,P,D,P,P,D
+CQ11,Which capabilities accept an existing probability as an input?,S,P,S,S,S,D
+CQ12,Which independently produce that probability from clinical observations?,S,P,S,S,S,D
+CQ13,Which combinations of marginal results leave joint questions unresolved?,S,L,L,L,L,P
+CQ14,Which additional computational results concern a specific prior result?,S,P,L,L,L,D
+CQ15,Which capabilities identify information needed to resolve an outstanding conjecture?,S,P,P,P,S,D
+CQ16,Can an investigator count distinct probabilistic forecasting capabilities without counting their multiple representations?,U,U,U,U,U,U
+CQ17,Can interconvertible results be identified without automatically merging their capabilities?,S,L,L,L,L,D
+CQ18,Can an agent determine the scope of an uncertainty claim?,S,P,P,P,S,D
+CQ19,Can a recipient identify when a result depends on supplied values or preferences?,S,P,S,S,S,D
+CQ20,Can a curator leave a typing question unresolved without losing a sufficiently defined capability?,D,D,D,D,D,D

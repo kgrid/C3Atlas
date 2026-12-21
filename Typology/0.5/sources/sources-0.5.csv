@@ -1,0 +1,22 @@
+ID,Title,URL
+W01,"Jackson · msm manual, CAV tables and fitted model",https://cran.r-project.org/web/packages/msm/vignettes/msm-manual.pdf
+W02,msm · Interval transition probabilities,https://chjackson.github.io/msm/reference/pmatrix.msm.html
+W03,msm · Next different state,https://chjackson.github.io/msm/reference/pnext.msm.html
+W04,msm · First passage,https://chjackson.github.io/msm/reference/ppass.msm.html
+W05,mstate · Transplant tutorial and transition counts,https://cran.r-project.org/web/packages/mstate/vignettes/Tutorial.pdf
+W06,msm · Most likely underlying sequence,https://chjackson.github.io/msm/reference/viterbi.msm.html
+W07,OHDSI · Treatment pathways in observational data,https://pmc.ncbi.nlm.nih.gov/articles/PMC4941483/
+W08,YASA · Sleep staging and time-indexed data,https://yasa-sleep.org/quickstart.html
+W09,OHDSI CohortGenerator · Sampling cohorts,https://ohdsi.github.io/CohortGenerator/articles/SamplingCohorts.html
+W10,REDCap · Clinical study randomization,https://pmc.ncbi.nlm.nih.gov/articles/PMC12003186/
+W11,"mstate · Reference manual, mssample",https://cran.r-project.org/web/packages/mstate/mstate.pdf
+W12,Synthea · Synthetic patient records,https://github.com/synthetichealth/synthea
+W13,Pediatric cardiac surgery · Trial design simulations,https://pmc.ncbi.nlm.nih.gov/articles/PMC7442685/
+W14,Stan · Effective sample size and Monte Carlo error,https://mc-stan.org/docs/reference-manual/effective-sample-size.html
+W15,CmdStanPy · Worked MCMC sampling summary,https://mc-stan.org/cmdstanpy/users-guide/hello_world.html
+W16,"CISNET · Breast screening strategies, JAMA 2024",https://doi.org/10.1001/jama.2023.24766
+W17,Brachytherapy · Optimization with penalty costs,https://pubmed.ncbi.nlm.nih.gov/17153381/
+W18,C3Atlas · Typology baseline and prior editions,https://github.com/kgrid/C3Atlas/tree/main/Typology
+W19,C3Atlas · External checking agenda,https://github.com/kgrid/C3Atlas/blob/main/Typology/CHECKING.md
+W20,C3Atlas · Basic template 0.6,https://github.com/kgrid/C3Atlas/blob/main/Templates/Basic/0.6/template.jsonld
+W21,C3Atlas · Project positions,https://github.com/kgrid/C3Atlas/tree/main/Positions

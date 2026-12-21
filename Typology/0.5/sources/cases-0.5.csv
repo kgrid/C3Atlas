@@ -1,0 +1,25 @@
+ID,Contrast,O,Q,B,M,R,All
+AR01,Observed proportion or estimate,D,D,D,P,D,D
+AR02,Present or future clinical target,P,D,P,S,D,P
+AR03,Binary forecast or full law,P,D,P,P,R,D
+AR04,Prostate outcome distribution,P,D,P,P,R,D
+AR05,CAV pairs or permitted jumps,P,D,P,S,R,P
+AR06,"Next state, endpoint or first visit",P,D,S,S,R,P
+AR07,Sojourn or cumulative duration,P,D,S,S,R,P
+AR08,Four descriptions of a trajectory,S,D,D,S,R,D
+AR09,"Enumeration, selection or coverage",P,D,P,P,R,P
+AR10,Reversing a comparator,S,P,S,S,R,S
+AR11,"Probability, count or intensity matrix",D,D,D,P,D,D
+AR12,Synthetic record or dataset,P,D,D,S,R,D
+AR13,Mean peak or peak mean,S,P,S,S,R,S
+AR14,"Probability, interval or numerical error",P,D,P,P,R,D
+AR15,Posterior SD or MCSE,P,D,P,S,R,D
+AR16,Model range or confidence interval,P,D,P,S,R,D
+AR17,"Classify, select, assign or allocate",D,D,D,P,D,D
+AR18,"Retrieve, pick, mint or assign a code",P,D,D,S,R,D
+AR19,Two optimal schedules,P,D,P,S,R,P
+AR20,"Feasible, optimal or unresolved",D,D,P,P,R,D
+AR21,"Valid, due or overdue vaccine date",P,D,P,S,R,P
+AR22,Cost of required monitoring,S,D,P,S,R,S
+AR23,Missing outcomes and stroke populations,P,P,P,S,P,P
+AR24,"Significance, personal threshold or advice",P,D,P,P,R,P
