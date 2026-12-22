@@ -1,0 +1,8 @@
+Qualification,General question,Interpretive condition
+Possible,Can it hold?,Specify evidence or circumstances.
+Impossible,Can it hold in any admissible case?,No admissible case permits it.
+Necessary,Must it hold?,"Identify premises, constraints or goal."
+Permitted,May the actor proceed?,"Identify rule, action, actor and scope."
+Prohibited,Must the actor refrain?,Distinguish a prohibition from absent documentation.
+Required,Must the actor act?,Identify the authority or framework.
+Optional,May the actor proceed or refrain?,Both choices are permitted under the same coherent rules.

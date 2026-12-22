@@ -1,0 +1,5 @@
+Concept,Working meaning,Clinical illustration
+Predicate,"An expression for a property, condition or relation with places for entities.","Contains an opioid, applied to a regimen."
+Proposition,Content that can be true or false under a sufficiently specified interpretation.,The supplied regimen contains an opioid.
+Assertion,Presenting a proposition as holding.,The record reports an opioid. Attribution to a record is part of the claim.
+Question,"The matter an answer would address, independent of wording or an act of asking.",Does the supplied regimen contain an opioid?

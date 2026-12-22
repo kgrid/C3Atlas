@@ -1,0 +1,187 @@
+Section,Header,Item,Comparison
+28 · Where the investigation stands,Investigation,A.10,"Consequence — The twenty competency questions require different combinations of types, input and result specifications, and relationships. Description has priority."
+28 · Where the investigation stands,Investigation,B.1–B.3,"Consequence — A state at a time, a visit by that time and continuous residence have different meanings, even for a single model of a single condition."
+28 · Where the investigation stands,Investigation,B.4–B.5,"Consequence — Selection, assignment and a returned dataset remain describable even when the process that produced them is inaccessible."
+28 · Where the investigation stands,Investigation,B.6–B.8,Consequence — Identify what varies and what the reported uncertainty concerns. A computation can use chance internally to estimate a fixed quantity.
+28 · Where the investigation stands,Investigation,Milestone 3,"Consequence — Elevate immediate referent, suspend routine assignment of C, and associate descriptions with their particular results. Preserve two main designs for comparison."
+29 · A.10 · What a description must distinguish,Promise,P1. What is the chance of healing?,"Direct result — Probability 0.15 / Registration consequence — Specify population or patient, outcome, origin and horizon."
+29 · A.10 · What a description must distinguish,Promise,P2. What is the law of the binary outcome?,Direct result — A distribution with masses 0.15 and 0.85 / Registration consequence — A single parameter can specify this law if the two outcomes and coding are known.
+29 · A.10 · What a description must distinguish,Promise,"P3. Given that probability, what is the chance of nonhealing?",Direct result — Complement 0.85 / Registration consequence — The supplied probability is an input. Preserve the conversion relation.
+29 · A.10 · What a description must distinguish,Promise,P4. What follows from the first result?,"Direct result — A logical consequence, if explicitly supplied / Registration consequence — A conclusion someone could infer does not establish a separately offered capability."
+30 · A.10 · Reading the twenty questions,ID,CQ01,Question — Which capabilities compute probabilities concerning future events? / S — S / O — P / Q — D / B — P / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ02,Question — Which capabilities compute probabilities concerning present clinical states? / S — S / O — S / Q — D / B — P / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ03,Question — Which provide complete predictive distributions? / S — S / O — P / Q — D / B — P / M — P / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ04,Question — Which compute uncertainty characterizations for estimated quantities? / S — S / O — P / Q — P / B — P / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ05,Question — Which establish limits on what can be determined from incomplete information? / S — S / O — P / Q — D / B — P / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ06,Question — Can a consumer distinguish an observed proportion from a population estimate? / S — S / O — D / Q — D / B — D / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ07,Question — Can a consumer distinguish a likelihood ratio from a posterior probability? / S — S / O — D / Q — D / B — D / M — P / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ08,Question — Can a consumer distinguish a confidence interval from a prediction interval? / S — S / O — D / Q — D / B — D / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ09,Question — Can a consumer distinguish statistical significance from satisfaction of a personal treatment threshold? / S — S / O — P / Q — D / B — P / M — S / R — D
+30 · A.10 · Reading the twenty questions,ID,CQ10,Question — Can a consumer distinguish an average treatment effect from the probability of individual benefit? / S — S / O — P / Q — D / B — P / M — P / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ11,Question — Which capabilities accept an existing probability as an input? / S — S / O — P / Q — S / B — S / M — S / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ12,Question — Which independently produce that probability from clinical observations? / S — S / O — P / Q — S / B — S / M — S / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ13,Question — Which combinations of marginal results leave joint questions unresolved? / S — S / O — L / Q — L / B — L / M — L / R — P
+"31 · A.10 · Reuse, scope and accounting",ID,CQ14,Question — Which additional computational results concern a specific prior result? / S — S / O — P / Q — L / B — L / M — L / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ15,Question — Which capabilities identify information needed to resolve an outstanding conjecture? / S — S / O — P / Q — P / B — P / M — S / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ16,Question — Can an investigator count distinct probabilistic forecasting capabilities without counting their multiple representations? / S — U / O — U / Q — U / B — U / M — U / R — U
+"31 · A.10 · Reuse, scope and accounting",ID,CQ17,Question — Can interconvertible results be identified without automatically merging their capabilities? / S — S / O — L / Q — L / B — L / M — L / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ18,Question — Can an agent determine the scope of an uncertainty claim? / S — S / O — P / Q — P / B — P / M — S / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ19,Question — Can a recipient identify when a result depends on supplied values or preferences? / S — S / O — P / Q — S / B — S / M — S / R — D
+"31 · A.10 · Reuse, scope and accounting",ID,CQ20,Question — Can a curator leave a typing question unresolved without losing a sufficiently defined capability? / S — D / O — D / Q — D / B — D / M — D / R — D
+"32 · B.1 · Status, state and transition",Earlier status,No CAV,"None — 1,367 / Mild — 204 / Severe — 44 / Death — 148"
+"32 · B.1 · Status, state and transition",Earlier status,Mild CAV,None — 46 / Mild — 134 / Severe — 54 / Death — 48
+"32 · B.1 · Status, state and transition",Earlier status,Severe CAV,None — 4 / Mild — 13 / Severe — 107 / Death — 55
+33 · B.2 · Which probability is being returned?,Question,Is severe CAV the next different state?,Value — 0 / What counts — Only a direct jump to severe disease.
+33 · B.2 · Which probability is being returned?,Question,Is severe CAV occupied at year ten?,Value — 0.0879 / What counts — Any admissible route ending there at ten years.
+33 · B.2 · Which probability is being returned?,Question,Has severe CAV been reached by year ten?,"Value — About 0.357 / What counts — A visit at any qualifying time, including a visit followed by departure."
+33 · B.2 · Which probability is being returned?,Question,Is there no CAV at year ten?,"Value — 0.3094 / What counts — Absence at the endpoint, including return."
+33 · B.2 · Which probability is being returned?,Question,Has the initial CAV-free state persisted throughout?,Value — About 0.182 / What counts — No exit from the initial state.
+"34 · B.2 · Conditions, clocks and scope",Location,CIS,Example — The caller supplies a starting state and elapsed time. / Consequence — These are inputs a prospective user must be able to supply.
+"34 · B.2 · Conditions, clocks and scope",Location,CRS,Example — Each row gives endpoint probabilities conditional on its labeled starting state. / Consequence — The conditioning states may all appear in the output.
+"34 · B.2 · Conditions, clocks and scope",Location,Applicability,Example — The offering covers transplant recipients meeting stated eligibility criteria. / Consequence — Eligibility limits the intended population. It need not be a variable entered on each request.
+"34 · B.2 · Conditions, clocks and scope",Location,Returned function,Example — A curve maps elapsed time to a probability. / Consequence — The curve itself may be supplied. Repeated access at chosen times is a different promise.
+"35 · B.3 · Occupancy, duration and event time",Question,Where is the person at t?,Direct answer — Status or probability of occupancy / Detail that changes meaning — A point in time and state definition
+"35 · B.3 · Occupancy, duration and event time",Question,How long does this visit last?,Direct answer — Sojourn duration / Detail that changes meaning — Entry and next exit
+"35 · B.3 · Occupancy, duration and event time",Question,How much time is spent there?,Direct answer — Accumulated duration / Detail that changes meaning — All qualifying spells and observation window
+"35 · B.3 · Occupancy, duration and event time",Question,When does the event first occur?,"Direct answer — Event time or elapsed time / Detail that changes meaning — Origin, event and competing outcomes"
+"35 · B.3 · Occupancy, duration and event time",Question,What is the chance of a visit by t?,Direct answer — First-passage probability / Detail that changes meaning — Whether earlier visits count
+"35 · B.3 · Occupancy, duration and event time",Question,What is the expected event-free time up to t?,Direct answer — Restricted mean duration / Detail that changes meaning — Area under the specified event-free survival curve up to t
+36 · B.3 · Paths and trajectories,Information retained,Daily occupancy,"Two descriptions — Equal weights on HHHH and OOOO, versus HOHO and OHOH. H is hospital, O outside. / Information lost — Each day has probability ½ in hospital. Expected total occupancy is two days in both. Ever hospitalized differs, ½ versus 1. Changes differ, zero versus three."
+36 · B.3 · Paths and trajectories,Information retained,Adjacent pairs,"Two descriptions — Equal weights on AAA, ABB, BAB, BBA versus AAB, ABA, BAA, BBB. / Information lost — Every adjacent pair has probability ¼ at each step in both laws. The probability of AAA is ¼ in the first and zero in the second."
+36 · B.3 · Paths and trajectories,Information retained,Most likely state at each time,"Two descriptions — AAB has probability 0.40, ABA 0.35 and BAA 0.25. / Information lost — Each position favors A. The resulting AAA has zero probability. AAB is the most probable whole path."
+37 · B.4 · Sampling and allocation,Candidate,Classification,Direct question — To which class does this case belong? / Distinguishing feature — A category is attributed.
+37 · B.4 · Sampling and allocation,Candidate,Selection,Direct question — Which eligible members were chosen? / Distinguishing feature — Membership in a chosen subset is returned.
+37 · B.4 · Sampling and allocation,Candidate,Assignment,Direct question — To which arm was this participant assigned? / Distinguishing feature — A specified association is established.
+37 · B.4 · Sampling and allocation,Candidate,Allocation,Direct question — How are places or resources distributed among recipients? / Distinguishing feature — A distribution of assignments or shares is supplied.
+38 · B.4 · What was picked or assigned?,Returned item,One code,"What is safe to say — A code was supplied. / What needs more evidence — Was it retrieved, picked from permissible codes, minted, or assigned to an entity?"
+38 · B.4 · What was picked or assigned?,Returned item,Trial arm B,"What is safe to say — A participant was assigned to B, if declared. / What needs more evidence — How balance, concealment or randomness was achieved."
+38 · B.4 · What was picked or assigned?,Returned item,Ten records,"What is safe to say — A dataset or selected collection, as specified. / What needs more evidence — Whether ordering, repetition or representativeness is promised."
+38 · B.4 · What was picked or assigned?,Returned item,Risk 0.17,What is safe to say — Probability of the stated outcome. / What needs more evidence — Any internal simulation and its error.
+39 · B.5 · What a simulation supplies,Offering,One simulated course,Immediate result — Time-indexed trajectory / Further question — Which scenario and time scale does it represent?
+39 · B.5 · What a simulation supplies,Offering,Many simulated courses,"Immediate result — Dataset of courses / Further question — Are run identities, subject identities and times preserved?"
+39 · B.5 · What a simulation supplies,Offering,Synthetic patient records,"Immediate result — Dataset / Further question — What does each record stand for, and what relations among records are promised?"
+39 · B.5 · What a simulation supplies,Offering,Summary across trials,Immediate result — Estimate of a trial property / Further question — Does the summary refer to the simulated collection or the modeled trial design?
+39 · B.5 · What a simulation supplies,Offering,Simulation used internally,Immediate result — Whatever result is promised / Further question — Is any simulation output actually offered?
+"40 · B.5 · A summary of what, in which order?",Run,First,Time 1 — 9 / Time 2 — 2 / Time 3 — 1 / Peak — 9
+"40 · B.5 · A summary of what, in which order?",Run,Second,Time 1 — 1 / Time 2 — 9 / Time 3 — 2 / Peak — 9
+"40 · B.5 · A summary of what, in which order?",Run,Third,Time 1 — 2 / Time 2 — 1 / Time 3 — 9 / Peak — 9
+"40 · B.5 · A summary of what, in which order?",Run,Mean at each time,Time 1 — 4 / Time 2 — 4 / Time 3 — 4 / Peak — —
+"40 · B.5 · A summary of what, in which order?",Run,Median at each time,Time 1 — 2 / Time 2 — 2 / Time 3 — 2 / Peak — —
+41 · B.6 · Uncertainty about which quantity?,Question,Will this event occur?,Result to look for — Event probability or predictive law / Immediate concern — Clinical outcome
+41 · B.6 · Uncertainty about which quantity?,Question,How uncertain is the event probability?,Result to look for — Distribution or interval for the parameter / Immediate concern — Underlying probability
+41 · B.6 · Uncertainty about which quantity?,Question,How much would the estimate vary across study samples?,Result to look for — Sampling standard error / Immediate concern — Statistical estimator under repeated sampling
+41 · B.6 · Uncertainty about which quantity?,Question,How much numerical variation remains in the computed estimate?,Result to look for — Monte Carlo standard error (MCSE) / Immediate concern — Finite simulation estimate
+41 · B.6 · Uncertainty about which quantity?,Question,How far apart are the model results?,Result to look for — Range across named models / Immediate concern — Specified collection of outputs
+41 · B.6 · Uncertainty about which quantity?,Question,How far could a numerical answer be from its target?,Result to look for — Error bound with conditions / Immediate concern — Approximation to a defined quantity
+42 · B.6 · Three quantities beside one estimate,Relationship,Common target,Evidence needed — An estimate and an interval both concern the same parameter.
+42 · B.6 · Three quantities beside one estimate,Relationship,Specific result,Evidence needed — The description identifies the estimate whose numerical accuracy is characterized.
+42 · B.6 · Three quantities beside one estimate,Relationship,Collection,Evidence needed — A range explicitly spans results from the named models.
+42 · B.6 · Three quantities beside one estimate,Relationship,Exercise,Evidence needed — Diagnostics concern the conduct or behavior of a particular computation.
+43 · B.7 · Fixed targets and variable answers,Candidate schedule,Penalty to minimize,A — 12 / B — 7 / C — 4 / D — 4 / E — 9
+43 · B.7 · Fixed targets and variable answers,Promised result,Fixed value,Possibilities consistent with the promise — An exact procedure or a randomized search with a suitable guarantee may identify the same minimum.
+43 · B.7 · Fixed targets and variable answers,Promised result,Probability law,"Possibilities consistent with the promise — A fixed expression or a simulation-based estimate can describe the same target law, with different precision commitments."
+43 · B.7 · Fixed targets and variable answers,Promised result,Sample,Possibilities consistent with the promise — A previously prepared sample or newly selected members may be supplied. Check the explicit promise.
+43 · B.7 · Fixed targets and variable answers,Promised result,Assignment,Possibilities consistent with the promise — A fixed table lookup can return an assignment in a randomized study.
+44 · B.8 · General questions and direct answers,General question,What status holds at t?,Direct answer — State attribution / Nearby question to keep distinct — What was recorded at t?
+44 · B.8 · General questions and direct answers,General question,Can i lead to j?,Direct answer — Reachability finding / Nearby question to keep distinct — Is the direct jump allowed?
+44 · B.8 · General questions and direct answers,General question,How likely is j at t?,Direct answer — Occupancy probability / Nearby question to keep distinct — Was j visited by t?
+44 · B.8 · General questions and direct answers,General question,In what order?,Direct answer — Path / Nearby question to keep distinct — How did the course unfold in time?
+44 · B.8 · General questions and direct answers,General question,How long?,Direct answer — Duration / Nearby question to keep distinct — One spell or all spells combined?
+44 · B.8 · General questions and direct answers,General question,Which members?,Direct answer — Selection / Nearby question to keep distinct — Which members qualify?
+44 · B.8 · General questions and direct answers,General question,To whom or where?,Direct answer — Assignment or allocation / Nearby question to keep distinct — Which option is recommended?
+44 · B.8 · General questions and direct answers,General question,What records are supplied?,Direct answer — Dataset / Nearby question to keep distinct — What summary characterizes those records?
+44 · B.8 · General questions and direct answers,General question,What varies across runs?,Direct answer — Empirical distribution or statistic / Nearby question to keep distinct — What clinical quantity is being estimated?
+44 · B.8 · General questions and direct answers,General question,How uncertain is this estimate?,Direct answer — Qualified uncertainty result / Nearby question to keep distinct — Which source of uncertainty is addressed?
+44 · B.8 · General questions and direct answers,General question,Is the optimum unique?,Direct answer — Finding about the solution set / Nearby question to keep distinct — Which optimum was returned?
+45 · Milestone 3 · The interim architecture,Facet,A · General Computational Result Type,Standing after review — Central / Question or reason — What general kind of result is supplied? Allow multiple useful descriptions.
+45 · Milestone 3 · The interim architecture,Facet,B · Computational Result Qualification,"Standing after review — Test separately and within A / Question or reason — How is the result characterized, for example as estimated or predicted? Name open, including Epistemic Characterization."
+45 · Milestone 3 · The interim architecture,Facet,C · Input–result relationship,Standing after review — Suspend general assignment / Question or reason — Often duplicates A or requires knowledge of method. Preserve informative stated relationships.
+45 · Milestone 3 · The interim architecture,Facet,D · Computational order,"Standing after review — Retain for trial / Question or reason — Does the result concern clinical matters, computations or computations about computations?"
+45 · Milestone 3 · The interim architecture,Facet,E · Temporal orientation,"Standing after review — Selective trial / Question or reason — Past, present or future relative to what origin?"
+45 · Milestone 3 · The interim architecture,Facet,F · Modality,"Standing after review — Selective trial / Question or reason — What matter is possible, required or otherwise qualified?"
+45 · Milestone 3 · The interim architecture,Facet,G · Result structure,Standing after review — Retain for trial / Question or reason — What mathematical object or abstract organization is promised?
+45 · Milestone 3 · The interim architecture,Facet,H · Immediate referent,Standing after review — Elevate for trial / Question or reason — What does this result directly concern?
+46 · Milestone 3 · One facet or two?,Result,Future event probability,"One facet, qualified A — Estimated predictive probability / Separate A and B — Probability with Estimated and Predictive"
+46 · Milestone 3 · One facet or two?,Result,Course under a scenario,"One facet, qualified A — Simulated trajectory / Separate A and B — Trajectory with Simulated"
+46 · Milestone 3 · One facet or two?,Result,Generated patient records,"One facet, qualified A — Synthetic dataset / Separate A and B — Dataset with Synthetic"
+46 · Milestone 3 · One facet or two?,Result,Average time in a state,"One facet, qualified A — Estimated mean duration / Separate A and B — Mean Duration with Estimated"
+46 · Milestone 3 · One facet or two?,Result,Projected monitoring expenditure,"One facet, qualified A — Estimated future cost / Separate A and B — Cost with Estimated and future orientation in E where needed"
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Entity,Example of direct concern — A person whose identity is matched
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Characteristic or condition,Example of direct concern — The attributed presence of a condition
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Event or process,Example of direct concern — Healing during a defined period
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Quantity,Example of direct concern — A probability whose uncertainty is described
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Collection,Example of direct concern — The set whose coverage is reported
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Relationship,Example of direct concern — Correspondence between two records
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Action or plan,Example of direct concern — A course under consideration
+47 · Milestone 3 · Immediate referent and order,Candidate referent,Informational object,Example of direct concern — A dataset being assessed for completeness
+47 · Milestone 3 · Immediate referent and order,Candidate referent,"Computational capability, exercise or result","Example of direct concern — A calculator being recommended, a run being diagnosed, or an estimate being assessed"
+"48 · Milestone 3 · Scope, modality and structure",Trial,G1 · Mathematical kind,"What is preserved — Probability law, function, relation / Limitation to investigate — May omit useful organization visible to the consumer."
+"48 · Milestone 3 · Scope, modality and structure",Trial,G2 · Abstract representation,"What is preserved — Scalar, vector, matrix, graph, dataset / Limitation to investigate — Similar forms may represent unlike objects."
+"48 · Milestone 3 · Scope, modality and structure",Trial,G3 · Both,What is preserved — A conditional law represented by a matrix / Limitation to investigate — More assignments and potential duplication.
+"48 · Milestone 3 · Scope, modality and structure",Trial,G4 · CRS only,What is preserved — Direct statement of meaning and organization / Limitation to investigate — Depends on wording for cross-record retrieval.
+49 · Milestone 3 · Relating descriptions to results,Result under examination,Group,Appropriate description — Classification with the group as assigned category / Evidence still needed — Meaning of the groups and criteria represented by the assignment
+49 · Milestone 3 · Relating descriptions to results,Result under examination,Associated probability,"Appropriate description — Estimated probability of healing in the specified interval / Evidence still needed — Reference group, origin and horizon, and any individual conditioning"
+50 · Review cases · Evidence and comparisons,ID,AR01,Contrast — Observed proportion or estimate / O — D / Q — D / B — D / M — P / R — D / All — D
+50 · Review cases · Evidence and comparisons,ID,AR02,Contrast — Present or future clinical target / O — P / Q — D / B — P / M — S / R — D / All — P
+50 · Review cases · Evidence and comparisons,ID,AR03,Contrast — Binary forecast or full law / O — P / Q — D / B — P / M — P / R — R / All — D
+50 · Review cases · Evidence and comparisons,ID,AR04,Contrast — Prostate outcome distribution / O — P / Q — D / B — P / M — P / R — R / All — D
+50 · Review cases · Evidence and comparisons,ID,AR05,Contrast — CAV pairs or permitted jumps / O — P / Q — D / B — P / M — S / R — R / All — P
+50 · Review cases · Evidence and comparisons,ID,AR06,"Contrast — Next state, endpoint or first visit / O — P / Q — D / B — S / M — S / R — R / All — P"
+50 · Review cases · Evidence and comparisons,ID,AR07,Contrast — Sojourn or cumulative duration / O — P / Q — D / B — S / M — S / R — R / All — P
+50 · Review cases · Evidence and comparisons,ID,AR08,Contrast — Four descriptions of a trajectory / O — S / Q — D / B — D / M — S / R — R / All — D
+50 · Review cases · Evidence and comparisons,ID,AR09,"Contrast — Enumeration, selection or coverage / O — P / Q — D / B — P / M — P / R — R / All — P"
+50 · Review cases · Evidence and comparisons,ID,AR10,Contrast — Reversing a comparator / O — S / Q — P / B — S / M — S / R — R / All — S
+50 · Review cases · Evidence and comparisons,ID,AR11,"Contrast — Probability, count or intensity matrix / O — D / Q — D / B — D / M — P / R — D / All — D"
+50 · Review cases · Evidence and comparisons,ID,AR12,Contrast — Synthetic record or dataset / O — P / Q — D / B — D / M — S / R — R / All — D
+51 · Review cases · Scope and interpretation,ID,AR13,Contrast — Mean peak or peak mean / O — S / Q — P / B — S / M — S / R — R / All — S
+51 · Review cases · Scope and interpretation,ID,AR14,"Contrast — Probability, interval or numerical error / O — P / Q — D / B — P / M — P / R — R / All — D"
+51 · Review cases · Scope and interpretation,ID,AR15,Contrast — Posterior SD or MCSE / O — P / Q — D / B — P / M — S / R — R / All — D
+51 · Review cases · Scope and interpretation,ID,AR16,Contrast — Model range or confidence interval / O — P / Q — D / B — P / M — S / R — R / All — D
+51 · Review cases · Scope and interpretation,ID,AR17,"Contrast — Classify, select, assign or allocate / O — D / Q — D / B — D / M — P / R — D / All — D"
+51 · Review cases · Scope and interpretation,ID,AR18,"Contrast — Retrieve, pick, mint or assign a code / O — P / Q — D / B — D / M — S / R — R / All — D"
+51 · Review cases · Scope and interpretation,ID,AR19,Contrast — Two optimal schedules / O — P / Q — D / B — P / M — S / R — R / All — P
+51 · Review cases · Scope and interpretation,ID,AR20,"Contrast — Feasible, optimal or unresolved / O — D / Q — D / B — P / M — P / R — R / All — D"
+51 · Review cases · Scope and interpretation,ID,AR21,"Contrast — Valid, due or overdue vaccine date / O — P / Q — D / B — P / M — S / R — R / All — P"
+51 · Review cases · Scope and interpretation,ID,AR22,Contrast — Cost of required monitoring / O — S / Q — D / B — P / M — S / R — R / All — S
+51 · Review cases · Scope and interpretation,ID,AR23,Contrast — Missing outcomes and stroke populations / O — P / Q — P / B — P / M — S / R — P / All — P
+51 · Review cases · Scope and interpretation,ID,AR24,"Contrast — Significance, personal threshold or advice / O — P / Q — D / B — P / M — P / R — R / All — P"
+52 · Clinical prototypes and the opacity test,Prototype,C3-10004-0,Curatorial consequence — Distinguish producing risk from interpreting it.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10008-1,Curatorial consequence — Use the declared recommendation. Do not infer an obligation.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10011-5,Curatorial consequence — Scope is the supplied regimen. Actual use is a different target.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10012-3,Curatorial consequence — Preserve the definition of co-prescribing.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10013-1,Curatorial consequence — The index concerns the regimen. Individual ability requires its own explicit basis.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10016-4,Curatorial consequence — Title suggests advice. Value meanings and input requirements need confirmation. Abstain where necessary.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10019-8,Curatorial consequence — Check score and label equivalence and the status meaning before splitting.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10020-6,Curatorial consequence — Two meaningful questions prompt granularity review. Group assignment differs from individual outcome.
+52 · Clinical prototypes and the opacity test,Prototype,C3-10021-4,"Curatorial consequence — Separate scope, procedural branching and execution. String flags can express Boolean meanings."
+52 · Clinical prototypes and the opacity test,Prototype,C3-10022-2,Curatorial consequence — The contemplated course bears the qualification. Burden is the immediate target.
+53 · Review decisions and remaining alternatives,ID,M3-01,Subject — Organization / Disposition — Continue with a faceted architecture.
+53 · Review decisions and remaining alternatives,ID,M3-02,Subject — Multiplicity / Disposition — Allow compatible descriptions to coexist.
+53 · Review decisions and remaining alternatives,ID,M3-03,Subject — A / Disposition — Keep GCRT central.
+53 · Review decisions and remaining alternatives,ID,M3-04,Subject — B / Disposition — Test independently alongside the merged alternative.
+53 · Review decisions and remaining alternatives,ID,M3-05,Subject — Name of B / Disposition — Compare Computational Result Qualification and Epistemic Characterization.
+53 · Review decisions and remaining alternatives,ID,M3-06,Subject — C / Disposition — Suspend routine assignment.
+53 · Review decisions and remaining alternatives,ID,M3-07,Subject — Input relationships / Disposition — Keep disclosed semantic relationships available.
+53 · Review decisions and remaining alternatives,ID,M3-08,Subject — D / Disposition — Describe subject matter relative to computation. Exclude dependency depth.
+53 · Review decisions and remaining alternatives,ID,M3-09,Subject — E / Disposition — Test selectively with an explicit temporal origin.
+53 · Review decisions and remaining alternatives,ID,M3-10,Subject — F / Disposition — Test scoped modality through advice and decisions.
+53 · Review decisions and remaining alternatives,ID,M3-11,Subject — G / Disposition — Prioritize mathematical kinds. Retain four comparators.
+53 · Review decisions and remaining alternatives,ID,M3-12,Subject — H / Disposition — Elevate immediate referent for testing.
+54 · Review decisions and reflections on §22,ID,M3-13,"Subject — I / Disposition — Study explicit rider links, including scope over multiple results."
+54 · Review decisions and reflections on §22,ID,M3-14,"Subject — J, K and L / Disposition — Set decision use aside, evaluate consumers, use external domain terms."
+54 · Review decisions and reflections on §22,ID,M3-15,Subject — Qualified names / Disposition — Preserve familiar terms wherever they aid recognition.
+54 · Review decisions and reflections on §22,ID,M3-16,Subject — Result association / Disposition — Allow attribution to particular results within an offering.
+54 · Review decisions and reflections on §22,ID,M3-17,Subject — General questions / Disposition — Use for explanation and navigation.
+54 · Review decisions and reflections on §22,ID,M3-18,Subject — Discovery / Disposition — Test direct and derived retrieval separately.
+54 · Review decisions and reflections on §22,ID,M3-19,Subject — Smaller design / Disposition — Keep A/D/G with a richer CRS in comparison.
+54 · Review decisions and reflections on §22,ID,M3-20,Subject — Optionality / Disposition — Accept incomplete typing by design.
+54 · Review decisions and reflections on §22,ID,M3-21,Subject — Scope and ordering / Disposition — Prioritize the Refined CRS for detailed expression.
+54 · Review decisions and reflections on §22,ID,M3-22,Subject — Preservation / Disposition — Retain 24 contrast families and 52 prior trial rows.
+54 · Review decisions and reflections on §22,ID,M3-23,Subject — Evaluation / Disposition — Reserve empirical conclusions for independent testing.
+54 · Review decisions and reflections on §22,ID,M3-24,Subject — Authority / Disposition — Keep research decisions separate from repository or release action.
+55 · Development milestones and checks,Milestone,1 · Establish foundations,Standing and next evidence — Substantially complete. Preserve earlier agreements and reopen consequential conflicts.
+55 · Development milestones and checks,Milestone,2 · Develop and differentiate candidates,"Standing and next evidence — Active. A.10 and B.1–B.8 complete. Next 12C.1d with three supplements, then 12C.1e. Consider 0.6 and 0.7 respectively."
+55 · Development milestones and checks,Milestone,3 · Compare architectures,Standing and next evidence — Interim review complete. Keep the A/B merger open. Reassess after the remaining families.
+55 · Development milestones and checks,Milestone,4 · Assemble and simplify,Standing and next evidence — Pending. 12C.2 and 12C.3 produce an experimental set with guidance. Consider 0.8.
+55 · Development milestones and checks,Milestone,5 · Evaluate and revise,Standing and next evidence — Pending. 12D compares independent assessments and held-out cases.
+55 · Development milestones and checks,Milestone,"6 · Formalize, publish and apply",Standing and next evidence — Pending. 12E examines record design. Consider 0.9 after evaluation and design. A Starting Position and release require separate agreement.
