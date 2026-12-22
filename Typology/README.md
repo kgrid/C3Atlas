@@ -23,7 +23,9 @@ The typology is under active development. Its terminology, definitions, and stru
 
 | Report | Coverage | Status |
 |---|---|---|
-| [0.4](0.4/README.md) | Through Part 12C.1c, Supplement A.9 and subsequent reflections | Current research consolidation |
+| [0.6](0.6/README.md) | Through Part 12C.1d and Supplements A–D | Current research consolidation |
+| [0.5](0.5/README.md) | Through Part 12C.1c, Supplement A.10, Supplements B.1–B.8, and the interim architecture review | Earlier research consolidation |
+| [0.4](0.4/README.md) | Through Part 12C.1c, Supplement A.9 and subsequent reflections | Earlier research consolidation |
 | [0.3](0.3/README.md) | Through Part 12C.1c.6 and Supplements A.1–A.3 | Earlier research consolidation |
 | [0.2](0.2/README.md) | Through Part 12C.1c.5, including five additional investigations | Earlier research consolidation |
 | [0.1](0.1/README.md) | Through Part 12C.1b | Historical research baseline |

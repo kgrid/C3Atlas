@@ -8,7 +8,7 @@ This repository brings together the browser prototype, the Starting Positions, v
 
 - **Project direction.** Start with the [purpose](PURPOSE.md), [value proposition](VALUE.md), and [adoption strategy](STRATEGY.md). The [Starting Positions](Positions/README.md) explain the policies and architecture summarized below.
 - **Prototype and data.** Explore the [browser application](index.html), consult the [numbering scheme](NUMBERING.md), or retrieve the [seed records](api/capabilities.json) through the [static API](api/README.md).
-- **[Typology](Typology/README.md)** explores how to classify capabilities by the kinds of results they produce. See the current [report 0.4](Typology/0.4/README.md) ([PDF](Typology/0.4/C3Atlas-Typology-Consolidation-v0.4.pdf) · [sources](Typology/0.4/sources/README.md)), [previous report 0.3](Typology/0.3/README.md), and [proposed checks against computer science resources](Typology/CHECKING.md).
+- **[Typology](Typology/README.md)** explores how to classify capabilities by the kinds of results they produce. See the current [report 0.6](Typology/0.6/README.md) ([PDF](Typology/0.6/C3Atlas-Typology-Consolidation-v0.6.pdf) · [sources](Typology/0.6/sources/README.md)), [previous report 0.5](Typology/0.5/README.md), and [proposed checks against computer science resources](Typology/CHECKING.md).
 - **Research.** The [Research Object series](Research/README.md) collects studies and their supporting materials.
 
 ### Machine-readable definitions
