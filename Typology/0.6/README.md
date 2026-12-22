@@ -4,7 +4,7 @@
 
 Through Part 12C.1d and Supplements A–D. Sections 58–97 and [Appendix N](#appendix-n--continuation-brief) govern continuation. Milestone 2 continues with 12C.1e. This cumulative research record preserves earlier proposals in context. It does not release a vocabulary.
 
-[Report PDF](C3Atlas-Typology-Consolidation-v0.6.pdf) · [Source package](C3Atlas-Typology-Consolidation-v0.6-sources.zip) · [Source index](sources/README.md) · [Candidate register](sources/candidates-0.6.csv) · [Evidence](sources/sources-0.6.csv) · [Competency questions](sources/competency-0.6.csv) · [Work plan](sources/plan-0.6.md) · [Verification](sources/verification.md)
+[Report PDF](C3Atlas-Typology-Consolidation-v0.6.pdf) · [Source index](sources/README.md) · [Candidate register](sources/candidates-0.6.csv) · [Evidence](sources/sources-0.6.csv) · [Competency questions](sources/competency-0.6.csv) · [Work plan](sources/plan-0.6.md) · [Verification](sources/verification.md)
 
 ## Advice, operations and personal value
 
