@@ -1,0 +1,7 @@
+Milestone,Standing
+1,Foundations are substantially complete. Reopen consequential conflicts.
+2,Candidate development is active. Complete 12C.1e next.
+3,Interim architecture review is complete. Reassess after 12C.1e. Consider report 0.7.
+4,Assemble and simplify in 12C.2 and 12C.3. Prepare an experimental set and guidance. Consider 0.8.
+5,"Evaluate in 12D with independent assessors and held-out cases. Record disagreements, abstentions and gains beyond the CIS and CRS."
+6,"Address records and formal representation in 12E. Consider 0.9. A Starting Position, release, tooling and publication require separate decisions. The external checks in CHECKING.md remain open without a fixed timetable."

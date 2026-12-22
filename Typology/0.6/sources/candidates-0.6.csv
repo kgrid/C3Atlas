@@ -1,0 +1,62 @@
+Section,Candidate or comparison,General question,Working disposition
+88,Advice,What pending choice is targeted?,Set aside as GCRT. Keep theoretical account.
+88,Recommendation,What course is favored or discouraged?,"Retain. Name the act, including consideration."
+88,Preference,"What is preferred, and by whom?",Open. Compare with valuation.
+88,Choice,What alternatives exist or what was chosen?,Defer. Resolve the intended meaning first.
+88,Alternative set,What options are available?,Test availability separately from permission.
+88,Eligibility,Who meets the applicable criteria?,Test. Inclusion flags need defined semantics.
+88,Ranking,Where does each option stand?,"Retain ties, partial orders and coverage."
+88,Priority assignment,Which alternatives receive precedence?,Keep distinct from sorting and scheduling.
+88,Selection,Which members were chosen?,Retain. No method or commitment presumed.
+88,Assignment and allocation,What goes to whom? How is it distributed?,Distinguish an assignment from a collective allocation.
+88,Decision,What choice has been accepted?,Retain provisionally within stated scope.
+88,Authorization,What action has been authorized?,"Test against F, permission and adoption."
+88,Recommendation strength,How strongly is the course endorsed?,Study linkage to a particular recommendation.
+89,Utility and disutility,What value or loss is assigned?,Specify perspective and scale.
+89,Expected utility,What utility is expected?,Keep probability weighting explicit.
+89,Net benefit,What gain remains after tradeoffs?,"Distinguish clinical, monetary and decision-curve quantities."
+89,Value of information,How much would information improve expected value?,"Keep perfect, partial, sample and net values distinct."
+89,Solution,What meets a specified problem description?,Test as organizer. Defer Optimization as a type.
+89,Feasibility finding,Can requirements be met?,"Compare candidate, existence and joint feasibility."
+89,Feasible set,Which alternatives meet constraints?,Establish completeness before claiming all.
+89,Constraint violation,Which limit fails and by how much?,"Separate identity, slack and magnitude."
+89,Conflict and relaxation,What conflicts? What change restores feasibility?,Two targets. Specify the relaxation cost.
+89,Satisfactory solution,Which option meets the standard?,Preserve meaningful first-in-order promises.
+89,Best solution found,Which is best among examined options?,Preserve the examined set and stopping scope.
+89,Optimal solution,Which admissible option is best?,"Test local, global, approximate and tied versions."
+90,Optimal value,What extreme objective value is attained?,Distinguish value from arrangement.
+90,Optimality finding,Is the candidate optimal?,Keep uniqueness separate.
+90,Gap and certificate,What improvement remains possible? What proves a claim?,"Separate bound, supporting evidence and verification."
+90,Pareto set and frontier,Which plans are nondominated? What values do they attain?,Separate solutions from objective vectors.
+90,"Schedule, route and plan","What occurs when, along what path or under what conditions?",Compare with temporal structure and Path.
+90,Sensitivity and regret,How does a change affect the solution? What loss follows?,"Preserve property, scenario and reference optimum."
+90,Valuation,What worth is attributed to it?,"Compare importance, weight, utility and preference."
+90,Goal attainment,Was the desired state achieved or sustained?,Compare with criterion satisfaction.
+90,Goal alignment,How well does a course fit stated priorities?,Compare with concordance and coverage.
+90,Burden and capacity,What is required? What resources are available?,"Separate workload, difficulty and feasibility."
+90,Opportunity cost,What valued alternative is displaced?,Test as qualified cost.
+90,Personal significance,What matters in this person’s life?,Organizer pending evidence of a distinct type.
+91,Treatment response,What changed during exposure?,Separate association from causal effect.
+91,Individual causal effect,What difference did exposure make for this person?,State identification limits.
+91,Probability of benefit,How likely is benefit under the contrast?,"Preserve conditioning, harm and bounds."
+91,Incremental benefit,What does further exposure add?,Separate accumulated and residual effects.
+91,Time to benefit or harm,When is a specified effect reached?,Test as qualified duration or first passage.
+91,Smallest worthwhile effect,What gain justifies this undertaking?,"Preserve comparator, burden and perspective."
+91,Benefit–harm assessment,How do benefits compare with harms?,Identify weights and treatment alternatives.
+91,Worthwhileness finding,Do benefits justify disadvantages?,Test as evaluation. Keep advice separate.
+91,Noninferiority and equivalence,Has the specified margin criterion been met?,Do not infer from nonsignificance.
+91,Deprescribing opportunity,Which medicines warrant review under this rule?,Compare identification and eligibility.
+91,Withdrawal schedule,What exposure pattern is proposed?,Compare a fixed schedule with a conditional plan.
+91,Reassessment timing and trigger,When or under what condition should review occur?,"Distinguish condition, finding and advice."
+92,Score,What value is assigned by this assessment convention?,Retain for testing across orders.
+92,Scale score,Where does the subject fall on the scale?,Test specialization versus synonym.
+92,Item and raw scores,What value is assigned before aggregation or transformation?,Preserve stage and scale.
+92,Total and subscale scores,What is the overall or component assessment?,Check result unity and independence.
+92,Composite score,What combined assessment is returned?,Preserve domains and meaningful weighting.
+92,Standardized score,Where is the result relative to a reference?,Preserve reference and direction.
+92,Percentile rank,What proportion lies below or at this value?,"Specify convention, ties and population."
+92,Rating and grade,What rating or ordered class applies?,Compare Score and Classification.
+92,Index,What constructed quantity is reported?,"Compare type, organizer and discovery term."
+92,Profile,Which domain values characterize the subject?,Revisit in 12C.1e.
+92,Score interpretation,What does the supplied value mean?,Separate interpretation from scoring.
+92,Change and reliable change,What changed? Does it meet an error criterion?,"Separate difference, reliability and worth."

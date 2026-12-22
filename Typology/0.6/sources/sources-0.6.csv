@@ -1,0 +1,55 @@
+ID,Title or locator,URL
+X01,"ACC · CVD Risk Estimator Plus, PREVENT mode",https://tools.acc.org/CVD-Risk-Estimator-Plus/
+X02,"Flynn · Dissertation, Chapter I on advice",https://deepblue.lib.umich.edu/bitstream/handle/2027.42/146073/ajflynn_1.pdf?isAllowed=y&sequence=1
+X03,"University of Chicago · REDCap randomization, pp. 9–10",https://cri.uchicago.edu/wp-content/uploads/2020/02/REDCap-Randomization-Module.pdf
+X04,C3Atlas · 22 prototypes and source locators,https://github.com/kgrid/C3Atlas/blob/90d07f85139ab6d67658d55adcbf40c51d4d3c1f/api/capabilities.json
+X05,Lung screening · Interpretation branches,https://github.com/kgrid-objects/cancer-risk-collection/blob/140db66090bdbc5f4acb15dc7b555aaac999f4b8/collection/99999-fk4805c32z/interpretLungCancerRisk.js
+X06,CPIC collection · HLA-B recommendation artifact,https://github.com/kgrid-objects/cpic-collection/blob/eeac122c4ac141ea8a7c65457f5d878b33dc86c8/collection/CPICRec_abacavir_HLA-B/recommendation.js
+X07,"AAA · Inclusion function, compare service.yaml in parent folder",https://github.com/kgrid-objects/USPSTF-collection/blob/dd826c73b67f183b79771711e75fcfb8b0f8ec8a/abdominal-aortic-aneurysm-screening/abdominal_aortic_aneurysm_screening/abdominal_aortic_aneurysm_screening.py
+X08,HBOT · Result schema and examples,https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/068c131747fb2289600ff93a161daa252c6cada9/collection/HBOT-Treatment-Decision-KO/specs/DFU_HBO2_Treatment_Decision_Schema_Bundle_1_0.json
+X09,NHSBT · Kidney matching and priority,https://odt.nhs.uk/transplantation/kidney/kidney-offering-and-matching/
+X10,"voi · Value of information, EVPI, EVPPI and EVSI",https://cran.r-project.org/web/packages/voi/voi.pdf
+X11,Short-term hospital nurse scheduling,https://pubmed.ncbi.nlm.nih.gov/16379414/
+X12,"Simon · Nobel lecture, search and satisficing",https://www.nobelprize.org/uploads/2018/06/simon-lecture.pdf
+X13,Gurobi · Inconsistency and feasibility relaxation,https://docs.gurobi.com/projects/optimizer/en/current/features/infeasibility.html
+X14,Google · Workforce scheduling and priorities,https://developers.google.com/optimization/service/scheduling/workforce_scheduling
+X15,PlanIQ · Head and neck treatment planning,https://pmc.ncbi.nlm.nih.gov/articles/PMC5874967/
+X16,"Gurobi · Objective bound, incumbent and relative gap",https://docs.gurobi.com/projects/optimizer/en/current/reference/attributes/model.html
+X17,SCIP · Exact mode and certificate verification,https://scipopt.org/doc-10.0.3/html/EXACT.php
+X18,OR-Tools · CP-SAT status definitions,https://developers.google.com/optimization/cp/cp_solver
+X19,RayStation · Multicriteria planning and Pareto approximation,https://www.raysearchlabs.com/media/publications/white-papers/multi-criteria-optimization-in-raystation/
+X20,WHO · International Classification of Functioning,https://iris.who.int/bitstream/handle/10665/42407/9241545429-eng.pdf
+X21,"SEIQoL-DW · Scoring manual, p. 8",https://seiqol.jp/wp-content/uploads/2022/08/SEIQoL-Manual-DW-VERSION.pdf
+X22,Individual quality of life in clinical practice,https://pmc.ncbi.nlm.nih.gov/articles/PMC8280256/
+X23,Yale · Patient Priorities Care,https://medicine.yale.edu/internal-medicine/geriatrics/research/patient-priorities-care/
+X24,Goal attainment in stroke rehabilitation,https://pmc.ncbi.nlm.nih.gov/articles/PMC7349038/
+X25,"MGH · Breast surgery Decision Quality Instrument, pp. 2–3",https://mghdecisionsciences.org/wp-content/uploads/2018/06/bcsurg_dqi_usermanual.pdf
+X26,Bristol · Treatment burden scoring manual,https://www.bristol.ac.uk/media-library/sites/primaryhealthcare/documents/Multimorbidity%20Treatment%20Burden%20Questionnaire%20%28MTBQ%29%20user%20guide.pdf
+X27,Treatment burden and capacity,https://pmc.ncbi.nlm.nih.gov/articles/PMC5602768/
+X28,Usual Provider Continuity,https://pmc.ncbi.nlm.nih.gov/articles/PMC10932567/
+X29,Wake Forest physician trust scale,https://pubmed.ncbi.nlm.nih.gov/12205830/
+X30,Therapeutic alliance in mental health care,https://pmc.ncbi.nlm.nih.gov/articles/PMC9840508/
+X31,Control Preferences Scale · Pooled analysis,https://pmc.ncbi.nlm.nih.gov/articles/PMC3020073/
+X32,Yeh et al. · DAPT prediction rule beyond one year,https://pubmed.ncbi.nlm.nih.gov/27022822/
+X33,ACC · DAPT Risk Calculator,https://tools.acc.org/daptriskapp/
+X34,StatinWISE · Individual reports and period contrasts,https://www.bmj.com/content/372/bmj.n135
+X35,"Huang et al. · Time to benefit and harm, device-detected AF",https://pubmed.ncbi.nlm.nih.gov/38925332/
+X36,UCSF · ePrognosis time to benefit,https://eprognosis.ucsf.edu/time_to_benefit.php
+X37,Preventive medication preferences · Systematic review,https://pubmed.ncbi.nlm.nih.gov/28501795/
+X38,Freedman et al. · Weighted chemoprevention outcomes,https://pmc.ncbi.nlm.nih.gov/articles/PMC3107748/
+X39,Anticoagulation · Modeled QALY comparison,https://pubmed.ncbi.nlm.nih.gov/40314955/
+X40,MedStopper · Ranking and taper information,https://medstopper.com/faq.html
+X41,MedSafer · Deprescribing opportunity reports,https://pubmed.ncbi.nlm.nih.gov/31250427/
+X42,Statin discontinuation trial in advanced illness,https://pubmed.ncbi.nlm.nih.gov/25798575/
+X43,"NICE NG215 · Withdrawal, §§1.5.9–1.5.17",https://www.nice.org.uk/guidance/ng215/resources/medicines-associated-with-dependence-or-withdrawal-symptoms-safe-prescribing-and-withdrawal-management-for-adults-pdf-66143776880581
+X44,LOINC 44261-6 · PHQ-9 total score,https://loinc.org/44261-6
+X45,"PROMIS · Adult Profile scoring manual, Depression 4a",https://healthmeasures.net/pdfs/PROMIS%20Adult%20Profile%20Scoring%20Manual_17June2026.pdf
+X46,HealthMeasures · T scores and reference populations,https://healthmeasures.net/interpret-scores/reference-populations/
+X47,HealthMeasures · Response pattern scoring,https://healthmeasures.net/implement/scoring/healthmeasures-scoring-service/
+X48,"Wagner · Inspected checkout e17ac46, grade mapping",https://github.com/kgrid-objects/FAIR-DO-Workshop/blob/e17ac46df86ebe751fb4deca589e941ddb86a6d3/collection/DFU-Severity-Score-KO/src/scorer.js
+X49,George et al. · Medication Regimen Complexity Index,https://pubmed.ncbi.nlm.nih.gov/15266038/
+X50,CDC · Body Mass Index,https://www.cdc.gov/BMI/about/index.html
+X51,"EuroQol · Profile, value sets and visual analogue scale",https://euroqol.org/faq/what-is-the-difference-between-the-eq-5d-5l-descriptive-system-the-eq-vas-and-the-eq-5d-index-values/
+X52,LiverTox · Naranjo score interpretation,https://www.ncbi.nlm.nih.gov/books/NBK548069/table/Narajo.Td/
+X53,Scikit-learn · Brier score loss,https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html
+X54,"COSMIN · Reflective and formative measurement, p. 42",https://www.cosmin.nl/wp-content/uploads/COSMIN-manual-V2_final.pdf

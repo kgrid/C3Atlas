@@ -1,0 +1,9 @@
+# Verification · Consolidation 0.6
+
+The 22 December 2026 edition preserves 95 modules from 0.5 and adds 41. Sections 58–97 occupy pp. 9–48. The 165 historical body pages from 0.5 occupy pp. 49–213. Appendix N on p. 214 supersedes the earlier continuation briefs. The historical body intentionally retains earlier research status and directions.
+
+The verification script renders all 214 pages and compares the historical body of each page with its baseline at half scale, excluding running headers and footers. It checks section bookmarks against internal contents destinations, compares the 54 linked X references with the evidence CSV, checks the presence of the individual modules in Markdown, and checks field counts in all CSV files. The calculation script covers selected constructed examples. It does not reanalyze patient data. The prior evidence, T and W citations and earlier assessment matrices remain in their original research context.
+
+The source baseline was copied from C3Atlas at 90d07f85139ab6d67658d55adcbf40c51d4d3c1f. Its 147 manifest entries were verified before renaming the earlier source index, verification note, manifest and build script for archival use. The Wagner comparison in §82 uses a different source revision from the prototype. The AAA service schema and function in §62 differ. Clinical product documentation and study reports do not establish deployed behavior. A source destination check verifies link construction, without guaranteeing continued online availability. No new empirical validation or external publication is claimed.
+
+For a clean rebuild, see [the source index](README.md). The current SHA256SUMS covers the source files except itself. Earlier manifests, scripts, indexes and plans document earlier editions. Run only the current build script here.

@@ -1,0 +1,137 @@
+Section,Column meanings,Row
+58,Investigation / Principal finding,Advice and decisions / An estimate can serve as advice. A recommendation expressly favors or disfavors a course. A decision adds commitment.
+58,Investigation / Principal finding,"A · Operations research / The arrangement, its objective value, the guarantee and evidence for that guarantee can differ."
+58,Investigation / Principal finding,"B · Personal significance / Distinguish circumstances, their importance to someone and the worth of an intervention in that person’s life."
+58,Investigation / Principal finding,C · Prevention and Prodesse / Prior exposure changes the alternatives. Benefits already accumulated cannot settle the value of further exposure.
+58,Investigation / Principal finding,"D · Scoring / A number can designate a grade, summarize responses or locate an assessment on a reference scale."
+59,Standing / How to read this report,"Project position / The repository governs identity, inclusion, neutrality, orders, Panels and Graphs. No change to those positions is claimed."
+59,Standing / How to read this report,"Lead reflection / Allen Flynn’s responses to §§21 and 22 of the main investigation govern advice, commitment and the scope of the inquiry."
+59,Standing / How to read this report,Working proposal / An interpretation or candidate retained for testing. Unanswered questions in Supplements A–D remain open.
+59,Standing / How to read this report,Evidence / Product documentation establishes a described interface. Source code can clarify behavior. A study establishes what investigators computed. Constructed cases test distinctions.
+60,Circumstance / What changes?,Returned in a research summary / The estimate characterizes an event over a horizon.
+60,Circumstance / What changes?,Deliberately supplied for a pending choice / The estimate also functions as advice. Its target event and probability meaning persist.
+60,Circumstance / What changes?,Later used for an unforeseen purpose / Subsequent usefulness alone establishes no original advisory intent.
+60,Circumstance / What changes?,Accompanied by “Consider A” / A further result explicitly favors consideration of A.
+61,Direct question / Candidate meaning,What does this person favor? / Preference from an identified perspective.
+61,Direct question / Candidate meaning,"What course is favored or discouraged? / Recommendation, including consideration, discussion, waiting, reassessment or obtaining information."
+61,Direct question / Candidate meaning,Which members were chosen? / Selection. A choice may be random.
+61,Direct question / Candidate meaning,What was assigned to whom? / Assignment. A distribution among recipients may be an allocation.
+61,Direct question / Candidate meaning,What choice has been accepted? / Decision within the stated scope.
+61,Direct question / Candidate meaning,"What was approved or carried out? / Authorization or event status, where explicitly returned."
+62,Python branch [X07] / Inclusion / Accompanying meaning,B / True / Favor screening
+62,Python branch [X07] / Inclusion / Accompanying meaning,C / True / Selective offering
+62,Python branch [X07] / Inclusion / Accompanying meaning,D / True / Discourage routine screening
+62,Python branch [X07] / Inclusion / Accompanying meaning,I / True / Insufficient evidence
+62,Python branch [X07] / Inclusion / Accompanying meaning,No match / False / No matched statement
+63,Prototype / Information supplied and promised,C3-10020-6 / Initial area and duration support a prognostic group and an associated healing probability by sixteen weeks. Keep both attributable. A direction concerning treatment would add a different claim.
+63,Prototype / Information supplied and promised,"C3-10021-4 / Confirmation, Wagner grade, acute surgery and healing status determine a guideline branch. The schema includes conditional suggestions for, urgently after surgery, or against adding HBOT, as well as insufficient data, outside scope and input errors [X08]."
+63,Prototype / Information supplied and promised,"C3-10022-2 / A facility, travel distance and duration, attendance difficulty and associated regimen information support an execution-burden assessment. The contemplated course bears the qualification. Whether it is worthwhile remains open."
+64,Person / Event risk / Benefit in points / Priority / Appointment,A / 40% / 3 / 3 / Wednesday
+64,Person / Event risk / Benefit in points / Priority / Appointment,B / 35% / 12 / 1 / Tuesday
+64,Person / Event risk / Benefit in points / Priority / Appointment,C / 30% / 10 / 2 / Monday
+64,Person / Event risk / Benefit in points / Priority / Appointment,D / 20% / 3 / 4 / Thursday
+64,Person / Event risk / Benefit in points / Priority / Appointment,E / 10% / 1 / 5 / Friday
+65,Quantity / A / B,"Expected cost / $20,000 / $25,000"
+65,Quantity / A / B,Expected QALYs / 4.20 / 4.28
+65,Quantity / A / B,"Net monetary benefit / $400,000 / $403,000"
+66,Alternative / State 1 / State 2,A / 100 / 100
+66,Alternative / State 1 / State 2,B / 140 / 40
+66,Alternative / State 1 / State 2,Result / What would be learned?
+66,Alternative / State 1 / State 2,EVPI / Value of resolving all relevant modeled uncertainty.
+66,Alternative / State 1 / State 2,EVPPI / Value of resolving uncertainty about specified parameters.
+66,Alternative / State 1 / State 2,EVSI / Value of data from a specified sampling plan.
+66,Alternative / State 1 / State 2,"Net benefit of sampling / Population gain after study costs, allowing for the population affected."
+67,Schedule / Penalty / Meets standard of 8 or less?,A / 12 / No
+67,Schedule / Penalty / Meets standard of 8 or less?,B / 7 / Yes
+67,Schedule / Penalty / Meets standard of 8 or less?,C / 4 / Yes
+67,Schedule / Penalty / Meets standard of 8 or less?,D / 4 / Yes
+67,Schedule / Penalty / Meets standard of 8 or less?,E / 9 / No
+68,Question / Candidate result,Does this proposed arrangement satisfy the constraints? / Candidate feasibility or constraint satisfaction finding
+68,Question / Candidate result,Can any arrangement meet them jointly? / Existence of a feasible solution
+68,Question / Candidate result,Which alternatives meet them? / Feasible set or an enumeration with stated coverage
+68,Question / Candidate result,By how much is a limit exceeded? / Violation magnitude
+68,Question / Candidate result,Which requirements conflict? / Conflict identification
+68,Question / Candidate result,What change restores feasibility at least cost? / Minimum relaxation under a stated penalty
+69,Returned information / Claim,"An arrangement costing $104,000 / Establishes an upper bound if feasible"
+69,Returned information / Claim,"Valid lower bound of $100,000 / No admissible arrangement can cost less"
+69,Returned information / Claim,"Absolute gap of $4,000 / Maximum remaining improvement supported by these bounds"
+69,Returned information / Claim,Relative gap of 3.85% / Gap divided by the incumbent value [X16]
+69,Returned information / Claim,Within 5% / A tolerance finding under this convention
+70,Plan / Exposure penalty / Duration in minutes,A / 2 / 40
+70,Plan / Exposure penalty / Duration in minutes,B / 4 / 30
+70,Plan / Exposure penalty / Duration in minutes,C / 6 / 20
+70,Plan / Exposure penalty / Duration in minutes,D / 7 / 35
+70,Plan / Exposure penalty / Duration in minutes,E / 8 / 15
+71,Nominated area / Level / Weight,Family relationships / 90 / 0.30
+71,Nominated area / Level / Weight,Independence / 80 / 0.25
+71,Nominated area / Level / Weight,Hiking with friends / 40 / 0.20
+71,Nominated area / Level / Weight,Intellectual activity / 90 / 0.15
+71,Nominated area / Level / Weight,Physical comfort / 60 / 0.10
+72,Constructed evidence / Return,Lumpectomy preferred and received / Direct match
+72,Constructed evidence / Return,Predicted mastectomy probability 0.74 and lumpectomy received / Model-based mismatch at the stated 0.5 cutoff
+73,Constructed workload / Hours each week,Plans A and B / 3 and 4
+73,Constructed workload / Hours each week,"Plans C, D and E / 5, 3 and 4"
+73,Constructed workload / Hours each week,Total if activities do not overlap / 19
+73,Constructed workload / Hours each week,Available time without displacement / 12
+73,Constructed workload / Hours each week,Excess / 7
+74,Evidence / What is characterized?,Usual Provider Continuity [X28] / Sixteen of twenty visits with the defined usual clinician give 0.80 over that period.
+74,Evidence / What is characterized?,Physician trust scale [X29] / A patient’s assessment of trust in a provider.
+74,Evidence / What is characterized?,Therapeutic alliance [X30] / Agreement on goals and tasks and the interpersonal bond.
+74,Evidence / What is characterized?,"Control Preferences Scale [X31] / Preferred and experienced roles in treatment choice, and their agreement."
+76,Population / Helped / Harmed / Both / Neither,A / 30 / 0 / 70 / 900
+76,Population / Helped / Harmed / Both / Neither,B / 50 / 20 / 50 / 880
+76,Population / Helped / Harmed / Both / Neither,C / 100 / 70 / 0 / 830
+77,Five-year stroke example from Part XV / Trial A / Trial B,Absolute reduction / 3 points / 3 points
+77,Five-year stroke example from Part XV / Trial A / Trial B,Approximate 95% interval in points / 0.56 to 5.44 / 2.23 to 3.77
+77,Five-year stroke example from Part XV / Trial A / Trial B,Both endpoints above 2? / No / Yes
+79,Origin / Expected benefit / Expected disadvantages / Net,Start / 12 / 3 / 9
+79,Origin / Expected benefit / Expected disadvantages / Net,Year 1 / 11 / 4 / 7
+79,Origin / Expected benefit / Expected disadvantages / Net,Year 2 / 9 / 5 / 4
+79,Origin / Expected benefit / Expected disadvantages / Net,Year 3 / 7 / 7 / 0
+79,Origin / Expected benefit / Expected disadvantages / Net,Year 4 / 5 / 9 / −4
+80,Raw total / Table T-score / Standard error,4 / 41.0 / 6.2
+80,Raw total / Table T-score / Standard error,5 / 49.0 / 3.2
+80,Raw total / Table T-score / Standard error,7 / 53.9 / 2.4
+80,Raw total / Table T-score / Standard error,8 / 55.7 / 2.3
+81,Pair / Meaningful difference to examine,Creatinine versus cystatin C for eGFR / Different available inputs for the same general result.
+81,Pair / Meaningful difference to examine,Raw total versus item pattern for a T-score / Information available to the scoring capability.
+81,Pair / Meaningful difference to examine,Feasible versus guaranteed optimal schedule / What is warranted even if both return C today.
+81,Pair / Meaningful difference to examine,Direct versus model-based concordance / Relationship characterized as well as input requirements.
+81,Pair / Meaningful difference to examine,Different implementations of the same score / No difference established solely by implementation.
+82,Familiar name / What the result characterizes,"Medication Regimen Complexity Index [X49] / Form, frequency and instructions contribute to regimen complexity. C3-10013-1 cannot establish patient capacity from that designation."
+82,Familiar name / What the result characterizes,Body Mass Index [X50] / Mass divided by squared height. The derived quantity carries units.
+82,Familiar name / What the result characterizes,EQ-5D [X51] / Profile 21143 encodes five levels. A population value set gives a valuation. A self-rating on the VAS has different anchors and perspective.
+82,Familiar name / What the result characterizes,"Naranjo [S17, X52] / Point ranges yield categories such as probable. No calibrated probability follows from the name."
+82,Familiar name / What the result characterizes,"Brier score [X53] / Prediction performance. For probabilities .9, .6, .3, .2 against 1, 1, 0, 0 the mean squared difference is .075."
+83,Position / Current research treatment,A and B / Lead with qualified GCRTs in A. Restore independent B only if it demonstrates a consequential advantage.
+83,Position / Current research treatment,C / Suspend routine assignment. Preserve meaningful supplied relationships in the CIS and CRS.
+83,Position / Current research treatment,D / Order follows the computational subject. Clinical advice produced from supplied risk can remain first-order.
+83,Position / Current research treatment,E and F / Test time and modality selectively. Identify the clock and the bearer. No default Actuality.
+83,Position / Current research treatment,"G / Begin with mathematical kind. Examine abstract structure, ordering and scale properties independently of encoding."
+83,Position / Current research treatment,H / Keep compact referents. Test what remains undiscoverable if the CRS alone carries this information.
+83,Position / Current research treatment,"I / Study riders as relationships to a specified result, group or exercise."
+83,Position / Current research treatment,J / Close on grounds of undertaking. External decision processes are outside the project’s general remit.
+83,Position / Current research treatment,K and L / Evaluate people and agents separately. Use established domain terminology.
+84,Task / Qualified A / Independent B,Find all estimates / Follow typed links among qualified terms. / Retrieve Estimated assignments.
+84,Task / Qualified A / Independent B,Find recommendations / Identify Recommendation and its narrower terms. / Identify Recommendation in A.
+84,Task / Qualified A / Independent B,Identify a ranking / Ranking alone suffices. / B adds nothing here.
+84,Task / Qualified A / Independent B,Find predicted recommendations / Preserve the recommendation as subject of the prediction. / Scope Predictive to that result.
+85,Topic / Direction carried forward,Advice / Too broad as a GCRT. The pending choice generally lies outside C3Atlas’s concern.
+85,Topic / Direction carried forward,Recommendation / A recognizable information artifact. Advice to consider is a recommendation about consideration. Recommendations can themselves be assessed.
+85,Topic / Direction carried forward,"Selection and Decision / Distinction provisionally acceptable. Preserve accepting, committing and moving on. A model can settle a choice. Decisions may be interrelated."
+85,Topic / Direction carried forward,Information value / No assumption that a future external situation will be known. Retention as a candidate remains an investigator proposal.
+85,Topic / Direction carried forward,Preference and valuation / Lead uncertain. Later evidence supports testing both.
+85,Topic / Direction carried forward,Attribution / Keep descriptions attached to the result they characterize.
+86,ID / Proposed wording and disposition,CQ21 / Withdraw proposed discovery of decision-targeted information under J. The original wording is preserved in the register.
+86,ID / Proposed wording and disposition,"CQ22 / Can a consumer distinguish computational capabilities that identify preferred alternatives, recommend courses of action, select alternatives and produce decisions? Revised proposal."
+86,ID / Proposed wording and disposition,"CQ23 / Can a consumer distinguish a capability that supplies a satisfactory solution, one that supplies a best solution found and one that guarantees an optimal solution?"
+86,ID / Proposed wording and disposition,CQ24 / Can a consumer distinguish a finding that no solution exists from a report that no solution was found?
+86,ID / Proposed wording and disposition,"CQ25 / Can a consumer determine whose perspective is represented in a computed valuation, preference or assessment of benefit?"
+86,ID / Proposed wording and disposition,CQ26 / Can a consumer distinguish a computational result characterizing a person’s circumstances from one characterizing the importance of those circumstances to that person?
+86,ID / Proposed wording and disposition,CQ27 / Can a consumer distinguish agreement with a person’s expressed preference from agreement with a preference or choice inferred by a model?
+87,ID / Proposals awaiting review,CQ28 / Can a consumer distinguish an observed favorable response from an estimated causal benefit attributable to treatment?
+87,ID / Proposals awaiting review,CQ29 / Can a consumer distinguish the anticipated benefit of initiating an intervention from the anticipated incremental benefit of continuing it after previous exposure?
+87,ID / Proposals awaiting review,CQ30 / Can a consumer distinguish the estimated magnitude of benefit from a finding that the benefit justifies the associated disadvantages?
+87,ID / Proposals awaiting review,CQ31 / Can a consumer distinguish a capability that computes a score from one that interprets an existing score?
+87,ID / Proposals awaiting review,"CQ32 / Can a consumer distinguish a point score, an ordered classification and an estimated probability when all three are described as risk scores?"
+87,ID / Proposals awaiting review,CQ33 / Can a consumer distinguish alternative representations of a score from additional information computed about that score?
